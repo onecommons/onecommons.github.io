@@ -1,37 +1,10 @@
-## Welcome to GitHub Pages
+## Welcome to OneCommons
 
-You can use the [editor on GitHub](https://github.com/onecommons/onecommons.github.io/edit/master/index.md) to maintain and preview the content for your website in Markdown files.
+Just as open source has transformed propietary code owned by large companies we can do the same thing with cloud services so tht the core infrastructure that our daily lives depend on is owned by you, the user.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## How it works
 
-### Markdown
-
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
-
-```markdown
-Syntax highlighted code block
-
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
-```
-
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
-
-### Jekyll Themes
-
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/onecommons/onecommons.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
-
-### Support or Contact
-
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+1. Entities that run a cloud agree to share the data. Data is shared in real-time between clouds.
+1. Developers can run their services on these clouds for free as long as commit to the service as open source, privacy, and data sharing.
+2. Users get basic access any service running in the cloud for free and voluntarily contribute to get enhanced access. [How is access priced?](./economics#pricing)
+3. These contributions fund the hard costs of running the cloud and eventually all participants in the creation and maintainance of the service. [How are funds allocated?](./economics#allocation)
