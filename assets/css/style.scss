@@ -1,13 +1,17 @@
 ---
 ---
+$header-heading-color: #959ea1;
+$header-bg-color: #959ea1;
+$header-bg-color-secondary: #959ea1;
+$section-headings-color: #959ea1;
+$body-link-color: #ff8a00;
 
-@import "{{ site.theme }}";
-h1, h2 {
-  color: #959ea1;
-}
-body, #container {
+@import "jekyll-theme-cayman.scss";
+
+.page-header {
   background: none
 }
+
 header {
   padding-top: 5px;
   padding-bottom: 0px;
@@ -16,6 +20,19 @@ header {
   margin-left: -20px;
   margin-bottom: -20px;
 }
-p {
-  font-weight: normal;
+
+/*
+h1, h2 {
+  color: #959ea1;
 }
+
+p, ul, ol {
+  font-weight: normal;
+  font-size: 1.5em;
+}
+
+a:link, a:visited {
+    color: #ff8a00;
+    text-decoration: none;
+}
+*/
