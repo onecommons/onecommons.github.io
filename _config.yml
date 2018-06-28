@@ -1,7 +1,5 @@
 ---
 title: OneCommons
-description: A cloud for the people, by the people, and of the people.
-# google_analytics:
 timezone: UTC
 collections:
   posts:
@@ -10,4 +8,5 @@ collections:
   uploads:
     title: Uploads
     output: true
+description: A cloud for the people, by the people, and of the people.
 theme: jekyll-theme-tactile
