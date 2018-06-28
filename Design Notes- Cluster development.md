@@ -1,6 +1,7 @@
 ---
-title: "Design Notes: Cluster development"
+title: 'Design Notes: Cluster development'
 ---
+
 # What is an open cluster?
 
 
