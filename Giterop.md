@@ -1,4 +1,4 @@
-# Gitterop
+# Giterop
 
 Giterop is a tool for building and maintaining an Kubernetes or Openshift cluster in a fully reproducible and self-describing manner.
 

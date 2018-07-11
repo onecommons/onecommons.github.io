@@ -1,1 +1,1 @@
-bundle exec jekyll serve --incremental
+bundle exec jekyll serve -H 0.0.0.0 --incremental
