@@ -43,12 +43,12 @@ In order to succeed OneCommons needs to institute mechanisms that address these 
 
 ## Why it works
 
-Appealing to one's idealism is not enough to be successful. Our services must provide clear, concrete advantage. Luckily, the nature of OneCommons unfair advantages over proprietary alternatives.
+Appealing to one's idealism is not enough to be successful. Our services must provide clear, concrete advantages. Luckily, the nature of OneCommons provides it with unfair advantages over proprietary alternatives:
 
 1. Network externalities
 2. Unleased creativity
 3. Aligned incentives
-4. Clear ROI for businesses. For business buying SAAS services there is clear ecoomic value for benefits such as no vendor lock-in, open source, and consistent all-you-can-eat payment model.
+4. Clear economic value for businesses paying for SAAS services, such as a lack of vendor lock-in and a consistent all-you-can-eat payment model.
 
 ## Status
 
