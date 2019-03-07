@@ -7,6 +7,12 @@ $header-bg-color-secondary: #959ea1;
 $section-headings-color: #959ea1;
 $body-link-color: #ff8a00;
 
+$breakpoint-not-small: 'screen and (min-width: 30em)';
+$breakpoint-medium: 'screen and (min-width: 30em) and (max-width: 40em)' !default;
+$breakpoint-large: 'screen and (min-width: 40em)' !default;
+$large-breakpoint: 30em !default;
+$medium-breakpoint: 40em !default;
+
 @import "jekyll-theme-cayman";
 
 .page-header {

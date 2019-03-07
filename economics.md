@@ -22,7 +22,7 @@
 
 ## Problems
 
-### decision making cliques forming and persuing their self-interest
+### decision making cliques forming and pursuing their self-interest
 * somehow sell, assign or trade their rights to their creation: ok for income but not for decision making? But how to separate the two? wouldn't at least informal coordination of interests form if income could be sold? Contractually prohibit decision making rights/voting while income rights are sold or diverted?
 * what if decision makers for an app conspire to replace using contributions (eg. components) with ones they have a financial interest in just for their own self-interest? Solution?: make sure decision making comes from wide range of stake holders.
 

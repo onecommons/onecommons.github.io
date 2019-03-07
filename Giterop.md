@@ -1,5 +1,12 @@
 # Giterop
 
+## AWS SAAS Product Overview
+
+By subscribing to our SAAS service you can run your Giterop scripts in an environment running hundreds of other services -- all created using freely available Giterop so you can quickly and easily test the integration of your services with the assurance that you can easily recreate those services in your own environment.
+
+
+
+## Old Intro
 Giterop is a tool for building and maintaining an Kubernetes or Openshift cluster in a fully reproducible and self-describing manner.
 
 * A single manifest file describes the desired state of a cluster.
