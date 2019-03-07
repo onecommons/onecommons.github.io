@@ -1,6 +1,6 @@
 ---
 title: 'Design Notes: Cluster development'
-permalink: /cloud
+permalink: "/cloud"
 ---
 
 # What is an open cluster?
