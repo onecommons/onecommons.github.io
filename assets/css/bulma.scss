@@ -1,0 +1,140 @@
+---
+---
+
+$gray: #454C52;
+$red: #C14566;
+$green: #398277;
+$purple: #403D58;
+$yellow: #FFD45E;
+$washedblue: #f6fffe;
+$primary: $purple;
+$lightblue: #cdecff;
+
+$family-sans-serif: Muli, BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+$family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier, monospace;
+// $family-primary: Bitter, serif;
+$navbar-breakpoint: 800px;
+@import "bulma";
+@import "rouge-github";
+
+.navbar-item img.logo {
+ max-height: inherit;
+}
+
+.logo {
+  width: 10rem;
+}
+
+.section, section {
+  padding: 1rem 1rem 3rem 1rem;
+  margin: 0rem 1rem 0rem 1rem;
+}
+
+.header .highlight {
+  background-color: $yellow;
+}
+
+.principles {
+  h3 {
+   font-size: 1.2rem;
+   font-weight: bold;
+  }
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 30rem;
+  margin-bottom: .5rem;
+  font-size: 1.2rem;
+}
+
+.feature-title {
+  @extend .is-primary, .is-size-5, .has-text-weight-semibold;
+}
+
+.feature-button {
+  align-self:flex-end;
+  padding: 8px;
+}
+
+.feature-button a {
+  @extend .button, .is-link;
+  width: 100%;
+}
+
+.feature-image {
+  min-width: 4rem;
+  align-self: flex-start;
+  img {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@include mobile {
+  .feature-image {
+    height: 10rem;
+    width: 10rem;
+    img {
+      width: 128px;
+      height: 128px;
+    }
+  }
+  .feature {
+    height: 10rem;
+    flex-direction: row;
+    align-items: normal;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .feature-image {
+    height: 13rem;
+  }
+  .feature {
+    height: 13rem;
+  }
+}
+
+.washed {
+  background-color: $lightblue;
+}
+
+.purple {
+  background-color: $purple;
+  color: white;
+  .highlight {
+    background-color: $red;
+  }
+  a {
+    color: white;
+    text-decoration: underline;
+  }
+  code {
+    color: white;
+    background-color: rgba(white, 0.15);
+    border: 1px solid rgba(white, 0.65);
+  }
+}
+
+.green {
+  background-color: $green;
+  color: white;
+  .highlight {
+    background-color: $purple;
+  }
+  a {
+    color: white;
+  }
+  code {
+    color: white;
+    background-color: rgba(white, 0.15);
+    border: 1px solid rgba(white, 0.65);
+  }
+}
+
+.site-footer {
+  margin-top: 4rem;
+}
