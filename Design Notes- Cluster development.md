@@ -1,6 +1,7 @@
 ---
 title: 'Design Notes: Cluster development'
 permalink: /cloud
+comment: in git
 ---
 
 # What is an open cluster?

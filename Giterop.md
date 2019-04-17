@@ -4,18 +4,26 @@
 
 By subscribing to our SAAS service you can run your Giterop scripts in an environment running hundreds of other services -- all created using freely available Giterop so you can quickly and easily test the integration of your services with the assurance that you can easily recreate those services in your own environment.
 
+## What is GitErOp?
 
+At its most ambitious, GitErOp aims to be a package manager for the cloud,
+enabling you to easily deploy and integrate live services.
+
+More simply, it is tool that helps you use Git to record and deploy changes to your devops infrastucture.
+
+By using Git and GitErOp to deploy cloud infrastucture as reproducible building blocks we can use open source development techniques to manage and run live services.
 
 ## Old Intro
+
 Giterop is a tool for building and maintaining an Kubernetes or Openshift cluster in a fully reproducible and self-describing manner.
 
 * A single manifest file describes the desired state of a cluster.
 
 * All changes can be tracked in git.
 
-* Gitterop saves current state both in the cluster and in git.
+* Giterop saves current state both in the cluster and in git.
 
-* Gitterop is agnostic as to how changes are applied, relying on plugins (components) to do that. Gitterop relies on commit / content hashes and tags in the git and images repos to represent state.
+* Giterop is agnostic as to how changes are applied, relying on plugins (components) to do that. Gitterop relies on commit / content hashes and tags in the git and images repos to represent state.
 
 * If tags follow semantic versioning conventions gitterop can do dependency management.
 
@@ -23,7 +31,7 @@ Giterop is a tool for building and maintaining an Kubernetes or Openshift cluste
 
 * Gitterop can be used to build clusters from scratch.
 
-* Each cluster is described by a manifest file. 
+* Each cluster is described by a manifest file.
 * The manifest contains connection info, cluster specific config variables and list of components, each of which includes a repo path and commit hash
 * Each repo path points to a play: e.g. ansible playbooks, helmfiles, OneCommons AppInstances, or just a collection of kube manifests
 * Giterop looks for commits that change the manifest
@@ -32,7 +40,7 @@ Giterop is a tool for building and maintaining an Kubernetes or Openshift cluste
 	* How to remove? Follow service bundle spec?provision, deprovision
 	* And what if a config variable has changed? Re-apply every component that references it?
 * After changes are applied the manifest to saved to a configmap. Giterop can then reconcile new versions of the manifest with the current state of the cluster as represented by the manifest ConfigMap.
-* Components are not necessily reproducible and idempotent but we should support that. To make this possible we provide a ansible module for saving generated secrets into the KMS so they only need to be created once per cluster. 
+* Components are not necessily reproducible and idempotent but we should support that. To make this possible we provide a ansible module for saving generated secrets into the KMS so they only need to be created once per cluster.
 * it assumed components have control over the namespace they are deployed into unless otherwise specified.
 
 ## Component format
@@ -99,4 +107,3 @@ Build control-pane
 * helm charts
 
 * service bundles / generic container
-
