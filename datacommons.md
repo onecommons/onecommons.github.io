@@ -42,7 +42,7 @@ The Identity database provides global identity services for the platform, includ
 
 * Usage and data authorship is anonymized throughout the platform, only the data custodian knows the mapping between these anonymous identifiers and user accounts.
 * Applications only receive identifying information about these anonymous ids on a need-to-know basis and only if the user grants permission.
-* Applications are required to write any data they convey or create on behalf of their users to the CommitLog but it can be encrypted such that only the user can read it, not the data custodian managing the CommitLog.
+* Applications are required to write any data they convey or create on behalf of their users to the CommitLog but it can be encrypted such that only the user and permissioned apps can read it, not the data custodian managing the CommitLog.
 * Applications don't do authentication themselves or have access to sensitive credentials like passwords, they rely on the OneCommons router for that.
 * In fact, authentication can happen on the client (e.g. in the browser) so the user's credentials are not required to be known or stored at all (just don't lose them!).
 * Pseudonomity: Users can create as many accounts as they like and there is no system-wide requirement to collect personally identifying information about the user.
@@ -50,43 +50,47 @@ The Identity database provides global identity services for the platform, includ
 
 ### CommitLog
 
-The CommitLog is the core DataCommons datastore and contains the transaction history of the data an application publishes for use by other applications and services. Each transaction include provenance metadata including application, app build identify and identity that created it. Personal and private data is encrypted as described above and public data includes licensing metadata.
+Any data an application publishes for external use is committed in the CommitLog's history. Each commit include provenance metadata including the application build identify and the identity that created it. Personal and private data is encrypted as described above and public data includes licensing metadata.
 
-Any application writing to DataCommons has to provide a schema with:
+Any application writing to the DataCommons public [APIs](#api) has to provide a schema that descibes which data should appear in the CommitLog. The DataCommon services that implement these APIs use this schema to update the CommitLog in parallel with their native updates.
+
+The schemas may contain:
 
   * privacy and ownership annotations
   * configuration annotations
   * backward and forward schema migration
   * merge strategies
 
-Enables fork and remix. When data consumed across applications boundaries history-based merging.
+Applications can also subscribe to changes in the CommitLog and apply those changes to it native store. This is equivalent to forking or branching in a version control system and the CommitLog will track and can apply history-based merge and syncing strategies when changes diverge.
+
+This feature of the CommitLog enables the forking and remixing of live, running applications -- a unique and tremendously powerful ability of the OneCommons platform.
 
 ### Archive
 
-Any app or service that needs to maintain persistent state relies on the Archive service.
-
-* Back and restore -- enables reproducible state and app migration between Cloud Providers
-
-The archive is partitioned by application encrypted with its key
+The archive is used by the persistency services provided by the API as permanent storage. It is partitioned by application and each partition is encrypted with the application's key. It essentially provides backup and restore services for apps -- essential for providing fully reproducible system and for app migration between Cloud Providers
 
 ## API
 
+Applications and services access the DataCommons through services that provide familiar APIs for persistence. These include:
+
 ### File
 
-Provided for applications that need a file object API (AWS S3) or block device.
+Provided for applications that need a file object API (AWS S3-like) or a block device.
 
 ### PubSub
 
-Publish and subscribe service for the DataCommons' commit log, mostly likely implemented by Apache Kafka.
+Publish and subscribe service provide direct access DataCommons' data stores using Apache Kafka.
 
 ### Database services
 
-This diagram illustrates how applications built for a traditional database (e.g. Mysql or Postgres) can utilize the DataCommons.
+Most applications and services will access the DataCommons through familar SQL and NoSQL database services.
+
+This diagram illustrates how applications built with traditional database (e.g. Mysql, Postgres or MongoDB) can utilize the DataCommons.
 
 ![DataCommons](images/datacommons-legacy-db.svg)
 
-The main requirement is for a database driver that has access to the front-end request or session id provided by the service mesh and log it alongside the transaction id.
+The main requirement is for a database driver that has access to the front-end request or session id provided by the OneCommons service mesh and can log it alongside the transaction id.
 
-With that, an asynchronous process can deduce provenance metadata from the session id and merge it with the transaction's update by reading the database's native transaction log used for replication.
+With that, an asynchronous process can deduce provenance metadata from the session id and merge it with the transaction by reading the database's native transaction log it uses for replication.
 
-It would then use the schema associated with the database and application buildid to transform the update into a JSON representation that can be committed into the CommitLog.
+That process would then use the schema associated with the database and application buildid to transform the updates in the transaction into a JSON representation that can be committed into the CommitLog.

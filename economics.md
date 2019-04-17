@@ -42,7 +42,10 @@ Developer projects can have control over pricing by negotiating allocation right
 
 #### CommonCents Tokens
 
+{::comment}
+TODO
 We can encode the allocation rules between parties as DApps
+{:/comment}
 
 As subscriptions are purchased the cash reserve increases and as subscriptions are consumed the pool of available tokens diminishes. In order to ensures there is always enough tokens to process subscriptions we price the tokens in reserve of unissued tokesn at a price high enough to buy the same number of subscriptions as were purchased in the previous month. (Note that subscriptions renew every month -- in this way the number of current, paid-for subscriptions serves as our measure of the size of the platform.)
 
