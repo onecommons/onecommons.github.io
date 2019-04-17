@@ -1,0 +1,11 @@
+To run locally, install Jekyll following the instructions at
+https://jekyllrb.com/docs/ and then run `serve.sh` in this directory.
+
+Notes:
+
+Jekyll uses Liquid for page templating and Kramdown for Markdown rendering.
+Syntax references can be found out:
+https://shopify.github.io/liquid/
+https://kramdown.gettalong.org/quickref.html (see also https://gist.github.com/asabaylus/3071099#gistcomment-1593627)
+
+This site is built using the Bulma CSS framwork (https://bulma.io/).

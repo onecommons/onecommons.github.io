@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="138.2092mm"
+   height="101.65765mm"
+   viewBox="0 0 138.2092 101.65765"
+   version="1.1"
+   id="svg276"
+   sodipodi:docname="datacommons.svg"
+   inkscape:version="0.92.2 5c3e80d, 2017-08-06">
+  <defs
+     id="defs270">
+    <marker
+       inkscape:stockid="Arrow1Lstart"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow1Lstart"
+       style="overflow:visible"
+       inkscape:isstock="true">
+      <path
+         id="path4778"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.00000003pt"
+         transform="matrix(0.8,0,0,0.8,10,0)"
+         inkscape:connector-curvature="0" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.96697599"
+     inkscape:cx="330.90972"
+     inkscape:cy="135.15864"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:window-width="1440"
+     inkscape:window-height="816"
+     inkscape:window-x="0"
+     inkscape:window-y="1"
+     inkscape:window-maximized="1"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:snap-grids="true">
+    <sodipodi:guide
+       position="14.165285,60.670182"
+       orientation="1,0"
+       id="guide4217"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <metadata
+     id="metadata273">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-12.237022,-171.14375)">
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot5074"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="scale(0.26458333)"><flowRegion
+         id="flowRegion5076"><rect
+           id="rect5078"
+           width="114.28571"
+           height="94.285713"
+           x="374.28571"
+           y="802.51971" /></flowRegion><flowPara
+         id="flowPara5080">PubSub</flowPara></flowRoot>    <rect
+       id="rect278"
+       width="136.74977"
+       height="38.5285"
+       x="13.105044"
+       y="172.08731"
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.45943081;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <text
+       transform="scale(0.96375333,1.0376099)"
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:8.28617668px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.20715441"
+       x="82.421646"
+       y="188.25034"
+       id="text5068"><tspan
+         sodipodi:role="line"
+         id="tspan5066"
+         x="82.421646"
+         y="188.25034"
+         style="stroke-width:0.20715441">DB</tspan></text>
+    <text
+       transform="scale(0.96375333,1.0376099)"
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:8.28617668px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.20715441"
+       x="107.98557"
+       y="188.45879"
+       id="text5072"><tspan
+         sodipodi:role="line"
+         id="tspan5070"
+         x="107.98557"
+         y="188.45879"
+         style="stroke-width:0.20715441">File</tspan></text>
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot31"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="scale(0.26458333)"><flowRegion
+         id="flowRegion33"><rect
+           id="rect35"
+           width="1072.782"
+           height="305.06607"
+           x="-131.31982"
+           y="471.98145" /></flowRegion><flowPara
+         id="flowPara37" /></flowRoot>    <rect
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.45943081;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       y="215.45107"
+       x="12.966736"
+       height="38.5285"
+       width="136.74977"
+       id="rect71" />
+    <text
+       id="text83"
+       y="227.8362"
+       x="34.205799"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.28604475px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.20715441;"
+       xml:space="preserve"
+       transform="scale(0.96375333,1.0376099)"><tspan
+         sodipodi:role="line"
+         id="tspan1703">Commits</tspan></text>
+    <text
+       id="text87"
+       y="228.20564"
+       x="112.72265"
+       style="font-style:normal;font-weight:normal;font-size:8.28617668px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.20715441"
+       xml:space="preserve"
+       transform="scale(0.96375333,1.0376099)"><tspan
+         style="stroke-width:0.20715441"
+         y="228.20564"
+         x="112.72265"
+         id="tspan85"
+         sodipodi:role="line">Identity</tspan></text>
+    <g
+       id="g3812"
+       transform="matrix(0.75456664,0,0,0.81239237,3.0234444,145.65408)">
+      <rect
+         id="rect114"
+         width="182.00424"
+         height="16.128315"
+         x="12.790144"
+         y="139.19151"
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.08934236;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <text
+         id="text118"
+         y="150.5363"
+         x="70.569901"
+         style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         xml:space="preserve"><tspan
+           style="stroke-width:0.26458332"
+           y="150.5363"
+           x="70.569901"
+           id="tspan116"
+           sodipodi:role="line">Blockchain</tspan></text>
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:8.28617668px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.20715441"
+       x="41.379925"
+       y="188.07581"
+       id="text3979"
+       transform="scale(0.96375333,1.0376099)"><tspan
+         sodipodi:role="line"
+         id="tspan3977"
+         x="41.379925"
+         y="188.07581"
+         style="stroke-width:0.20715441">PubSub</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="63.561222"
+       y="266.93024"
+       id="text3983"><tspan
+         sodipodi:role="line"
+         id="tspan3981"
+         x="63.561222"
+         y="276.29401"
+         style="stroke-width:0.26458332" /></text>
+    <text
+       id="text3999"
+       y="228.0912"
+       x="76.234756"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.28617668px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.20715441"
+       xml:space="preserve"
+       transform="scale(0.96375333,1.0376099)"><tspan
+         sodipodi:role="line"
+         id="tspan4001"
+         x="76.234756"
+         y="228.0912"
+         style="stroke-width:0.20715441">Archive</tspan></text>
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot4201"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24.0000003px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;"
+       transform="matrix(0,0.26458333,-0.26458333,0,45.111499,190.00671)"><flowRegion
+         id="flowRegion4203"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24.0000003px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:tb;text-anchor:start;"><rect
+           id="rect4205"
+           width="89.90358"
+           height="73.741142"
+           x="26.263966"
+           y="91.273666"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24.0000003px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:tb;text-anchor:start;" /></flowRegion><flowPara
+         id="flowPara4207">Stores</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot4209"
+       style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;letter-spacing:0px;word-spacing:0px"><flowRegion
+         id="flowRegion4211"><rect
+           id="rect4213"
+           width="69.700523"
+           height="115.15739"
+           x="32.324883"
+           y="58.948788" /></flowRegion><flowPara
+         id="flowPara4215" /></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot4219"
+       style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;letter-spacing:0px;word-spacing:0px;-inkscape-font-specification:'sans-serif, Normal';font-stretch:normal;font-variant:normal;text-anchor:start;text-align:start;writing-mode:tb;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;"><flowRegion
+         id="flowRegion4221"
+         style="-inkscape-font-specification:'sans-serif, Normal';font-family:sans-serif;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:40px;text-anchor:start;text-align:start;writing-mode:tb;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;"><rect
+           id="rect4223"
+           width="95.964493"
+           height="110.10663"
+           x="-294.96454"
+           y="-16.812654"
+           style="-inkscape-font-specification:'sans-serif, Normal';font-family:sans-serif;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-size:40px;text-anchor:start;text-align:start;writing-mode:tb;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;" /></flowRegion><flowPara
+         id="flowPara4227" /></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot4249"
+       style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;letter-spacing:0px;word-spacing:0px"><flowRegion
+         id="flowRegion4251"><rect
+           id="rect4253"
+           width="1.0101526"
+           height="47.477169"
+           x="-267.69043"
+           y="118.54778" /></flowRegion><flowPara
+         id="flowPara4255" /></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot4269"
+       style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;letter-spacing:0px;word-spacing:0px"><flowRegion
+         id="flowRegion4271"><rect
+           id="rect4273"
+           width="37.375645"
+           height="270.72089"
+           x="-288.90363"
+           y="-3.6806707" /></flowRegion><flowPara
+         id="flowPara4275" /></flowRoot>    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 26.402307,171.77352 c 0,40.3577 0,40.3577 0,40.3577"
+       id="path5154"
+       inkscape:connector-curvature="0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 26.402307,215.33393 c 0,38.8891 0,38.8891 0,38.8891"
+       id="path5156"
+       inkscape:connector-curvature="0" />
+    <text
+       id="text5160"
+       y="174.62746"
+       x="17.631832"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.28604507px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.20715441"
+       xml:space="preserve"
+       transform="scale(0.96375333,1.0376099)"><tspan
+         sodipodi:role="line"
+         id="tspan5200"
+         x="17.631832"
+         y="174.62746">A</tspan><tspan
+         sodipodi:role="line"
+         id="tspan5202"
+         x="17.631832"
+         y="184.98502">P</tspan><tspan
+         sodipodi:role="line"
+         id="tspan5204"
+         x="17.631832"
+         y="195.34258">I</tspan></text>
+    <text
+       transform="scale(0.96375333,1.0376099)"
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.28604507px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.20715441"
+       x="17.347601"
+       y="216.60336"
+       id="text5178"><tspan
+         y="216.60336"
+         x="17.347601"
+         id="tspan5172"
+         sodipodi:role="line">D</tspan><tspan
+         y="226.96092"
+         x="17.347601"
+         id="tspan5174"
+         sodipodi:role="line">B</tspan><tspan
+         y="237.31848"
+         x="17.347601"
+         id="tspan5176"
+         sodipodi:role="line">s</tspan></text>
+  </g>
+</svg>
