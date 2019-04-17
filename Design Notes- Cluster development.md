@@ -1,6 +1,5 @@
 ---
 title: 'Design Notes: Cluster development'
-permalink: /cloud
 comment: in git
 ---
 
