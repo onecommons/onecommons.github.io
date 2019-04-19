@@ -28,7 +28,7 @@ The DataCommons enables the creation of management tools that give users the abi
 
 ![DataCommons](images/datacommons.svg)
 
-[Blockchain](#) At the lowest level is a blockchain that contains a canonical representation of the DataCommons' contents. Only data custodians can write to it but anyone inside or outside of OneCommons can read and duplicate it. This allows cheap, decentralized authentication of content and verification of transactions.
+[Blockchain](#) At the lowest level is a blockchain based on Hyperledger Fabric that contains a canonical representation of the DataCommons' contents. Only data custodians can write to it but anyone inside or outside of OneCommons can read and duplicate it. This allows cheap, decentralized authentication of content and verification of transactions.
 
 [Data Stores](#data-stores) All data in the DataCommons is stored in one of the following databases: Identity, Archive or CommitLog
 
@@ -85,12 +85,12 @@ Publish and subscribe service provide direct access DataCommons' data stores usi
 
 Most applications and services will access the DataCommons through familar SQL and NoSQL database services.
 
-This diagram illustrates how applications built with traditional database (e.g. Mysql, Postgres or MongoDB) can utilize the DataCommons.
+This diagram illustrates how applications built with traditional database (initially Mysql, Postgres and MongoDB) can utilize the DataCommons.
 
 ![DataCommons](images/datacommons-legacy-db.svg)
 
 The main requirement is for a database driver that has access to the front-end request or session id provided by the OneCommons service mesh and can log it alongside the transaction id.
 
-With that, an asynchronous process can deduce provenance metadata from the session id and merge it with the transaction by reading the database's native transaction log it uses for replication.
+With that, an asynchronous process can deduce provenance metadata from the session id and merge it with the transaction by reading the database's native transaction log it uses for replication (using a tool like [Debezium](https://debezium.io)).
 
 That process would then use the schema associated with the database and application buildid to transform the updates in the transaction into a JSON representation that can be committed into the CommitLog.
