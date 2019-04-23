@@ -6,34 +6,21 @@ permalink: "/join"
 
 OneCommons' design and development is 100% dependent on volunteer participation. It is its earliest stage of development but if enough of us strive to make this will happen, it will happen. And through [CommonCents](economics), the earliest participants have the biggest growth opportunities for their contributions.
 
-Here's how:
+## How to participate
 
 1. Create an account.
 The easiest way to help make OneCommons a reality is to register here.
-2. Participate in a project and help design and build OneCommons.
-Both technical and non-technical design happens in the open through our RFC process. And every contribution receives credit.
+2. Participate in a project to help design and build OneCommons.
+Both technical and non-technical design happens in the open through our RFC process. And every contribution can receive [CommonCents](economics).
 3. Vote! In a few months time we will be ready to choose the initial [governance](overview#governance) structure and board. Everyone registered can vote on it.
 
-{::comment}
-move to status: Commercial partners will provide the cloud infrastucture
+## Funding and investment opportunities
 
-todo: think through contributions before subscription fees and token allocation... and contributions to global projects
+We can bootstrap the CommonCents funding mechanism with an initial auction of CommonCents tokens to provide contributors with revenue opportunities pre-launch before subscription fees are available.
 
-old:
-OneCommons is bootstrapping itself into existence
+1. Initial financial custodian created with initial reserve of tokens and cash to set an initial reserve price (the price could be based an expected value of subscriptions at some future point).
+2. Tokens are allocated to projects' capital budgets and contributor allocation begins.
+3. Token auction to set price expectations and refresh token reserve.
+4. registration and sale of tokens (using initial reserve price)
 
-# Get Involved
-
-1. Create a free account.
-
-## Help design the future
-
-There are lots of hard problems that are still in discussion and design phase. Join the conversation now.
-
-TODO
-Earn contribution credits:
-
-* Spread the word
-* Contribute your spare compute resources
-* Nominate open source applications
-{:/comment}
+Steps 2-4 could be repeated until the launch of the platform.
