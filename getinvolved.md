@@ -4,7 +4,7 @@ permalink: "/join"
 
 ## Be realistic, demand the impossible
 
-OneCommons' design and development is 100% dependent on volunteer participation. It is its earliest stage of development but if enough of us strive to make this will happen, it will happen. And through [CommonCents](economics), the earliest participants have the biggest growth opportunities for their contributions.
+OneCommons' design and development is 100% dependent on volunteer participation. It is in its earliest stage of development but if enough of us strive to make this will happen, it will happen. And through [CommonCents](economics), the earliest participants have the biggest growth opportunities for their contributions.
 
 ## How to participate
 
@@ -16,11 +16,13 @@ Both technical and non-technical design happens in the open through our RFC proc
 
 ## Funding and investment opportunities
 
-We can bootstrap the CommonCents funding mechanism with an initial auction of CommonCents tokens to provide contributors with revenue opportunities pre-launch before subscription fees are available.
+We plan to bootstrap the CommonCents funding mechanism with an initial auction of CommonCents tokens. This will give developers who are making a substantial commitment of time and effort an opportunity to receive income before subscription fees are available.
 
-1. Initial financial custodian created with initial reserve of tokens and cash to set an initial reserve price (the price could be based an expected value of subscriptions at some future point).
-2. Tokens are allocated to projects' capital budgets and contributor allocation begins.
-3. Token auction to set price expectations and refresh token reserve.
-4. registration and sale of tokens (using initial reserve price)
+The steps for this bootstrapping phase are:
 
-Steps 2-4 could be repeated until the launch of the platform.
+1. An initial reserve of tokens and cash is funded with seed capital, setting an initial reserve price (the price could be derived from an expected future value of subscriptions).
+2. The tokens are allocated to projects' [capital budgets](allocation#capitalization) and contributor allocation begins.
+3. After a few months, auction off new tokens to set price expectations and refresh the token reserve.
+4. Open registration period to give contributors an opportunity to redeem the tokens that were allocated to them (using the initial reserve price).
+
+Steps 2-4 could be repeated until the launch of the platform depending on capital needs.

@@ -38,7 +38,7 @@ Cloud providers can compete on price internally by opting to allocate more of th
 
 Site and service operators have control over pricing by choosing what service levels they want to provide at each subscription tier.
 
-Developer projects can have control over pricing by negotiating allocation rights directly with service operators. And individual contributor exert control by choosing projects with favorable allocation policies.
+Developer projects can have control over pricing by negotiating [allocation rights](./allocation) directly with service operators. And individual contributor exert control by choosing projects with favorable allocation policies.
 
 #### CommonCents Tokens
 
