@@ -13,9 +13,9 @@ By subscribing to our SAAS service you can run your Giterop scripts in an enviro
 At its most ambitious, GitErOp aims to be a package manager for the cloud,
 enabling you to easily deploy and integrate live services.
 
-More simply, it is tool that helps you use Git to record and deploy changes to your devops infrastucture.
+More simply, it is tool that helps you use Git to record and deploy changes to your devops infrastructure.
 
-By using Git and GitErOp to deploy cloud infrastucture as reproducible building blocks we can use open source development techniques to manage and run live services.
+By using Git and GitErOp to deploy cloud infrastructure as reproducible building blocks we can use open source development techniques to manage and run live services.
 
 ## Old Intro
 

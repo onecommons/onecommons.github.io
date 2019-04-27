@@ -18,7 +18,7 @@ Composable cluster manifest
 
 * relocatable, forkable application state
 
-(This last point about being able clone and merge state is key do building a decentralized and open instructure.)
+(This last point about being able clone and merge state is key to building a decentralized and open infrastructure.)
 
 ## see also: https://github.com/onecommons/hosted-sites/issues/13
 
@@ -86,7 +86,7 @@ Cluster development follows these steps:
 
 	This script should have the same results as the playbook run when applied to a cluster.
 
-	The script can be run in two ways: it can either by directly applied to a cluster or it can generate cluster-specific manifests that can be commited to a repository.
+	The script can be run in two ways: it can either be directly applied to a cluster or it can generate cluster-specific manifests that are committed to a repository.
 
 5. This script is applied to the production cluster using the latter method. The generated script is run with the production cluster's parameters and builds the manifest files and uploads secrets to the production kms. These manifests (with kms secret references) are committed to the production repo which triggers the deployment process.
 
