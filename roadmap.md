@@ -33,7 +33,7 @@ Investors to seed initial reserve
 **Immediate Value**: control and visibility over data; remix apps  
 **For who**: users; developers  
 
-### Milestone 5: [Ecosystem](.overview#onecommons-ecosystem)
+### Milestone 5: [Ecosystem](overview#onecommons-ecosystem)
 **What**:  Multiple infrastructure providers  
 **Immediate Value**: Decentralization,  
 **For who**: Cloud providers  

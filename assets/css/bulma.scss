@@ -23,9 +23,12 @@ $body-background-color: #fafafa;
 .content {
   line-height: 1.6;
   color: #222;
-  max-width: 40rem;
   padding: 2rem;
   margin: auto;
+}
+
+.markup {
+  max-width: 40rem;
 }
 
 img {
