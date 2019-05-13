@@ -2,11 +2,11 @@
 comment: in git
 ---
 
-# Giterop
+# GitErOp
 
 ## AWS SAAS Product Overview
 
-By subscribing to our SAAS service you can run your Giterop scripts in an environment running hundreds of other services -- all created using freely available Giterop so you can quickly and easily test the integration of your services with the assurance that you can easily recreate those services in your own environment.
+By subscribing to our SAAS service you can run your GitErOp scripts in an environment running hundreds of other services -- all created using freely available GitErOp so you can quickly test the integration of your services with the assurance that you can easily recreate those services in your own environment.
 
 ## What is GitErOp?
 
