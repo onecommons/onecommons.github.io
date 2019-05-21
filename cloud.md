@@ -1,4 +1,16 @@
-# Cloud Services
+# Cloud Infrastructure
+
+## Open Infrastructure
+
+The OneCommons cloud platform is designed to enable developers to develop and collaboratively run a rich ecosystem of web services similar to those found on AWS or GCP with the unique distinction that all code and configuration is open source from the bottom to the top of the stack.
+
+Furthermore, the cloud's deployment history itself is public and fully reproducible, consisting of reusable and composable building blocks. This is key to building a decentralized that can run across multiple cloud providers and for providing security guarantees -- for more info, see [below](#reproducible-and-relocatable)
+
+### Cooperative Development and Operations
+
+A primary goal of this architecture is to enable the open source development model to be applied to collaboratively running live, production services.
+
+Having all configuration history open and public makes it easy for anyone can participate. With minimal privileges you can clone, reconfigure and run any app or service or even login and inspect lives services. Operational decisions can be documented, reviewed, and debated in public much like pull requests, transforming operational experience into sharable knowledge.
 
 ## Runtime Architecture
 
