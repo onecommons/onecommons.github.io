@@ -10,30 +10,38 @@ At its simplest, OneCommons is a platform for developing and running open source
 </div>
 
 * [Cloud Services](./cloud) Free hosting and cloud services that can run most open source web applications with relatively minor modifications.
-* [Funding](./economics) Opportunities for compensation and funding for all participants  by pooling and distributing subscription fees.
+* [Funding](./economics) Opportunities for compensation and funding for all participants by pooling and distributing subscription fees.
 * [DataCommons](./datacommons) At the heart of OneCommons is a decentralized datastore enables data and user identities to be shared throughout the platform while guaranteeing users visibility and control over their data.
 
 ## OneCommons Ecosystem
 
-OneCommons is designed for Internet-scale resilence and scalability through decentralization and democratic governance. As such it is not a single entity but rather a set of participants, open to all, both commercial and non-commercial, bound together by a set of agreements and protocols. The following roles provide the functionality described above:
+OneCommons is designed for Internet-scale resilience and scalability through decentralization and democratic governance. As such it is not a single entity but rather a set of participants, open to all, both commercial and non-commercial, bound together by a set of agreements and protocols. 
+
+The following roles provide the functionality described above:
+
+<div class='has-text-centered'>
 
 ![Ecosystem](images/onecommons-ecosystem.svg)
 
+</div>
+
 **Developers**: Responsible for all code running on the platform, organized as projects
 
-**Users**: Maintain Identity across sites, own the data they create, can pay a subscribe fee to receive premium services.
+**Users**: Maintain identities across sites, own the data they create, optionally pay a subscribe fee for premium services.
 
-**Cloud Providers**: Entrusted to run onecommons infrastructure
+**Cloud Providers**: Provide the physical and virtual hosting for OneCommons' infrastructure.
 
-**Site and Service Operators**: Run sites, product managers, domain name owner, integrate code from projects
+**Site and Service Operators**: Own and operate the websites and services hosted on the OneCommons cloud.
 
-**Infrastructure Operators**: Manage and administer the underlying infrastructure (for example the Kubenetes control pane) upon which the services and sites depend on.
+**Infrastructure Operators**: Manage and administer the cloud infrastructure (for example the Kubernetes control pane) upon which the services and sites depend on.
 
-**Data Custodians**: Provide api access to the DataCommons as well as enforce policy. Entrusted with data keys and access to the DataCommons block chain.
+**Data Custodians**: Manage the DataCommons. Entrusted with data keys and write access to the DataCommons block chain.
 
-**Financial custodians**: Entrusted with financial transactions and maintaining currency reserves (e.g. in different countries or currencies)
+**Financial Custodians**: Provide financial gateways for purchasing subscriptions and CommonCents tokens; responsible for maintaining currency reserves.
 
-**OneCommons.org**: not-for-profit entrusted governance, oversight of core infrastructure development, certification of participating organizations
+**OneCommons.org**: the not-for-profit entity entrusted with governance, oversight of core infrastructure development, certification of participating organizations.
+
+In the beginning onecommons.org will be responsible for the privileged roles described here (e.g. infrastructure operators, data custodians) but as it grows multiple entities can perform each role (for example, in different jurisdictions). 
 
 ## Governance
 
