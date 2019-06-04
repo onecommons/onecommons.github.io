@@ -6,7 +6,7 @@
 
 OneCommons is funded through end-user subscriptions that provide access to premium services beyond a free tier. In this regard, OneCommons is like Netflix for web applications and SAAS services, where the user pays one monthly fee to get access to all the services running on OneCommons.
 
-All the actors in the OneCommons ecosystem can earn rights to a share of the subscription revenue through the ownership of CommonCents tokens. The allocation of these tokens is determined by the end-user's consumption of services -- the dependency graph of the services and projects that end-user's usage depends on provides the allocation flow. But each of those entities has the autonomy to establish actual allocation between them. See [allocation](#allocation).
+All the actors in the OneCommons ecosystem can earn rights to a share of the subscription revenue through the ownership of CommonCents tokens. The allocation of these tokens is determined by the end-user's consumption of services -- the dependency graph of the services and projects that end-user's usage depends on provides the allocation flow. But each of those entities has the autonomy to establish actual allocation between them. See [allocation](#token-allocation).
 
 Providers and contributors get paid by redeeming their tokens for cash as described below. Because the value of a share will grow as the platform grows these CommonCents tokens can be used for investment and funding. Thus they provide a bootstrapping mechanism to incentivize everyone to get involved early. Though CommonCents tokens utilize the block chain for security, privacy, and low transaction costs it relies on a unique marketplace that guarantees liquidity and price stability.
 
@@ -64,7 +64,7 @@ This is sets a ceiling on the price of a token. If the floor is higher than this
 
 ### Investment Capital
 
-If the ceiling is higher the floor then the cash reserve will be exceed the amount of cash needed for the redemption of the tokens. This extra cash can be invested as capital to fund the growth of the platform.
+If the ceiling is higher than the floor then the cash reserve will be exceed the amount of cash needed for the redemption of the tokens. This extra cash can be invested as capital to fund the growth of the platform.
 
 As the number of active subscriptions grows the value of each token grows. And if contributors or end-users hold onto their tokens instead of redeeming them (for cash or subscriptions, respectively) the price further goes up. Conversely, as they redeem their tokens the price goes down. Thus tokens can serve as means of raising capital for the development of the platform -- the more tokens that are held as an investment, the greater the excess cash reserve available to use as capital.
 

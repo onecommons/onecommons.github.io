@@ -1,8 +1,8 @@
 # Project Income flow and capitalization
 
-## Token Distribution to contributors
+## How Tokens are Distributed to Contributors
 
-Each project chooses how a token received by the project is distributed and these rules implemented as smart contracts. These smart contracts can encode wide variety of rules, such as:
+Each project chooses how a [token](./economics) received by the project is distributed and these rules implemented as smart contracts. These smart contracts can encode wide variety of rules, such as:
 
 * Support assigning a contributor's allocation to another owner so there is an investment mechanism for that capital.
 * Treat allocations like shares that dilutes the other allocations as more shares are created.
