@@ -8,7 +8,7 @@ Furthermore, the cloud's deployment history itself is public and fully reproduci
 
 As a happy side-effect of this design, these building blocks can also be deployed outside of OneCommons' infrastructure.
 
-### Cooperative Development and Operations
+### Decentralized DevOps: Cooperative Development and Operations
 
 A primary goal of this architecture is to enable the open source development model to be applied to collaboratively running live, production services.
 

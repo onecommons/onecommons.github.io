@@ -1,7 +1,15 @@
 {::options parse_block_html="true" /}
 # Overview
 
-At its simplest, OneCommons is a platform for developing and running open source web applications and services. This schematic illustrates the core functionality it provides:
+OneCommons is a not-for-profit project designing a cloud platform for hosting your website or web service
+much like [Amazon Web Services](https://aws.amazon.com) or [Google Cloud Platform](https://cloud.google.com/) but with these crucial differences:
+
+* The platform itself is open source and provides free hosting for applications but they must also be open source.
+* The platform &mdash; not individual websites &mdash; manages user data; this both gives users strict control and enables it to be easily re-used.
+* Users can pays a single, fixed subscription fee for premium service which gets distributed all participants.
+* The platform is not single entity, rather it is a decentralized ecosystem designed to support Internet-scale resilience and growth.
+
+# Architecture
 
 <div class='has-text-centered'>
 
@@ -10,57 +18,47 @@ At its simplest, OneCommons is a platform for developing and running open source
 </div>
 
 * [Cloud Services](./cloud) Free hosting and cloud services that can run most open source web applications with relatively minor modifications.
-* [Funding](./economics) Opportunities for compensation and funding for all participants by pooling and distributing subscription fees.
+* [Funding](#compensation) Opportunities for compensation and funding for all participants by pooling and distributing subscription fees.
 * [DataCommons](./datacommons) At the heart of OneCommons is a decentralized datastore enables data and user identities to be shared throughout the platform while guaranteeing users visibility and control over their data.
 
-## OneCommons Ecosystem
+## The OneCommons [ecosystem](./ecosystem) and funding
 
-OneCommons is designed for Internet-scale resilience and scalability through decentralization and democratic governance. As such it is not a single entity but rather a set of participants, open to all, both commercial and non-commercial, bound together by a set of agreements and protocols. 
+The OneCommons [ecosystem](./ecosystem) consists of a variety of individuals and entities: For example, the developers who write the code that runs on the platform; site operators who run the website the user visits, and cloud providers who provide the hardware upon which the platform runs. Each of these receive payments that ultimately come from end-user subscription fees: An end-user can pay a single, fixed subscription fee for using the service on a monthly basis. Based on the user's usage, the subscription fee is divided among participating organizations as follows:
 
-The following roles provide the functionality described above:
+* [Site and Service Operators](ecosystem#site-and-service-operators): for the websites that were visited and for the services those sites utilized.
+* [Cloud Providers](ecosystem#cloud-providers): for the servers, bandwidth, etc that were used. 
+* [Developer projects](ecosystem#developers): for the code that was run by these sites and services.
+* [Users](ecosystem#users): for consumed data and content that were authored by users.
+* [Platform roles](ecosystem#platform-roles): for the overhead of running the platform.
 
-<div class='has-text-centered'>
+The owners of the each of these organizations can choose to further divide their share amongst the individual participants in their organization. A cloud provider or site operators that is a commercial entity may choose keep their compensation and pay their employees as they see fit but collaborative projects -- such as an open-source developer project -- may choose to set up allocation rules for its contributors. This is easy because this subscription fee share is allocated using CommonCents tokens.
 
-![Ecosystem](images/onecommons-ecosystem.svg)
+### [CommonCents](./economics) tokens
 
-</div>
+Subscription fees are paid for in dollars or equivalent but internally they are converted to CommonCents tokens. A token is valued as a share of the platform's total subscription revenue. As the usage of resources, services, code and data are tracked by the platform, recipients receive their share in tokens. They can choose to redeem them in immediately for dollars but if they choose to hold them their value will grow as the platform grows.
 
-### Roles for groups or commercial entities
+# Why all this?
 
-**Site and Service Operators** own and operate the websites and web services hosted by the OneCommons cloud. For the most part, end-users interact directly with the websites owned by site operators and the site operators utilize OneCommons much like they would Amazon Web Services or Google Cloud Platform. They utilize open source code managed by developers.
+The above design was driven by the following requirements for success:
 
-**Cloud Providers**: provide the physical and virtual hosting for OneCommons' infrastructure. They could be existing cloud hosting companies that own their own data centers or run on top of a hosting service. 
+#### Provide compelling incentives for all participants:
 
-### Roles for Individuals
+* Site operators: 
+* Developers: finally clear open-source developers
+* Business end-users: Clear economic value for businesses paying for SAAS services, such as a lack of vendor lock-in and a consistent all-you-can-eat payment model.
+* Consumers: Trust and control
 
-**Developers**: Responsible for all managing or developing any and all code that runs on the platform. They may also act for site operators but code development is a distinct role compensated separately. All code development is organized as projects.
+#### Have an Unfair Competitive Advantage over Proprietary Platforms
 
-**Users** maintain their OneCommons identities across sites and own the data they create. They can optionally pay a subscribe fee for premium services. Users' participation gives them a stake in OneCommons decision making and earn CommonCents tokens.
+* Trust and transparency [Governance](./governance)
+* Reduced cost structures: 
+* Reduced economic rent: fundamentally, proprietary platforms. OneCommons reduce costs
 
-### Platform roles
+#### Potential economics of scale and network effects:
+[DataCommons](./datacommons)
 
-The job of running the OneCommons platform itself is divided up into roles that could be fulfilled by independent entities. In the beginning onecommons.org will be responsible for these roles but a key for its long-term growth is to have independent entities to fulfill these roles. But as they need to be entrusted with privileged access to systems and data their numbers would be limited.
+#### Be Realistic:
 
-**Infrastructure Operators**: Manage and administer the cloud infrastructure (for example the Kubernetes control pane) upon which the services and sites running on the platform depend.
-
-**Data Custodians**: Manage the DataCommons. Entrusted with data keys and write access to the DataCommons block chain.
-
-**Financial Custodians** provide the financial gateways that enables users purchase subscriptions and CommonCents tokens. They are also responsible for maintaining the currency reserves that are used to guarantee liquidity and price stability. Multiple ones could exist, for example, in different jurisdictions.
-
-**OneCommons.org**: the not-for-profit entity entrusted with [governance](./governance), oversight of core infrastructure development, certification of participating organizations.
-
-## Compensation
-
-The end-user pays a single, fixed subscription fee for using the service on a monthly basis. Based on the user's usage, the subscription fee is divided amongst the above roles as follows:
-
-* Site and Service Operators: for the websites that were visited and for the services those sites utilized.
-* Cloud Providers: for the servers, bandwidth, etc that were used. 
-* Developer projects: for the code that was run by these sites and services.
-* Users: for consumed data and content that were authored by users.
-* Platform roles: for the overhead of running the platform.
-
-The owners of the each of these roles can choose to further divide their share amongst the individual participants in their organization. A cloud provider or site operators that is a commercial entity may choose and pay their employees as they see fit but the founder of an open source developer project may choose to set up allocation rules for its contributors. This is easy because this subscription fee share is allocated using CommonCents tokens.
-
-## CommonCents tokens
-
-Subscription fees are paid for in dollars or equivalent but internally they are converted to CommonCents tokens. A token is valued as a share of the platform's total subscription revenue. As the usage of resources, services, code and data are tracked by the platform recipients receive their share in tokens. They can choose to redeem them in immediately for dollars but if they choose to hold them, their value will grow as the platform grows.
+* Have [Cloud platform](cloud) that works with today's applications
+* Staged [roadmap](./roadmap) that provides immediate value today 
+* [Incentivize](#commonCents-tokens) early adopters

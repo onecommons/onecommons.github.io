@@ -6,6 +6,8 @@ permalink: "/join"
 
 OneCommons' design and development is 100% dependent on volunteer participation. It is in its earliest stage of development but if enough of us strive to make this will happen, it will happen. And through [CommonCents](economics), the earliest participants have the biggest growth opportunities for their contributions.
 
+To build OneCommons we will need you--we need cloud service providers, developers, infrastructure operators and users to run its open source service. Read The Money below about how you will get paid for this.
+
 ## How to participate
 
 1. Create an account.
