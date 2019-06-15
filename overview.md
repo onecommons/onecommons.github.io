@@ -6,7 +6,7 @@ much like [Amazon Web Services](https://aws.amazon.com) or [Google Cloud Platfor
 
 * The platform itself is open source and provides free hosting for applications but they must also be open source.
 * The platform &mdash; not individual websites &mdash; manages user data; this both gives users strict control and enables data to be easily re-used.
-* Users can pays a single, fixed subscription fee for premium service which gets distributed all participants.
+* Users can pays a single, fixed subscription fee for premium service which gets distributed to participants.
 * The platform is not single entity, rather it is a decentralized ecosystem designed to support Internet-scale resilience and growth.
 
 ## The OneCommons [ecosystem](./ecosystem)
@@ -34,12 +34,12 @@ Internally, these payments are made by allocating [CommonCents](./economics) tok
 </div>
 
 * [Cloud Services](./cloud) Free hosting and cloud services that can run most open source web applications with relatively minor modifications.
-* [Funding](#compensation) Opportunities for compensation and funding for all participants by pooling and distributing subscription fees.
+* [Funding](./economics) Opportunities for compensation and funding for all participants by pooling and distributing subscription fees.
 * [DataCommons](./datacommons) At the heart of OneCommons is a decentralized datastore enables data and user identities to be shared throughout the platform while guaranteeing users visibility and control over their data.
 
 # Why all this?
 
-The above design was driven by the following requirements for success:
+For users to take back control of the Internet we need a platform that has the potential to compete with the largest platforms on the Internet. It will need to:
 
 #### Have an Unfair Competitive Advantage over Proprietary Platforms
 
@@ -62,7 +62,7 @@ We need advantages over proprietary alternatives that they won't be able to prov
 We need the same economics of scale and network effects (the more people use it, the more useful it becomes) that has driven the consolidation of Internet around a few big players:
 
 * The [DataCommons](./datacommons) enables code, data and services can be shared, reused and remixed across the platform, just as a company is free to internally leverage its proprietary data and services.
-* A funding mechanism that enable independent entities to collaborate with aligned economic incentives, much like business units within a corporation.
+* [Economics](./economics) that enables independent entities to collaborate with aligned economic incentives, much like business units within a corporation.
 
 #### Be Realistic:
 
@@ -70,4 +70,4 @@ How can we get from here to there?
 
 * The [Cloud platform](cloud) should work with today's open source applications.
 * Staged [roadmap](./roadmap) that so we can provide immediate value today.
-* [Incentivize](#commonCents-tokens) early adopters
+* [Incentivize](economics#commoncents) early adopters
