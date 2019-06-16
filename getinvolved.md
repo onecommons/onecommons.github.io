@@ -2,11 +2,11 @@
 permalink: "/join"
 ---
 
-## Be realistic, demand the impossible
+## Be realistic — demand the impossible
 
-OneCommons' design and development is 100% dependent on volunteer participation. It is in its earliest stage of development but if enough of us strive to make this will happen, it will happen. And through [CommonCents](economics), the earliest participants have the biggest growth opportunities for their contributions.
+OneCommons' design and development is 100% dependent on volunteer participation. Despite the early stage of development, OneCommons will happen if enough of us strive to make it happen. And through [CommonCents](economics), the earliest participants have the biggest growth opportunities for their contributions.
 
-To build OneCommons we will need you--we need cloud service providers, developers, infrastructure operators and users to run its open source service. Read The Money below about how you will get paid for this.
+To build OneCommons we need you -- cloud service providers, developers, infrastructure operators and users -- to help run this open source platform. See below for more on how you will get paid for this.
 
 ## How to participate
 
@@ -27,4 +27,4 @@ The steps for this bootstrapping phase are:
 3. After a few months, auction off new tokens to set price expectations and refresh the token reserve.
 4. Open registration period to give contributors an opportunity to redeem the tokens that were allocated to them (using the initial reserve price).
 
-Steps 2-4 could be repeated until the launch of the platform depending on capital needs.
+Steps 2-4 can be repeated until the launch of the platform, depending on capital needs.

@@ -32,6 +32,10 @@ header {
   color: black;
 }
 
+.site-footer {
+  text-align: center; 
+}
+
 /*
 h1, h2 {
   color: #959ea1;
@@ -47,3 +51,13 @@ a:link, a:visited {
     text-decoration: none;
 }
 */
+
+@import url('https://fonts.googleapis.com/css?family=IM+Fell+Double+Pica:400i&display=swap');
+.title {
+    font-family: 'IM Fell Double Pica', serif;
+    font-size: 2em;
+  }
+.htitle {
+  padding: 10px;
+  border-radius:10px;
+}
