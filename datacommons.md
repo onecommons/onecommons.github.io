@@ -1,28 +1,27 @@
 # DataCommons
 
-DataCommons is the persistency layer for OneCommons -- all applications and services running on the platform use it to store their persistent data and state.
+DataCommons is the persistency layer for OneCommons -- all applications and services running on the platform are required to store persistent data and state in this layer. Shared and isolated persistency services will enable applications and services to:
 
-By requiring app and services running on the platform to use these shared and isolated persistency services enables them to:
-
-* meet their obligation to protect private and personal data and make any public data received or generated freely accessible.
+* meet obligations to protect private and personal data
+* meet obligations to make accessible public data, received or generated 
 * be easily relocatable across multiple cloud providers
-* and to be forked and remixed
+* to be forked and remixed
 
-But most importantly, any content and data associated with a user is available outside the app, based on the user's wishes. That way everyone benefits, not a few corporations that are trying to lock you into their platforms. Over time we will create a pool of knowledge that surpasses what any one company can create. This is key to both OneCommons' "unfair" competitive advantage over proprietary alternatives and its long-term goal of creating a free knowledge commons that will help us unlock and harness our vast potential for creativity and human agency.
+Most importantly, any content and data associated with a user becomes available outside the app according to each user's preference. Everyone benefits from this model, not just a handful of corporations seeking to lock us into their platforms. Over time we will create a pool of knowledge surpassing what any one closed platform can create. This is key to both OneCommons' "unfair" competitive advantage over proprietary alternatives, and its long-term goal of a free knowledge commons that unlocks and harnesses human creativity and agency.
 
 ## Privacy and user control
 
-The DataCommons gives users control and visibility over content they author and the data generated as a result of their activity. All such content and data ownership and provenance is tracked and annotated with sharing rights that fall into one of these three categories:
+The DataCommons gives users control and visibility over content they author, and the data generated as a result of their activity. All such content and data ownership and provenance is tracked and annotated with sharing rights that fall into one of these three categories:
 
-**Private** data is data is sensitive data that the should only be made available to apps and services on a need-to-know basis. For example, passwords or personally identifiable information (PII) like social security numbers.
+**Private** --- sensitive data that the should only be made available to apps and services on a need-to-know basis. For example, passwords or personally identifiable information (PII) like social security numbers.
 
-**Public** data is data the user has agreed to license with an open source, open data, or creative commons license and is available to all. For example, if a user writes public product review app, that will be accessible both inside and outside of the OneCommons platform -- as opposed to proprietary websites that make essentially control those contributions.
+**Public** --- data the user has agreed to license with an open source, open data, or creative commons license and is available to all. For example, if a user writes public product review app, that will be accessible both inside and outside of the OneCommons platform -- as opposed to proprietary websites that make essentially control those contributions.
 
-**Personal** data is data that user wishes to maintains control over who and where can be accessed. For example, a post you only want to share with your friends or appear in the context of a particular app.
+**Personal** --- data that user wishes to maintains control over who and where can be accessed. For example, a post you only want to share with your friends or appear in the context of a particular app.
 
-Personal data also includes creative works the the author doesn't wish to release under a public license -- we want to support apps likes blogs, or music sharing platform like SoundCloud where it is important for users to retain their rights to their content.
+Personal data also includes creative works the the author doesn't wish to release under a public license -- to support apps likes blogs, or music sharing platform like SoundCloud where it is important for users to retain their rights to their content.
 
-The DataCommons enables the creation of management tools that give users the ability to see and manage exactly how their data and content is being used across all apps running on the platform.
+The DataCommons enables the creation of management tools that give users the ability to manage exactly how their data and content is being used across all apps running on the platform.
 
 ## OneCommons' superpower: forking and remixing of live apps
 
@@ -33,7 +32,7 @@ All this is made possible by the unique architecture of OneCommons:
 * Because all applications running on the platform are open source and deployed through fully reproducible processes, it is possible to automatically deploy new instances of an application.
 * All the persistent data on the platform is stored in the DataCommons along with their associated rights and permissions. More so, it's [CommitLog](./datacommons-architecture#commitlog) will be capable of handling divergent changes even in the face of schema changes.
 
-Furthermore, its economics incentives are aligned to encourage applications to play nice with remixing and sharing data: Developers continue receive compensation for their code's usage regardless of who is running it. And even competitive site operators gain when the data they manage is made more valuable as it is used in new and different ways.
+Furthermore, its economic incentives are aligned to encourage applications to play nice with remixing and sharing data: Developers continue receive compensation for their code's usage regardless of who is running it. And even competitive site operators gain when the data they manage is made more valuable as it is used in new and different ways.
 
 This power is not without its costs: Full support for two-way data syncing can require significant changes to many applications. Thorny issues around trademarks, trade dress, and consumer confusion need to be resolved. But it opens tremendous opportunities, as the following story illustrates.
 
@@ -49,6 +48,6 @@ Now there are several forks of the original site but they all are sharing same d
 
 Meanwhile, as the dataset grows it becomes more useful. One developer uses it to power an URL thumbnail API service, which is rapidly adopted by other apps on the platform. Another developer uses the data to build a service for improving the relevance of search results. 
 
-A few users have an outsized impact as they obsessively organize and expand their bookmarks and enjoy following how their contributions are being adopted throughout platform. It's exciting to watch their CommonCents accumulate -- it's not worth much but its fun and motivating to watch and with the OneCommons platform growing so fast, who knows, maybe someday it will.
+A few users have an outsized impact as they obsessively organize and expand their bookmarks, enjoying seeing how their contributions are adopted throughout the platform. They are excited to watch their CommonCents accumulate -- it may not be worth much but it's fun and motivating to watch. But with the OneCommons platform growing so fast, who knows?
 
 [Learn more about DataCommons' architecture.](datacommons-architecture)
