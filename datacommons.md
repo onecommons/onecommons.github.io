@@ -1,5 +1,7 @@
 # DataCommons
 
+At the heart of OneCommons is a decentralized datastore enables data and user identities to be shared throughout the platform while guaranteeing users visibility and control over their data.
+
 DataCommons is the persistency layer for OneCommons -- all applications and services running on the platform are required to store persistent data and state in this layer. Shared and isolated persistency services will enable applications and services to:
 
 * meet obligations to protect private and personal data

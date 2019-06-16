@@ -1,6 +1,6 @@
 # DataCommons Architecture
 
-The fundamental layers of the DataCommons are illustrated here:
+The fundamental layers of the [DataCommons](datacommons) are illustrated here:
 
 ![DataCommons](images/datacommons.svg)
 

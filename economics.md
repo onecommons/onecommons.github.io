@@ -39,17 +39,17 @@ If a user subscribes to one of these tiers they will have access to all services
 
 #### Pricing
 
-The prices for end-user subscription tiers are fixed system-wide but relatively immaterial since there can be a range of tiers. What is significant is the resources available to anonymous and free tiers -- this is primarily set by cloud providers based on how much of a loss leader they want to bake into the rates they charge the platform.
-
-Despite the fixed subscription fees, individual entities in the [ecosystem](ecosystem) have control of their prices:
+Despite the fact that subscription fees are fixed platform-wide, individual entities in the [ecosystem](ecosystem) have control over how the price the services they provide:
 
 * Site and service operators have control over their pricing by choosing what service levels they want to provide for different subscription tiers.
 
-* Cloud providers have the freedom to set the prices that charge the platform.
+* Cloud providers are free to set the prices for the services they provide to the platform.
 
 * Developer projects can have control over pricing by negotiating [allocation rights](./allocation) directly with service operators. 
 
 * Individual contributors exert control by choosing projects with favorable allocation policies.
+
+The prices for end-user subscription tiers themselves are relatively immaterial as there can be a range of tiers. What is significant is the resources available to the anonymous and free tiers -- this is primarily set by cloud providers based on how much of a loss leader they want to bake into the rates they charge the platform.
 
 ## [CommonCents](./commoncents) tokens
 

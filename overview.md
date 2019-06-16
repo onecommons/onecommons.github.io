@@ -1,11 +1,11 @@
 {::options parse_block_html="true" /}
 # Overview
 
-OneCommons is a cloud platform for running open source web applications (think a free [AWS](https://aws.amazon.com)) that:
+OneCommons is a [cloud platform](./cloud) for running open source web applications (think a free [AWS](https://aws.amazon.com)) that:
 
-* Provides users with strict control over their data while enabling it to be easily shared across the platform. 
-* Gives users access to premium services through a single subscription fee which is distributed to developers and other participants. 
-* Is organized as a decentralized ecosystem designed for Internet-scale resilience and growth.
+* Provides users with strict control over their data while enabling it to be easily shared across the platform (the [DataCommons](datacommons)).
+* Gives users access to premium services through a single subscription fee which is distributed to developers and other participants (using [CommonCents](./economics)).
+* Is organized as a [decentralized](governance) ecosystem designed for Internet-scale resilience and growth.
 
 OneCommons is not-for-profit project in an early stage of [development](roadmap).
 
@@ -24,18 +24,6 @@ Based on the user's usage, their subscription fee is divided among participating
 * [Platform roles](ecosystem#platform-roles): for the overhead of running the platform.
 
 Internally, these payments are made by allocating [CommonCents](./economics) tokens to these participants via smart contracts. A CommonCents token is valued as a share of the platform's total subscription revenue. This mechanism is designed to make it easy for participants to develop and experiment with different compensation and capitalization strategies while still providing price stability and liquidity. Learn more [here](./economics).
-
-# Architecture
-
-<div class='has-text-centered'>
-
-![architecture](images/overview.svg)
-
-</div>
-
-* [Cloud Services](./cloud) Free hosting and cloud services that can run most open source web applications with relatively minor modifications.
-* [Funding](./economics) Opportunities for compensation and funding for all participants by pooling and distributing subscription fees.
-* [DataCommons](./datacommons) At the heart of OneCommons is a decentralized datastore enables data and user identities to be shared throughout the platform while guaranteeing users visibility and control over their data.
 
 # Why all this?
 
@@ -68,6 +56,6 @@ We need the same economics of scale and network effects (the more people use it,
 
 How can we get from here to there?
 
-* The [Cloud platform](cloud) should work with today's open source applications.
+* The [Cloud platform](cloud) should work with today's open source web applications requiring minor modifications.
 * Staged [roadmap](./roadmap) that so we can provide immediate value today.
 * [Incentivize](economics#commoncents) early adopters

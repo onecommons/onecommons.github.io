@@ -86,9 +86,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.575507"
-     inkscape:cx="253.3884"
-     inkscape:cy="188.6662"
+     inkscape:zoom="1.1140517"
+     inkscape:cx="121.27516"
+     inkscape:cy="201.42788"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -120,7 +120,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -177,14 +177,14 @@
        id="rect4539"
        width="80.056099"
        height="19.93862"
-       x="75.047493"
+       x="69.226654"
        y="141.20192" />
     <rect
        style="fill:none;stroke:#000000;stroke-width:0.68941563;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="rect6796"
        width="79.935196"
        height="19.592487"
-       x="75.107948"
+       x="69.287109"
        y="131.72191" />
     <path
        sodipodi:type="spiral"
@@ -198,16 +198,16 @@
        sodipodi:argument="-17.943863"
        sodipodi:t0="0.87287766"
        d="m 88.557102,122.89802 c 0.07612,-3.49579 3.132788,-6.25321 6.590659,-6.16664 3.579126,0.0896 6.472629,3.10227 6.589619,6.64892"
-       transform="matrix(5.8194237,0,0,3.3183448,-441.71643,-293.38282)" />
+       transform="matrix(5.8194237,0,0,3.3183448,-445.94978,-294.97033)" />
     <text
        xml:space="preserve"
        style="font-style:normal;font-weight:normal;font-size:20.67074013px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.51676846"
-       x="92.747879"
+       x="86.92704"
        y="138.42126"
        id="text8691"><tspan
          sodipodi:role="line"
          id="tspan8689"
-         x="92.747879"
+         x="86.92704"
          y="138.42126"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.64444447px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.51676846">Site Operators</tspan></text>
     <text
@@ -224,46 +224,46 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.26829529px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.51676846"
-       x="90.232239"
-       y="111.47495"
+       x="87.057236"
+       y="109.3583"
        id="text8717"><tspan
          sodipodi:role="line"
          id="tspan8715"
-         x="90.232239"
-         y="111.47495"
+         x="87.057236"
+         y="109.3583"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.64444447px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.51676846">Data Custodians</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.26829529px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.51676846"
-       x="63.572701"
-       y="125.27857"
+       x="61.985199"
+       y="126.86607"
        id="text9727"><tspan
          sodipodi:role="line"
          id="tspan9725"
-         x="63.572701"
-         y="125.27857"
+         x="61.985199"
+         y="126.86607"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.51219749px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.51676846">Users</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.26829529px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.51676846"
-       x="138.00272"
-       y="124.70438"
+       x="133.24028"
+       y="126.82104"
        id="text9731"><tspan
          sodipodi:role="line"
          id="tspan9729"
-         x="138.00272"
-         y="124.70438"
+         x="133.24028"
+         y="126.82104"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.51219749px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.51676846">Developers</tspan></text>
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.89024639px;line-height:1.25;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.51676846"
-       x="86.430534"
-       y="90.074692"
+       x="84.843033"
+       y="89.545525"
        id="text9735"><tspan
          sodipodi:role="line"
          id="tspan9743"
-         x="86.430534"
-         y="90.074692"
+         x="84.843033"
+         y="89.545525"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93888903px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.51676846">Financial Custodians</tspan></text>
     <text
        xml:space="preserve"
@@ -312,12 +312,12 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="79.237984"
+       x="73.417145"
        y="147.92821"
        id="text2497"><tspan
          sodipodi:role="line"
          id="tspan2495"
-         x="79.237984"
+         x="73.417145"
          y="147.92821"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.64444447px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.26458332">Infrastructure Operators</tspan></text>
     <text
@@ -334,13 +334,64 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
-       x="87.571671"
+       x="81.750832"
        y="158.28325"
        id="text2505"><tspan
          sodipodi:role="line"
          id="tspan2503"
-         x="87.571671"
+         x="81.750832"
          y="158.28325"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.3499999px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.26458332">Cloud Providers</tspan></text>
+    <rect
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.49935466;stroke-miterlimit:4;stroke-dasharray:0.49935462, 0.49935462;stroke-dashoffset:0;stroke-opacity:1"
+       id="rect1621"
+       width="55.84148"
+       height="17.842041"
+       x="81.200806"
+       y="103.14751" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="103.04459"
+       y="116.46223"
+       id="text1625"><tspan
+         sodipodi:role="line"
+         id="tspan1623"
+         x="103.04459"
+         y="119.21141"
+         style="stroke-width:0.26458332" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="93.399612"
+       y="118.91309"
+       id="text1629"><tspan
+         sodipodi:role="line"
+         id="tspan1627"
+         x="93.399612"
+         y="118.91309"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333311px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.26458332">Datacommons</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="89.744781"
+       y="58.750587"
+       id="text1633"><tspan
+         sodipodi:role="line"
+         id="tspan1631"
+         x="89.744781"
+         y="61.499775"
+         style="stroke-width:0.26458332" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:10.58333302px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="104.42754"
+       y="97.454765"
+       id="text1637"><tspan
+         sodipodi:role="line"
+         id="tspan1635"
+         x="104.42754"
+         y="97.454765"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.64444447px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;fill:#003700;fill-opacity:1;stroke-width:0.26458332">$</tspan></text>
   </g>
 </svg>
