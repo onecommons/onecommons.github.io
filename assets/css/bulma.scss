@@ -1,14 +1,24 @@
 ---
 ---
 
+/*
+Logo Red: #DB0000
+Logo Dark Grey: #383838
+(Button or Section) Dark Blue: #214862
+
+(Background) Light Blue: #DEFDFF
+(Background) Light Green: #E8FDE3
+(Background) Tan: #FFF6E3
+*/
+
 $gray: #454C52;
-$red: #C14566;
-$green: #398277;
+$red: #DB0000;
+$green: #E8FDE3;
 $purple: #403D58;
 $yellow: #FFD45E;
-$washedblue: #f6fffe;
-$primary: $purple;
-$lightblue: #cdecff;
+$lightblue: #DEFDFF;
+$tan: #FFF6E3;
+$primary: $red;
 
 $family-sans-serif: Muli, BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
 $family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier, monospace;
@@ -58,11 +68,6 @@ h1, h2, strong {
   background-color: $yellow;
 }
 
-.hero {
-  background-color: transparent;
-  background-image: url(pattern.png);
-}
-
 .principles {
   h3 {
    font-size: 1.2rem;
@@ -84,13 +89,16 @@ h1, h2, strong {
 }
 
 .feature-button {
+  border-radius: 16px;;
   align-self:flex-end;
   padding: 8px;
+  background-color: $red;
 }
 
 .feature-button a {
   @extend .button, .is-link;
   width: 100%;
+  background-color: $red;
 }
 
 .feature-image {
@@ -128,6 +136,10 @@ h1, h2, strong {
 }
 
 .washed {
+  background-color: $tan;
+}
+
+.lightblue {
   background-color: $lightblue;
 }
 
@@ -150,12 +162,8 @@ h1, h2, strong {
 
 .green {
   background-color: $green;
-  color: white;
   .highlight {
     background-color: $purple;
-  }
-  a {
-    color: white;
   }
   code {
     color: white;
@@ -165,5 +173,5 @@ h1, h2, strong {
 }
 
 .site-footer {
-  margin-top: 4rem;
+  text-align: center;
 }
