@@ -31,17 +31,17 @@ For users to take back control of the Internet we need a platform that has the p
 
 #### Provide compelling incentives for all participants:
 
-* Developers: open-source developers finally can get paid!
+* Developers: open-source developers finally can get directly paid for code they write.
 * Site operators: dramatically lowers barriers to entry for small-scale SaaS operators by providing free infrastructure, market access, and simple payment mechanisms.
 {::comment} * Cloud providers: Low overhead market opportunity {:/comment}
-* Business end-users: get a simple all-you-can-eat payment model for a wide variety of SAAS services and all the benefits of avoiding vendor lock-in.
+* Business end-users: a simple flat subscription fee provides access to wide variety of SAAS services with all the benefits of avoiding vendor lock-in.
 * Consumers: Gain trust and control, as well as access to the diversity of customized variations that arises from having no walled gardens.
 
 #### Have "Unfair Competitive Advantages" over Proprietary Platforms
 
 We need advantages over proprietary alternatives that they won't be able to provide by their very nature:
 
-* Greater trust and transparency because fundamentally the platform isn't proprietary but designed to serve the interests of all participants through not-for-profit, decentralized [Governance](./governance). 
+* Greater trust and transparency because fundamentally the platform isn't proprietary but designed to serve the interests of all participants through not-for-profit, [decentralized](decentralization) [governance](./governance). 
 * Reduced cost-structure: Proprietary solutions re-invent the wheel with the same baseline functionality and have constant pressure to add to marginal functionality and complexity to "lock-in" the customer. In contrast, the economic incentives on OneCommons encourage re-use.
 * Reduced economic rent: Owners of proprietary platforms are in a tremendous position to extract economic rent and market control.
 
@@ -56,6 +56,6 @@ We need the same economics of scale and network effects (the more people use it,
 
 How can we get from here to there?
 
-* The [Cloud platform](cloud) should work with today's open source web applications requiring minor modifications.
-* Staged [roadmap](./roadmap) that so we can provide immediate value today.
-* [Incentivize](economics#commoncents) early adopters
+* The [cloud platform](cloud) should work with today's open source web applications with minimal modifications.
+* A staged [roadmap](./roadmap) that provides immediate value even at the earliest stages.
+* [Incentivize](economics#commoncents-tokens) early adopters.
