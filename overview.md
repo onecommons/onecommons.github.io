@@ -5,7 +5,7 @@ OneCommons is a [cloud platform](./cloud) for running open source web applicatio
 
 * Provides users with strict control over their data while enabling it to be easily shared across the platform (the [DataCommons](datacommons)).
 * Gives users access to premium services through a single subscription fee which is distributed to developers and other participants (using [CommonCents](./economics)).
-* Is organized as a [decentralized](governance) ecosystem designed for Internet-scale resilience and growth.
+* Is organized as a [decentralized](decentralization) ecosystem designed for Internet-scale resilience and growth.
 
 OneCommons is not-for-profit project in an early stage of [development](roadmap).
 
