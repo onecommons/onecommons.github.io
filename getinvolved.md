@@ -1,7 +1,3 @@
----
-permalink: "/join"
----
-
 ## Be realistic — demand the impossible
 
 OneCommons' design and development is 100% dependent on volunteer participation. Despite the early stage of development, OneCommons will happen if enough of us strive to make it happen. And through [CommonCents](economics), the earliest participants have the biggest growth opportunities for their contributions.
