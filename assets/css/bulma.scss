@@ -44,8 +44,9 @@ $body-background-color: #fafafa;
 img {
   max-width: 100%;
 }
+/* #2ECC40 */
 a {
-  color: #2ECC40;
+  color: $red;
 }
 h1, h2, strong {
   color: #111;
