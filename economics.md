@@ -24,7 +24,7 @@ but determining how to assign value to that usage is a fundamentally hard proble
 
 These fixed percentages are essentially a minimum and it is expected site and platform operators would negotiate higher percentages with developers based on their needs, essentially commissioning new development or maintenance. To prevent free-riders, we could require that if one operator grants special allocation rights than all operators need to follow them.
 
-The owners of the each of these organizations can choose to further divide their share amongst the individual participants in their organization. A cloud provider or site operators that is a commercial entity may choose keep their compensation and pay their employees as they see fit but collaborative projects -- such as an open-source developer project -- may choose to set up allocation rules for its contributors. This is easy because this subscription fee share is allocated using CommonCents tokens.
+The owners of these organizations can choose to further divide their share amongst the individual participants in their organization. A cloud provider or site operators that is a commercial entity may choose keep their compensation and pay their employees as they see fit but collaborative projects -- such as an open-source developer project -- may choose to set up allocation rules for its contributors. This is easy because this subscription fee share is allocated using CommonCents tokens.
 
 #### Subscription Tiers
 
@@ -45,7 +45,7 @@ Despite the fact that subscription fees are fixed platform-wide, individual enti
 
 * Cloud providers are free to set the prices for the services they provide to the platform.
 
-* Developer projects can have control over pricing by negotiating [allocation rights](./allocation) directly with service operators. 
+* Developer projects can have control over pricing by negotiating allocation rights directly with service operators. 
 
 * Individual contributors exert control by choosing projects with favorable allocation policies.
 

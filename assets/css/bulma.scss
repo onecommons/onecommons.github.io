@@ -19,6 +19,7 @@ $yellow: #FFD45E;
 $lightblue: #DEFDFF;
 $tan: #FFF6E3;
 $primary: $red;
+$link: $red;
 
 $family-sans-serif: Muli, BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
 $family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier, monospace;
@@ -44,10 +45,7 @@ $body-background-color: #fafafa;
 img {
   max-width: 100%;
 }
-/* #2ECC40 */
-a {
-  color: $red;
-}
+
 h1, h2, strong {
   color: #111;
 }
