@@ -38,11 +38,13 @@ Furthermore, its economic incentives are aligned to encourage applications to pl
 
 This power is not without its costs: Full support for two-way data syncing can require significant changes to many applications. Thorny issues around trademarks, trade dress, and consumer confusion need to be resolved. But it opens tremendous opportunities, as the following story illustrates.
 
-## A OneCommons fairy tale
+## A OneCommons fairy-tale
+
+One day soon this might not sound far-fetched!
 
 Social bookmarking websites have come and gone over the years as no one has figured how to build one that please the VCs -- they become trendy, users put in a lot of effort and then they disappear.
 
-But with OneCommons a couple of developers dust off an old open-source delicio.us clone, freshen it up, and runs it on the platform for free. 
+But with OneCommons a couple of developers dust off an old open-source de.licio.us clone, freshen it up, and runs it on the platform for free.
  
 As it grows in popularity, a young math whiz in a far-off country, intrigued with her access to the dataset and compute power, releases a fork with an awesome "You might also like" machine learning engine that she developed.  Another popular fork is created by a designer who re-skinned the site. 
  

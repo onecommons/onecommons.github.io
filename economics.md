@@ -2,7 +2,7 @@
 
 # Introduction
 
-OneCommons is funded by end-users paying subscription fees to access premium services beyond a free tier. In this way OneCommons is like a Netflix for web applications and SaaS services, where the user pays one monthly fee to get access to all the services running on OneCommons.
+OneCommons will be funded by end-users paying subscription fees to access premium services beyond a free tier. In this way OneCommons is like a Netflix for web applications and SaaS services, where the user pays one monthly fee to get access to all the services running on OneCommons.
 
 Based on the user's usage, their subscription fee is divided among participating organizations as follows:
 
