@@ -2,7 +2,7 @@
 
 ## Open Infrastructure
 
-The OneCommons cloud platform is designed to enable developers to develop and collaboratively run a rich ecosystem of web services similar to those found on AWS or GCP with the unique distinction that all code and configuration is open source from the bottom to the top of the stack.
+The OneCommons cloud platform is designed to enable developers to develop and collaboratively run a rich ecosystem of web services similar to those found on [AWS](https://aws.amazon.com) or [GCP](https://cloud.google.com/) with the unique distinction that all code and configuration is open source from the bottom to the top of the stack.
 
 Furthermore, the cloud's deployment history itself is public and fully reproducible, consisting of reusable and composable building blocks. This is key to building a decentralized that can run across multiple cloud providers and for providing security guarantees -- for more info, see [below](#reproducible-and-relocatable).
 
