@@ -1,6 +1,6 @@
 # Roadmap
 
-OneCommons is an ambitious project that will take years to mature so it is important to stage development in a manner such that every major step of the way we can provide clear, immediate value for a well-defined target market.
+OneCommons is an ambitious project that will take years to mature so it is important to stage development as series of small and concrete steps, each of which provide immediate value, punctuated with major milestones focused addressing a well-defined target market.
 
 {::comment}
 ### Milestone 0: Initial funding
