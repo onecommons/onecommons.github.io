@@ -12,7 +12,7 @@ As a happy side-effect of this design, these building blocks can also be deploye
 
 A primary goal of this architecture is to enable the open source development model to be applied to collaboratively running live, production services.
 
-Having all configuration history open and public makes it easy for anyone can participate. With minimal privileges you can clone, reconfigure and run any app or service or even login and inspect lives services. Operational decisions can be documented, reviewed, and debated in public much like pull requests, transforming operational experience into sharable knowledge.
+Having all configuration history open and public makes it easy for anyone can participate. With minimal privileges you can clone, reconfigure, and run any app or service or even login and inspect lives services. Operational decisions can be documented, reviewed, and debated in public much like pull requests, transforming operational experience into sharable knowledge.
  
 ## Runtime Architecture
 
