@@ -4,7 +4,7 @@ The fundamental layers of the [DataCommons](datacommons) are illustrated here:
 
 ![DataCommons](images/datacommons.svg)
 
-[Blockchain](#) At the lowest level is a blockchain based on Hyperledger Fabric [ADAM: Add link here to hyperledger fabric?] that contains a canonical representation of the DataCommons' contents. Only [data custodians](ecosystem#data-custodians) can write to it but anyone inside or outside of OneCommons can read and duplicate it. This allows cheap, decentralized authentication of content and verification of transactions.
+[Blockchain](#) At the lowest level is a blockchain based on [Hyperledger Fabric](https://www.hyperledger.org/projects/fabric) that contains a canonical representation of the DataCommons' contents. Only [data custodians](ecosystem#data-custodians) can write to it but anyone inside or outside of OneCommons can read and duplicate it. This allows cheap, decentralized authentication of content and verification of transactions.
 
 [Data Stores](#data-stores) All data in the DataCommons is stored in one of the following databases: [Identity](#identity), [Archive](#archive) or the [CommitLog](#commitlog).
 
@@ -26,7 +26,7 @@ The Identity database provides global identity services for the platform, includ
 
 ### CommitLog
 
-Any data an application publishes for external use is committed in the CommitLog's history. Each commit includes provenance metadata as well as the application build identify [ADAM: 'application build identify' correct phrase?] and the identity that created it. Personal and private data is encrypted as described above and public data includes licensing metadata.
+Any data an application publishes for external use is committed in the CommitLog's history. Each commit includes provenance metadata identifying the application build and the user that created it. Personal and private data is encrypted as described above and public data includes licensing metadata.
 
 Any application writing to the DataCommons public [APIs](#api) has to provide a schema that describes which data should appear in the CommitLog. The DataCommon services that implement these APIs use this schema to update the CommitLog in parallel with their native updates.
 
@@ -69,4 +69,4 @@ The main requirement is for a database driver that has access to the front-end r
 
 With that, an asynchronous process can deduce provenance metadata from the session id and merge it with the transaction by reading the database's native transaction log it uses for replication (using a tool like [Debezium](https://debezium.io)).
 
-That process would then use the schema associated with the database and application build to transform the updates in the transaction into a JSON representation that can be committed into the CommitLog.
+That process would then use the schema associated with the database and application build-id to transform the updates in the transaction into a JSON representation that can be committed into the CommitLog.
