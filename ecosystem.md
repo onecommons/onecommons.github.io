@@ -25,15 +25,15 @@ Cloud Providers provide the physical and virtual hosting for OneCommons' infrast
 
 ### Developers
 
-Developers are responsible for all managing or developing any and all code that runs on the platform. They may also act for site operators but code development is a distinct role compensated separately. All code development is organized as projects.
+Developers are responsible for developing and managing any and all code that runs on the platform. They may also act for site operators but code development is a distinct role compensated separately. All code development is organized as projects.
 
 ### Users
 
-Users maintain their OneCommons identities across sites and own the data they create. They can optionally pay a subscribe fee for premium services. Users' participation gives them a stake in OneCommons decision making and earn CommonCents tokens.
+Users maintain their OneCommons identities across sites and own the data they create. They can optionally pay a subscription fee for premium services. Users' participation gives them a stake in OneCommons decision making and helps them earn CommonCents tokens.
 
 ## Platform roles
 
-The job of running the OneCommons platform itself is divided up into roles that could be fulfilled by independent entities. In the beginning onecommons.org will be responsible for these roles but a key for its long-term growth is to have independent entities to fulfill these roles. But as they need to be entrusted with privileged access to systems and data their numbers would be limited.
+The job of running the OneCommons platform itself is divided up into roles that could be fulfilled by independent entities. In the beginning onecommons.org will be responsible for these roles, but a key for its long-term growth is to have independent entities fulfill these roles. Their numbers would be limited, however, since they will need to be entrusted with privileged access to systems and data.
 
 ### Infrastructure Operators
 
@@ -45,8 +45,8 @@ Manage the DataCommons. Entrusted with data keys and write access to the DataCom
 
 ### Financial Custodians
 
-Provide the financial gateways that enables users purchase subscriptions and CommonCents tokens. They are also responsible for maintaining the currency reserves that are used to guarantee liquidity and price stability. Multiple ones could exist, for example, in different jurisdictions.
+Provide the financial gateways that enables users to purchase subscriptions and CommonCents tokens. They are also responsible for maintaining the currency reserves that are used to guarantee liquidity and price stability. Multiple ones could exist, for example, in different jurisdictions.
 
 ### OneCommons.org
 
-The not-for-profit entity entrusted with [governance](./governance), oversight of core infrastructure development, certification of participating organizations.
+The not-for-profit entity entrusted with [governance](./governance), oversight of core infrastructure development, and certification of participating organizations.
