@@ -19,7 +19,7 @@ but determining how to assign value to that usage is a fundamentally hard proble
 
 * The user's subscription fee is divided among the operators of the sites and service that they directly and indirectly utilized.
 * Cloud providers charge the operators for the resources they consumed.
-* A fixed percentage of the fee is set aside to be divided between the developers whose code was utilized by those services.
+* A fixed percentage of the fee is set aside to be divided between the developer projects whose code was utilized by those services.
 * Similar fixed percentages are set aside for platform overhead and for a pool to compensate for user contributions.
 
 These fixed percentages are essentially a minimum and it is expected site and platform operators would negotiate higher percentages with developers based on their needs, essentially commissioning new development or maintenance. To prevent free-riders, we could require that if one operator grants special allocation rights then all operators need to follow them.
