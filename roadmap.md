@@ -31,7 +31,7 @@ Investors to seed initial reserve
 **Goal**: SAAS platform where there's clear economic value for businesses to avoid vendor lock-in and we can provide a low barrier to entry for independent developers and operators 
 
 ### Milestone 4: [DataCommons](datacommons)
-**What**: Shared data. Policies delimitating [ADAM: is delimitating right word here?] privacy around data and access rights  
+**What**: Shared data. Policies establishing privacy rules around data and access rights  
 **Immediate Value**: Control and visibility over data; remix apps  
 **For who**: Users; developers  
 
