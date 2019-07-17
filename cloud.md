@@ -4,13 +4,13 @@
 
 The OneCommons cloud platform is designed to enable developers to develop and collaboratively run a rich ecosystem of web services similar to those found on [AWS](https://aws.amazon.com) or [GCP](https://cloud.google.com/) with the unique distinction that all code and configuration is open source from the bottom to the top of the stack.
 
-Furthermore, the cloud's deployment history itself is public and fully reproducible, consisting of reusable and composable building blocks. This is key to building a decentralized network that can run across multiple cloud providers and for providing security guarantees -- for more info, see [below](#reproducible-and-relocatable).
+Furthermore, the cloud's deployment history itself is public and fully reproducible, consisting of reusable and composable building blocks. This is crucial for building a decentralized cloud that can run across multiple cloud providers and for providing security guarantees -- for more info, see [below](#reproducible-and-relocatable).
 
 As a happy side-effect of this design, these building blocks can also be deployed outside of OneCommons' infrastructure.
 
 ### Decentralized DevOps: Cooperative Development and Operations
 
-A primary goal of this architecture is to enable the open source development model to be applied to collaboratively running live production services. [ADAM: NOT SURE WHAT "live production services" MEANS]
+A primary goal of this architecture is to enable the open source development model to be applied to collaboratively running live production services.
 
 Having all configuration history open and public makes it easy for anyone can participate. With minimal privileges you can clone, reconfigure, and run any app or service or even login and inspect live services. Operational decisions can be documented, reviewed, and debated in public much like pull requests, transforming operational experience into sharable knowledge.
  
@@ -26,7 +26,7 @@ Requests are proxied through a router responsible for user authentication and se
 
 The application (run by site operator) connects to any services using OpenTracing and a service mesh to track account usage and user provenance across services.
 
-Applications and services need to use the [DataCommons](datacommons) to store persistent data or state. [ADAM: is word missing with here after 'state'?]
+Applications and services need to use the [DataCommons](datacommons) to store persistent data or state.
 
 ## Development Architecture
 
@@ -34,7 +34,7 @@ Applications and services need to use the [DataCommons](datacommons) to store pe
 
 OneCommons is committed to developing and running its infrastructure in an open and transparent way. A key challenge is how to do that in a manner that provides security and privacy guarantees.
 
-The solution is to disallow direct access to production systems and ensure that any changes to them is reproducible and auditable. The main component of this process is a tool developed by OneCommons called GitErOp.
+The solution is to disallow direct access to production systems and ensure that any changes to them is reproducible and auditable. A key component of this process is a tool developed by OneCommons called GitErOp.
 
 #### GitErOp
 
