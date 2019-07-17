@@ -39,7 +39,7 @@ CommonCents tokens are utility tokens when used internally, not securities, and 
 
 ## The Power of Smart Contracts
 
-Below are some ideas on how allocation of smart contracts could be used to provide liquidity, investment opportunities, and more efficient and fair means of rewarding contributors.
+Below are some ideas on how smart contracts for allocation could be used to provide liquidity, investment opportunities, and more efficient and fair means of rewarding contributors.
 
 ### Contributor payments
 
