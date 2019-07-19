@@ -1,6 +1,6 @@
 # About
 
-For many years OneCommons has been personal research project of mine (I registered the domain nearly 15 years ago!). The common thread was exploring how p2p and decentralized technologies can enable means of collaboration that are resistant to arbitrary authority and commercial manipulation. And, more specifically, how doing so can unlock and harness the vast potential for creativity and human agency.
+For many years OneCommons has been a personal research project of mine (I registered the domain nearly 15 years ago!). The common thread was exploring how p2p and decentralized technologies can enable means of collaboration that are resistant to arbitrary authority and commercial manipulation. And, more specifically, how doing so can unlock and harness the vast potential for creativity and human agency.
 
 Until recently the project never graduated beyond a collection of interesting ideas because I could never convince myself of a practical and sustainable application of these ideas that wouldn't end up either as a marginal niche accessible to most only the most technical or dedicated. Or -- if it escaped that fate -- how it would be able to resist re-centralization or some other takeover by proprietary interests. And I think the recent history of the rise and fall of federated and decentralized Internet services bears out that intuition.
 
@@ -12,19 +12,19 @@ In the coming weeks we will be launching the initial elements of the ecosystem:
 
 **onecommons.org**: The non-profit steward described [here](./governance).
 
-**onecommons.net**: A for-profit [cloud provider](ecosystem#cloud-providers) relying on more traditional sources of capital with a transitional, lower risk business model. This will fund the initial development of the OneCommons infrastructure and bootstrap the platform.
+**onecommons.net**: A for-profit [cloud provider](ecosystem#cloud-providers) relying on more traditional sources of capital with a transitional, lower-risk business model. This will fund the initial development of the OneCommons infrastructure and bootstrap the platform.
 
 ## Why "OneCommons"? 
 
-The name OneCommons points to the idea that as the Web and the Internet ties people together and dramatically reduces the costs of distribution, discovery, and peer production and curation of content and ideas it creates one common pool of knowledge.
+The name OneCommons points to the idea that as the Internet ties people together and dramatically reduces the costs of distribution, discovery, peer production, and curation of content and ideas it creates one common pool of knowledge.
 
-In this way it is part of a long lineage of dreams of a universal repository of ideas from Diderot's universal encyclopedia in the 18th century to Vannevar Bush's Memex at the beginning of the computer age to Ted Nelson's Xanadu in the 1970s and onto Tim Berners-Lee vision of a "unifying logical language that enables concepts to be progressively linked into a universal Web".
+In this way it is part of a long lineage of dreams for a universal repository of ideas, from Diderot's universal encyclopedia in the 18th century to Vannevar Bush's Memex at the beginning of the computer age to Ted Nelson's Xanadu in the 1970s and onto Tim Berners-Lee vision of a "unifying logical language that enables concepts to be progressively linked into a universal Web."
 
-But OneCommons, as a name and concept, is also rooted in an economic idea: that this knowledge commons consists of what economists call non-rival goods: goods whose scarcity are not effected by someone else's consumption of it. And these non-rival goods, a commons that pools resources can be more efficient than the market forces centered around notions of intellectual property that treat these goods like individually priced physical items. For example, consider the inefficiencies arising this imposition of imposing artificial scarcity even though we all know "information wants to be free" as Steward Brand put it.
+But OneCommons, as a name and concept, is also rooted in an economic idea: that this knowledge commons consists of what economists call [non-rival goods](https://en.wikipedia.org/wiki/Rivalry_(economics)): goods whose scarcity are not affected by someone else's consumption of it. And for non-rival goods, a commons that pools resources can be more efficient than traditional markets that treat these goods like individually priced physical items. For example, consider the inefficiencies arising from imposing artificial scarcity on intellectual property even though we all know ["information wants to be free"](https://en.wikipedia.org/wiki/Information_wants_to_be_free) as Steward Brand put it.
 
-More subtly but maybe even more important is that these default economics of intellectual property create the incentives that leads the lowest common denominator, crude commercialism, and online systems that reinforce the addictive behaviors we are starting to recognize as harmful. And as the quality of content and engagement declines consumers' willingness to pay declines and so the ecosystem must rely more and more on ad supported business models that undermines our privacy and overall trust. 
+More subtly -- but maybe even more importantly -- is that these default economics of intellectual property create the incentives that leads to the lowest common denominator, crude commercialism, and to online systems that reinforce the addictive behaviors we are starting to recognize as harmful. And as the quality of content and engagement declines, consumers' willingness to pay declines, and so the ecosystem must rely more and more on ad-supported business models that undermine our privacy and overall trust. 
 
-In contrast, if access to goods, pricing and economic decisions are not intrinsically tied to individual transactions (the heart of what we mean by pooling resources) this opens the possibility of allocation mechanisms that are not only more efficient but better balance stake holders -- giving both consumers and creators more freedom and autonomy place to fund what they really value and care about. 
+In contrast, when access to goods, pricing, and economic decisions are not intrinsically tied to individual transactions (the heart of what we mean by pooling resources) this opens the possibility of allocation mechanisms that are not only more efficient but more fairly represent stakeholders -- giving both consumers and creators more freedom and autonomy to fund what they really value and care about. 
 
 This is why we say our vision is _to build a platform where you can create what you love, make it available to all, and get fairly compensated_.
 
