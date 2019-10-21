@@ -1,6 +1,7 @@
 ---
 layout: content
 ---
+
 # About
 
 For many years OneCommons has been a personal research project of mine (I registered the domain nearly 15 years ago!). The common thread was exploring how p2p and decentralized technologies can enable means of collaboration that are resistant to arbitrary authority and commercial manipulation. And, more specifically, how doing so can unlock and harness the vast potential for creativity and human agency.
