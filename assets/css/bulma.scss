@@ -65,6 +65,12 @@ $navbar-background-color: $tan;
   margin: auto;
 }
 
+pre.citation {
+  font-size: 1em;
+  white-space:pre-wrap;
+  word-wrap:break-word;
+}
+
 .markup {
   max-width: 40rem;
 }
