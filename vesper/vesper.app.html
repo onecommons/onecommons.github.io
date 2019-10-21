@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>vesper.app &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" />
+    <link rel="next" title="<no title>" href="vesper.web.html" />
+    <link rel="prev" title="vesper.data.DataStore" href="datastore.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="vesper.web.html" title="<no title>"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="datastore.html" title="vesper.data.DataStore"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="datastore.html"
+                                  title="previous chapter">vesper.data.DataStore</a></p>
+            <h4>Next topic</h4>
+            <p class="topless"><a href="vesper.web.html"
+                                  title="next chapter">&lt;no title&gt;</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/vesper.app.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="vesper-app">
+<span id="module-vesper.app"></span><h1>vesper.app<a class="headerlink" href="#vesper-app" title="Permalink to this headline">¶</a></h1>
+<p>This module defines the framework used by Vesper to bootstrap a running server from 
+a given configuration.</p>
+<dl class="class">
+<dt id="vesper.app.Action">
+<em class="property">class </em><tt class="descclassname">vesper.app.</tt><tt class="descname">Action</tt><big>(</big><em>action</em>, <em>cachePredicate=&lt;function notCacheableKeyPredicate at 0x2d98de8&gt;</em>, <em>sideEffectsPredicate=None</em>, <em>sideEffectsFunc=None</em>, <em>isValueCacheableCalc=&lt;function defaultActionValueCacheableCalc at 0x2d98e60&gt;</em>, <em>cachePredicateFactory=&lt;function defaultActionCacheKeyPredicateFactory at 0x2d92c08&gt;</em>, <em>debug=False</em><big>)</big><a class="headerlink" href="#vesper.app.Action" title="Permalink to this definition">¶</a></dt>
+<dd><p>The Action class encapsulates a step in the request processing pipeline.</p>
+<p>An Action has two parts, one or more match expressions and an action
+function that is invoked if the request metadata matches one of the
+match expressions. The action function returns a value which is passed
+onto the next Action in the sequence.</p>
+</dd></dl>
+
+<dl class="exception">
+<dt id="vesper.app.DoNotHandleException">
+<em class="property">exception </em><tt class="descclassname">vesper.app.</tt><tt class="descname">DoNotHandleException</tt><a class="headerlink" href="#vesper.app.DoNotHandleException" title="Permalink to this definition">¶</a></dt>
+<dd>RequestProcessor.doActions() will not invoke error handler actions on
+exceptions derived from this class.</dd></dl>
+
+<dl class="class">
+<dt id="vesper.app.Requestor">
+<em class="property">class </em><tt class="descclassname">vesper.app.</tt><tt class="descname">Requestor</tt><big>(</big><em>server</em>, <em>triggerName=None</em><big>)</big><a class="headerlink" href="#vesper.app.Requestor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Requestor is a helper class that allows python code to invoke a
+vesper request as if it was function call</p>
+<p>Usage:
+response = __requestor__.requestname(<a href="#id1"><span class="problematic" id="id2">**</span></a>kw)
+where kw is the optional request parameters</p>
+<p>An AttributeError exception is raised if the server does not
+recognize the request</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="vesper.app.argsToKw">
+<tt class="descclassname">vesper.app.</tt><tt class="descname">argsToKw</tt><big>(</big><em>argv</em><big>)</big><a class="headerlink" href="#vesper.app.argsToKw" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="function">
+<dt id="vesper.app.assignAttrs">
+<tt class="descclassname">vesper.app.</tt><tt class="descname">assignAttrs</tt><big>(</big><em>obj</em>, <em>configDict</em>, <em>varlist</em>, <em>default</em><big>)</big><a class="headerlink" href="#vesper.app.assignAttrs" title="Permalink to this definition">¶</a></dt>
+<dd>Helper function for adding attributes to an object
+given a dictionary of configuration properties</dd></dl>
+
+<dl class="function">
+<dt id="vesper.app.createApp">
+<tt class="descclassname">vesper.app.</tt><tt class="descname">createApp</tt><big>(</big><em>derivedapp=None</em>, <em>baseapp=None</em>, <em>static_path=()</em>, <em>template_path=()</em>, <em>actions=None</em>, <em>**config</em><big>)</big><a class="headerlink" href="#vesper.app.createApp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a new <cite>AppConfig</cite>.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first last simple">
+<li><em>derivedapp</em> &#8211; is the name of the module that is extending the app. (Usually just pass <cite>__name__</cite>)</li>
+<li><em>baseapp</em> &#8211; is either a module name or a file path to the Python script that defines an app. 
+This file should have a call to <a title="vesper.app.createApp" class="reference internal" href="#vesper.app.createApp"><tt class="xref docutils literal"><span class="pre">createApp()</span></tt></a> in it</li>
+<li><em>static_path</em> &#8211; list or string prepended to the static resource path of the app.</li>
+<li><em>template_path</em> &#8211; list or string prepended to the template resource path of the app.</li>
+<li><em>actions</em> &#8211; actions map of the app, will updates the base app&#8217;s <cite>action</cite> dictionary.</li>
+<li><em>config</em> &#8211; Any other keyword arguments will override config values set by the base app</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+<dl class="function">
+<dt id="vesper.app.defaultActionCacheKeyPredicateFactory">
+<tt class="descclassname">vesper.app.</tt><tt class="descname">defaultActionCacheKeyPredicateFactory</tt><big>(</big><em>action</em>, <em>cacheKeyPredicate</em><big>)</big><a class="headerlink" href="#vesper.app.defaultActionCacheKeyPredicateFactory" title="Permalink to this definition">¶</a></dt>
+<dd>Returns a predicate to calculate a key for the action
+based on a given request.
+This function gives an action a chance to
+customize the cacheKeyPredicate for the particulars of the
+action instance. At the very least it should bind the action
+instance with the cacheKeyPredicate to disambiguate keys from
+different actions.</dd></dl>
+
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="vesper.web.html" title="<no title>"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="datastore.html" title="vesper.data.DataStore"
+             >previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>

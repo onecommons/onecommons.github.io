@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>Formal Grammar &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" />
+    <link rel="up" title="jsonQL: a JSON Query Language" href="jsonqltoc.html" />
+    <link rel="next" title="pJSON (persistent json)" href="pjson.html" />
+    <link rel="prev" title="jsonQL Reference" href="spec.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="pjson.html" title="pJSON (persistent json)"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="spec.html" title="jsonQL Reference"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li>
+          <li><a href="jsonqltoc.html" accesskey="U">jsonQL: a JSON Query Language</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="spec.html"
+                                  title="previous chapter">jsonQL Reference</a></p>
+            <h4>Next topic</h4>
+            <p class="topless"><a href="pjson.html"
+                                  title="next chapter">pJSON (<cite>persistent json</cite>)</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/grammar.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="formal-grammar">
+<h1>Formal Grammar<a class="headerlink" href="#formal-grammar" title="Permalink to this headline">¶</a></h1>
+<p>This grammar file is machine generated.</p>
+<pre>
+<strong id="grammar-token-root">root                 </strong> ::=  <a class="reference internal" href="#grammar-token-topconstruct"><tt class="xref docutils literal"><span class="pre">topconstruct</span></tt></a>
+<strong id="grammar-token-topconstruct">topconstruct         </strong> ::=  <a class="reference internal" href="#grammar-token-dictconstruct"><tt class="xref docutils literal"><span class="pre">dictconstruct</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-listconstruct"><tt class="xref docutils literal"><span class="pre">listconstruct</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-valueconstruct"><tt class="xref docutils literal"><span class="pre">valueconstruct</span></tt></a>
+<strong id="grammar-token-dictconstruct">dictconstruct        </strong> ::=  &quot;{&quot; <a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-dictconstructlist"><tt class="xref docutils literal"><span class="pre">dictconstructlist</span></tt></a> &quot;}&quot;
+                           |&quot;{&quot; <a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> <a class="reference internal" href="#grammar-token-dictconstructlist"><tt class="xref docutils literal"><span class="pre">dictconstructlist</span></tt></a> &quot;}&quot;
+                           |&quot;{&quot; <a class="reference internal" href="#grammar-token-dictconstructlist"><tt class="xref docutils literal"><span class="pre">dictconstructlist</span></tt></a> &quot;}&quot;
+<strong id="grammar-token-valueconstruct">valueconstruct       </strong> ::=  &quot;(&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a> &quot;)&quot;
+                           |&quot;(&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a> &quot;)&quot;
+                           |&quot;(&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a> &quot;,&quot; &quot;)&quot;
+<strong id="grammar-token-listconstruct">listconstruct        </strong> ::=  &quot;[&quot; <a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-listconstructlist"><tt class="xref docutils literal"><span class="pre">listconstructlist</span></tt></a> &quot;]&quot;
+                           |&quot;[&quot; <a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> <a class="reference internal" href="#grammar-token-listconstructlist"><tt class="xref docutils literal"><span class="pre">listconstructlist</span></tt></a> &quot;]&quot;
+                           |&quot;[&quot; <a class="reference internal" href="#grammar-token-listconstructlist"><tt class="xref docutils literal"><span class="pre">listconstructlist</span></tt></a> &quot;]&quot;
+<strong id="grammar-token-constructoplist">constructoplist      </strong> ::=  <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-constructop"><tt class="xref docutils literal"><span class="pre">constructop</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-constructop"><tt class="xref docutils literal"><span class="pre">constructop</span></tt></a>
+                           |<tt class="xref docutils literal"><span class="pre">empty</span></tt>
+                           |<a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a> <a class="reference internal" href="#grammar-token-constructop"><tt class="xref docutils literal"><span class="pre">constructop</span></tt></a>
+<strong id="grammar-token-dictconstructlist">dictconstructlist    </strong> ::=  <a class="reference internal" href="#grammar-token-constructitemlist"><tt class="xref docutils literal"><span class="pre">constructitemlist</span></tt></a> <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-constructitemlist"><tt class="xref docutils literal"><span class="pre">constructitemlist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-constructitemlist"><tt class="xref docutils literal"><span class="pre">constructitemlist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a> &quot;,&quot;
+<strong id="grammar-token-listconstructlist">listconstructlist    </strong> ::=  <a class="reference internal" href="#grammar-token-listconstructitemlist"><tt class="xref docutils literal"><span class="pre">listconstructitemlist</span></tt></a> <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-listconstructitemlist"><tt class="xref docutils literal"><span class="pre">listconstructitemlist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-listconstructitemlist"><tt class="xref docutils literal"><span class="pre">listconstructitemlist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-constructoplist"><tt class="xref docutils literal"><span class="pre">constructoplist</span></tt></a> &quot;,&quot;
+<strong id="grammar-token-constructop">constructop          </strong> ::=  &quot;limit&quot; INT
+                           |&quot;offset&quot; INT
+                           |&quot;depth&quot; INT
+                           |&quot;mergeall&quot;
+                           |&quot;namemap&quot; &quot;=&quot; <a class="reference internal" href="#grammar-token-jsondict"><tt class="xref docutils literal"><span class="pre">jsondict</span></tt></a>
+                           |&quot;group&quot; &quot;by&quot; <a class="reference internal" href="#grammar-token-arglist"><tt class="xref docutils literal"><span class="pre">arglist</span></tt></a>
+                           |&quot;order&quot; &quot;by&quot; <a class="reference internal" href="#grammar-token-sortexplist"><tt class="xref docutils literal"><span class="pre">sortexplist</span></tt></a>
+                           |&quot;where&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+<strong id="grammar-token-listconstructitemlist">listconstructitemlist</strong> ::=  <a class="reference internal" href="#grammar-token-listconstructitemlist"><tt class="xref docutils literal"><span class="pre">listconstructitemlist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-listconstructitem"><tt class="xref docutils literal"><span class="pre">listconstructitem</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-listconstructitem"><tt class="xref docutils literal"><span class="pre">listconstructitem</span></tt></a>
+                           |<tt class="xref docutils literal"><span class="pre">empty</span></tt>
+<strong id="grammar-token-expression">expression           </strong> ::=  <a class="reference external" href="spec.html#grammar-token-atom"><tt class="xref docutils literal"><span class="pre">atom</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;+&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;-&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;*&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;/&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;%&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;&lt;&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;&lt;=&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;&gt;&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;&gt;=&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;=&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;!=&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;in&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;and&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;or&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |&quot;(&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;)&quot;
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;in&quot; &quot;(&quot; <a class="reference internal" href="#grammar-token-exprlist"><tt class="xref docutils literal"><span class="pre">exprlist</span></tt></a> &quot;)&quot;
+                           |&quot;maybe&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;not&quot; &quot;in&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;not&quot; &quot;in&quot; &quot;(&quot; <a class="reference internal" href="#grammar-token-exprlist"><tt class="xref docutils literal"><span class="pre">exprlist</span></tt></a> &quot;)&quot;
+                           |&quot;not&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |&quot;-&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |&quot;+&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+<strong id="grammar-token-sortexplist">sortexplist          </strong> ::=  <a class="reference internal" href="#grammar-token-sortexplist"><tt class="xref docutils literal"><span class="pre">sortexplist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-sortexp"><tt class="xref docutils literal"><span class="pre">sortexp</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-sortexp"><tt class="xref docutils literal"><span class="pre">sortexp</span></tt></a>
+                           |<tt class="xref docutils literal"><span class="pre">empty</span></tt>
+<strong id="grammar-token-arglist">arglist              </strong> ::=  <a class="reference internal" href="#grammar-token-arglist"><tt class="xref docutils literal"><span class="pre">arglist</span></tt></a> &quot;,&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-arglist"><tt class="xref docutils literal"><span class="pre">arglist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-keywordarg"><tt class="xref docutils literal"><span class="pre">keywordarg</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-keywordarg"><tt class="xref docutils literal"><span class="pre">keywordarg</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<tt class="xref docutils literal"><span class="pre">empty</span></tt>
+<strong id="grammar-token-constructitemlist">constructitemlist    </strong> ::=  <a class="reference internal" href="#grammar-token-constructitemlist"><tt class="xref docutils literal"><span class="pre">constructitemlist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-constructitem"><tt class="xref docutils literal"><span class="pre">constructitem</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-constructitem"><tt class="xref docutils literal"><span class="pre">constructitem</span></tt></a>
+                           |<tt class="xref docutils literal"><span class="pre">empty</span></tt>
+<strong id="grammar-token-jsondict">jsondict             </strong> ::=  &quot;{&quot; <a class="reference internal" href="#grammar-token-jsondictlist"><tt class="xref docutils literal"><span class="pre">jsondictlist</span></tt></a> &quot;}&quot;
+<strong id="grammar-token-listconstructitem">listconstructitem    </strong> ::=  <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+<strong id="grammar-token-exprlist">exprlist             </strong> ::=  <a class="reference internal" href="#grammar-token-exprlist"><tt class="xref docutils literal"><span class="pre">exprlist</span></tt></a> &quot;,&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+<strong id="grammar-token-keywordarg">keywordarg           </strong> ::=  <a class="reference internal" href="#grammar-token-name"><tt class="xref docutils literal"><span class="pre">name</span></tt></a> &quot;=&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+<strong id="grammar-token-sortexp">sortexp              </strong> ::=  <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;asc&quot;
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;desc&quot;
+<strong id="grammar-token-atom">atom                 </strong> ::=  <a class="reference internal" href="#grammar-token-columnref"><tt class="xref docutils literal"><span class="pre">columnref</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-funccall"><tt class="xref docutils literal"><span class="pre">funccall</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-constant"><tt class="xref docutils literal"><span class="pre">constant</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-join"><tt class="xref docutils literal"><span class="pre">join</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-bindvar"><tt class="xref docutils literal"><span class="pre">bindvar</span></tt></a>
+                           |&quot;id&quot;
+                           |<a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a>
+<strong id="grammar-token-constant">constant             </strong> ::=  INT
+                           |FLOAT
+                           |<a class="reference internal" href="#grammar-token-string"><tt class="xref docutils literal"><span class="pre">string</span></tt></a>
+                           |&quot;null&quot;
+                           |&quot;true&quot;
+                           |&quot;false&quot;
+                           |<a class="reference internal" href="#grammar-token-ref"><tt class="xref docutils literal"><span class="pre">ref</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-refstring"><tt class="xref docutils literal"><span class="pre">refstring</span></tt></a>
+<strong id="grammar-token-jsondictlist">jsondictlist         </strong> ::=  <a class="reference internal" href="#grammar-token-jsondictlist"><tt class="xref docutils literal"><span class="pre">jsondictlist</span></tt></a> &quot;,&quot; <a class="reference internal" href="#grammar-token-jsondictitem"><tt class="xref docutils literal"><span class="pre">jsondictitem</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-jsondictitem"><tt class="xref docutils literal"><span class="pre">jsondictitem</span></tt></a>
+                           |<tt class="xref docutils literal"><span class="pre">empty</span></tt>
+<strong id="grammar-token-constructitem">constructitem        </strong> ::=  <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;:&quot; <a class="reference internal" href="#grammar-token-dictvalue"><tt class="xref docutils literal"><span class="pre">dictvalue</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;:&quot; &quot;omitnull&quot; <a class="reference internal" href="#grammar-token-dictvalue"><tt class="xref docutils literal"><span class="pre">dictvalue</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a>
+                           |&quot;omitnull&quot; <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a>
+                           |&quot;maybe&quot; <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a>
+                           |&quot;omitnull&quot; &quot;maybe&quot; <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a>
+                           |&quot;[&quot; <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a> &quot;]&quot;
+                           |&quot;[&quot; &quot;omitnull&quot; <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a> &quot;]&quot;
+                           |&quot;[&quot; &quot;maybe&quot; <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a> &quot;]&quot;
+                           |&quot;[&quot; &quot;omitnull&quot; &quot;maybe&quot; <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a> &quot;]&quot;
+                           |&quot;id&quot;
+<strong id="grammar-token-barecolumnref">barecolumnref        </strong> ::=  <a class="reference internal" href="#grammar-token-name"><tt class="xref docutils literal"><span class="pre">name</span></tt></a>
+                           |&quot;*&quot;
+                           |<a class="reference internal" href="#grammar-token-propstring"><tt class="xref docutils literal"><span class="pre">propstring</span></tt></a>
+<strong id="grammar-token-join">join                 </strong> ::=  &quot;{&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;}&quot;
+                           |&quot;{&quot; <a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> &quot;,&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;}&quot;
+                           |&quot;{&quot; <a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;}&quot;
+<strong id="grammar-token-funccall">funccall             </strong> ::=  <a class="reference internal" href="#grammar-token-funcname"><tt class="xref docutils literal"><span class="pre">funcname</span></tt></a> &quot;(&quot; <a class="reference internal" href="#grammar-token-arglist"><tt class="xref docutils literal"><span class="pre">arglist</span></tt></a> &quot;)&quot;
+<strong id="grammar-token-columnref">columnref            </strong> ::=  <a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> &quot;.&quot; <a class="reference internal" href="#grammar-token-columnreftrailer"><tt class="xref docutils literal"><span class="pre">columnreftrailer</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-columnreftrailer"><tt class="xref docutils literal"><span class="pre">columnreftrailer</span></tt></a>
+                           |<a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> &quot;.&quot; <a class="reference internal" href="#grammar-token-columnreftrailer"><tt class="xref docutils literal"><span class="pre">columnreftrailer</span></tt></a> &quot;.&quot; &quot;id&quot;
+                           |<a class="reference internal" href="#grammar-token-columnreftrailer"><tt class="xref docutils literal"><span class="pre">columnreftrailer</span></tt></a> &quot;.&quot; &quot;id&quot;
+                           |<a class="reference external" href="spec.html#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> &quot;.&quot; &quot;id&quot;
+<strong id="grammar-token-jsondictitem">jsondictitem         </strong> ::=  <a class="reference internal" href="#grammar-token-string"><tt class="xref docutils literal"><span class="pre">string</span></tt></a> &quot;:&quot; <a class="reference internal" href="#grammar-token-string"><tt class="xref docutils literal"><span class="pre">string</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-string"><tt class="xref docutils literal"><span class="pre">string</span></tt></a> &quot;:&quot; <a class="reference internal" href="#grammar-token-jsondict"><tt class="xref docutils literal"><span class="pre">jsondict</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-name"><tt class="xref docutils literal"><span class="pre">name</span></tt></a> &quot;:&quot; <a class="reference internal" href="#grammar-token-string"><tt class="xref docutils literal"><span class="pre">string</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-name"><tt class="xref docutils literal"><span class="pre">name</span></tt></a> &quot;:&quot; <a class="reference internal" href="#grammar-token-jsondict"><tt class="xref docutils literal"><span class="pre">jsondict</span></tt></a>
+<strong id="grammar-token-funcname">funcname             </strong> ::=  <a class="reference internal" href="#grammar-token-name"><tt class="xref docutils literal"><span class="pre">name</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-propstring"><tt class="xref docutils literal"><span class="pre">propstring</span></tt></a>
+<strong id="grammar-token-dictvalue">dictvalue            </strong> ::=  <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                           |&quot;[&quot; <a class="reference external" href="spec.html#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;]&quot;
+                           |<a class="reference external" href="spec.html#grammar-token-nestedconstruct"><tt class="xref docutils literal"><span class="pre">nestedconstruct</span></tt></a>
+                           |&quot;[&quot; <a class="reference external" href="spec.html#grammar-token-nestedconstruct"><tt class="xref docutils literal"><span class="pre">nestedconstruct</span></tt></a> &quot;]&quot;
+<strong id="grammar-token-nestedconstruct">nestedconstruct      </strong> ::=  <a class="reference internal" href="#grammar-token-dictconstruct"><tt class="xref docutils literal"><span class="pre">dictconstruct</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-listconstruct"><tt class="xref docutils literal"><span class="pre">listconstruct</span></tt></a>
+<strong id="grammar-token-columnreftrailer">columnreftrailer     </strong> ::=  <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a>
+                           |<a class="reference internal" href="#grammar-token-columnreftrailer"><tt class="xref docutils literal"><span class="pre">columnreftrailer</span></tt></a> &quot;.&quot; <a class="reference internal" href="#grammar-token-barecolumnref"><tt class="xref docutils literal"><span class="pre">barecolumnref</span></tt></a>
+<strong id="grammar-token-bindvar">bindvar              </strong> ::=  &quot;:&quot; <a class="reference internal" href="#grammar-token-name"><tt class="xref docutils literal"><span class="pre">name</span></tt></a>
+<strong id="grammar-token-name">name                 </strong> ::=  [A-Za-z_$][A-Za-z0-9_$]*
+<strong id="grammar-token-label">label                </strong> ::=  &quot;?&quot; <a class="reference internal" href="#grammar-token-name"><tt class="xref docutils literal"><span class="pre">name</span></tt></a>
+<strong id="grammar-token-refstring">refstring            </strong> ::=  &quot;&#64;&lt;&quot; jsonchars+ &quot;&gt;&quot;
+<strong id="grammar-token-ref">ref                  </strong> ::=  &quot;&#64;&quot; <a class="reference internal" href="#grammar-token-name"><tt class="xref docutils literal"><span class="pre">name</span></tt></a>
+<strong id="grammar-token-propstring">propstring           </strong> ::=  &quot;&lt;&quot; jsonchars+ &quot;&gt;&quot;
+<strong id="grammar-token-string">string               </strong> ::=  &quot;&quot;&quot; jsonchars* &quot;&quot;&quot;
+                           |&quot;'&quot; jsonchars* &quot;'&quot;
+</pre>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="pjson.html" title="pJSON (persistent json)"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="spec.html" title="jsonQL Reference"
+             >previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li>
+          <li><a href="jsonqltoc.html" >jsonQL: a JSON Query Language</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>

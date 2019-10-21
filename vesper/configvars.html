@@ -1,0 +1,534 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>configuration variables &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" />
+    <link rel="prev" title="Replication" href="replication.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="replication.html" title="Replication"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h3><a href="index.html">Table Of Contents</a></h3>
+            <ul>
+<li><a class="reference external" href="#">configuration variables</a><ul>
+<li><a class="reference external" href="#general-configuration-variables">general configuration variables</a></li>
+<li><a class="reference external" href="#datastore-configuration-variables">datastore configuration variables</a></li>
+<li><a class="reference external" href="#web-configuration-variables">web configuration variables</a></li>
+<li><a class="reference external" href="#configuration-variables-for-command-line-handling">configuration variables for command line handling</a></li>
+<li><a class="reference external" href="#advanced-configuration-variables">advanced configuration variables</a></li>
+</ul>
+</li>
+</ul>
+
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="replication.html"
+                                  title="previous chapter">Replication</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/configvars.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="configuration-variables">
+<h1>configuration variables<a class="headerlink" href="#configuration-variables" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="general-configuration-variables">
+<h2>general configuration variables<a class="headerlink" href="#general-configuration-variables" title="Permalink to this headline">¶</a></h2>
+<dl class="confval">
+<dt id="confval-logconfig">
+<tt class="descname">logconfig</tt><a class="headerlink" href="#confval-logconfig" title="Permalink to this definition">¶</a></dt>
+<dd><p>A string that is either a Python log configuration or a path to the configuration file</p>
+<p>Default: <tt class="docutils literal"><span class="pre">logconfig=None</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-exec_cmd_and_exit">
+<tt class="descname">exec_cmd_and_exit</tt><a class="headerlink" href="#confval-exec_cmd_and_exit" title="Permalink to this definition">¶</a></dt>
+<dd><p>If set to True, invoking the app will not start the web server &#8211; it will just execute
+any given command line arguments and exit. Equivalent to the <tt class="docutils literal"><span class="pre">--exit</span></tt> command line option.</p>
+<p>Default: False</p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-work_dir">
+<tt class="descname">work_dir</tt><a class="headerlink" href="#confval-work_dir" title="Permalink to this definition">¶</a></dt>
+<dd><p>Directory where temporary files and directories are created.</p>
+<p>Default: <tt class="docutils literal"><span class="pre">work_dir=&quot;vesper_work&quot;</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-stores">
+<tt class="descname">stores</tt><a class="headerlink" href="#confval-stores" title="Permalink to this definition">¶</a></dt>
+<dd><p>A dictionary of stores, whose keys are the names of the store and values are dictionaries
+containing the datastore configuration settings for that store.</p>
+<p>If more than one store is specified, a default store must be indicated, in one of two ways:
+either by naming the store &#8220;default&#8221; or by including a &#8220;default_store&#8221; setting in the stores&#8217;
+dictionary of configuration settings.</p>
+<p>If <cite>stores</cite> is set, then other datastore configuration settings are ignored.</p>
+<p>Example: <tt class="docutils literal"><span class="pre">stores</span> <span class="pre">=</span> <span class="pre">{'config':</span> <span class="pre">{'storage_path':</span> <span class="pre">'config.json'},</span> <span class="pre">'data':</span> <span class="pre">{'storage_path':</span> <span class="pre">'data.json',</span> <span class="pre">'default_store':</span> <span class="pre">True}}</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-storeDefaults">
+<tt class="descname">storeDefaults</tt><a class="headerlink" href="#confval-storeDefaults" title="Permalink to this definition">¶</a></dt>
+<dd><p>A dictionary containing datastore configuration settings that are applied to each store defined in the configuration.
+Any other datastore settings override the settings here.
+If the value of the settings is another dictionary of settings (e.g. <tt class="docutils literal"><span class="pre">model_options</span></tt>) those dictionaries are merged recursively.</p>
+<p>Example <tt class="docutils literal"><span class="pre">storeDefaults</span> <span class="pre">=</span> <span class="pre">{'model_options':</span> <span class="pre">{'serializeOptions':</span> <span class="pre">{'pjson':</span> <span class="pre">'omitEmbeddedIds':</span> <span class="pre">True}}}</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-use_file_lock">
+<tt class="descname">use_file_lock</tt><a class="headerlink" href="#confval-use_file_lock" title="Permalink to this definition">¶</a></dt>
+<dd><p>If True <cite>vesper.app</cite> will use interprocess file lock when committing
+a transaction. Alternately use_file_lock can be a reference to a class or factory
+function that conforms to the glock.LockFile interface.</p>
+<p>Default is False</p>
+<p><tt class="docutils literal"><span class="pre">use_file_lock=True</span> <span class="pre">#enable</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-file_lock_path">
+<tt class="descname">file_lock_path</tt><a class="headerlink" href="#confval-file_lock_path" title="Permalink to this definition">¶</a></dt>
+<dd><p>The path name for the lock file. If <cite>file_lock_path</cite> is not set, a path name is generated
+using the os&#8217;s temp directory and a file name based on a hash of the <cite>model_resource_uri</cite>
+(this is to ensure that any process opening the same datastore will share the same lock file).</p>
+<p><tt class="docutils literal"><span class="pre">file_lock_path='./appinstance1.lock'</span></tt></p>
+</dd></dl>
+
+</div>
+<div class="section" id="datastore-configuration-variables">
+<h2>datastore configuration variables<a class="headerlink" href="#datastore-configuration-variables" title="Permalink to this headline">¶</a></h2>
+<p>These configuration variables can be specified either directly in the configuration
+(if configuring only one store) or in each store in the <tt class="docutils literal"><span class="pre">stores</span></tt> configuration.
+They can also appear in the <tt class="docutils literal"><span class="pre">storeDefaults</span></tt> dictionary.</p>
+<dl class="confval">
+<dt id="confval-datastore_factory">
+<tt class="descname">datastore_factory</tt><a class="headerlink" href="#confval-datastore_factory" title="Permalink to this definition">¶</a></dt>
+<dd><p>The class or factory function called to instantiate the application&#8217;s primary data store
+It is passed as keyword arguments the dictionary of the variables contained in the config file
+note that this is a callable object which may need to be imported into the config file</p>
+<p>Default: <tt class="docutils literal"><span class="pre">vesper.DataStore.BasicDataStore</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-model_uri">
+<tt class="descname">model_uri</tt><a class="headerlink" href="#confval-model_uri" title="Permalink to this definition">¶</a></dt>
+<dd><p>The resource that represents the model this instance of the application is running.</p>
+<p>Default: &#8216;<a class="reference external" href="http://">http://</a>&#8216; + socket.getfqdn() + &#8216;/&#8217;</p>
+<p>Example: <tt class="docutils literal"><span class="pre">model_uri='http://example.com/'</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-storage_url">
+<tt class="descname">storage_url</tt><a class="headerlink" href="#confval-storage_url" title="Permalink to this definition">¶</a></dt>
+<dd><p>A pseudo-URL that describes the connection to the data store.
+Todo: document how this overrides storage_path and modelFactory</p>
+<p>Default: <tt class="docutils literal"><span class="pre">storage_url='mem:</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-storage_path">
+<tt class="descname">storage_path</tt><a class="headerlink" href="#confval-storage_path" title="Permalink to this definition">¶</a></dt>
+<dd>The location of the store. Usually a file path but the appropriate value depends on &#8216;modelFactory&#8217;
+default is &#8216;&#8217;
+storage_path = &#8216;mywebsite.json&#8217;</dd></dl>
+
+<dl class="confval">
+<dt id="confval-transaction_log">
+<tt class="descname">transaction_log</tt><a class="headerlink" href="#confval-transaction_log" title="Permalink to this definition">¶</a></dt>
+<dd><p>The path of the transaction log. The transaction log records in NTriples format a log
+of the statements added and removed from the model along with comments on when and by whom. If the value is True, a file path is created by appending &#8220;.log.nt&#8221; to <tt class="docutils literal"><span class="pre">storeage_path</span></tt>.</p>
+<p>default is False (no transaction log)</p>
+<p>Example: <tt class="docutils literal"><span class="pre">transaction_log='/logs/auditTrail.log.nt'</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-storage_template">
+<tt class="descname">storage_template</tt><a class="headerlink" href="#confval-storage_template" title="Permalink to this definition">¶</a></dt>
+<dd><p>A string that is used as the initial data when creating a new store
+(which happens when the file specified by storage_path is not found)</p>
+<p>storage_template=&#8217;&#8216;&#8217;{
+&#8220;id&#8221;: &#8220;1&#8221;,
+&#8220;content&#8221;: &#8220;hello world&#8221;
+}
+&#8216;&#8217;&#8216;</p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-storage_template_path">
+<tt class="descname">storage_template_path</tt><a class="headerlink" href="#confval-storage_template_path" title="Permalink to this definition">¶</a></dt>
+<dd>Path to a file that will be used as the <tt class="docutils literal"><span class="pre">storage_template</span></tt>.</dd></dl>
+
+<dl class="confval">
+<dt id="confval-model_factory">
+<tt class="descname">model_factory</tt><a class="headerlink" href="#confval-model_factory" title="Permalink to this definition">¶</a></dt>
+<dd><p>The class or factory function used by RxPathDomStore to load or create a new RDF document or database
+note that this is a callable object which may need to be imported into the config file</p>
+<p>default is RxPath.IncrementalNTriplesFileModel</p>
+<p>model_factory=RxPath.RedlandHashBdbModel</p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-version_storage_path">
+<tt class="descname">version_storage_path</tt><a class="headerlink" href="#confval-version_storage_path" title="Permalink to this definition">¶</a></dt>
+<dd><p>The location of a separate RDF model for storing the history of changes to the database.
+Usually a file path but the appropriate value depends on &#8216;version_model_factory&#8217;</p>
+<p>default is &#8216;&#8217; (history not stored separately)</p>
+<p>version_storage_path = &#8216;mywebsite.history.nt&#8217;</p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-version_model_factory">
+<tt class="descname">version_model_factory</tt><a class="headerlink" href="#confval-version_model_factory" title="Permalink to this definition">¶</a></dt>
+<dd><p>The class or factory function used by RxPathDomStore to load or create the version history RDF database
+#note that this is a callable object which may need to be imported into the config file</p>
+<p>default is whatever &#8216;model_factory&#8217; is set to</p>
+<p><tt class="docutils literal"><span class="pre">version_model_factory=RxPath.RedlandHashBdbModel</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-save_history">
+<tt class="descname">save_history</tt><a class="headerlink" href="#confval-save_history" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">save_history</span> <span class="pre">=</span> <span class="pre">False</span></tt></dd></dl>
+
+<dl class="confval">
+<dt id="confval-storage_template_options">
+<tt class="descname">storage_template_options</tt><a class="headerlink" href="#confval-storage_template_options" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">storage_template_options=None</span></tt></dd></dl>
+
+<dl class="confval">
+<dt id="confval-model_options">
+<tt class="descname">model_options</tt><a class="headerlink" href="#confval-model_options" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">model_options=None</span></tt></dd></dl>
+
+<dl class="confval">
+<dt id="confval-trunk_id">
+<tt class="descname">trunk_id</tt><a class="headerlink" href="#confval-trunk_id" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">trunk_id</span> <span class="pre">=</span> <span class="pre">'0A'</span></tt></dd></dl>
+
+<dl class="confval">
+<dt id="confval-branch_id">
+<tt class="descname">branch_id</tt><a class="headerlink" href="#confval-branch_id" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">branch_id</span> <span class="pre">=</span> <span class="pre">None</span></tt></dd></dl>
+
+<dl class="confval">
+<dt id="confval-replication_hosts">
+<tt class="descname">replication_hosts</tt><a class="headerlink" href="#confval-replication_hosts" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">replication_hosts</span> <span class="pre">=</span> <span class="pre">None</span></tt></dd></dl>
+
+<dl class="confval">
+<dt id="confval-replication_channel">
+<tt class="descname">replication_channel</tt><a class="headerlink" href="#confval-replication_channel" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">replication_channel</span> <span class="pre">=</span> <span class="pre">None</span></tt></dd></dl>
+
+<dl class="confval">
+<dt id="confval-send_stomp_ack">
+<tt class="descname">send_stomp_ack</tt><a class="headerlink" href="#confval-send_stomp_ack" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">send_stomp_ack</span> <span class="pre">=</span> <span class="pre">True</span></tt></dd></dl>
+
+</div>
+<div class="section" id="web-configuration-variables">
+<h2>web configuration variables<a class="headerlink" href="#web-configuration-variables" title="Permalink to this headline">¶</a></h2>
+<dl class="confval">
+<dt id="confval-port">
+<tt class="descname">port</tt><a class="headerlink" href="#confval-port" title="Permalink to this definition">¶</a></dt>
+<dd>Default: <tt class="docutils literal"><span class="pre">port=8000</span></tt></dd></dl>
+
+<dl class="confval">
+<dt id="confval-httpserver">
+<tt class="descname">httpserver</tt><a class="headerlink" href="#confval-httpserver" title="Permalink to this definition">¶</a></dt>
+<dd><p>The Python class (or callable object) of the WSGI server that is instantiated
+when the app is started</p>
+<p>Default: <tt class="docutils literal"><span class="pre">httpserver=wsgiref.simple_server</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-wsgi_middleware">
+<tt class="descname">wsgi_middleware</tt><a class="headerlink" href="#confval-wsgi_middleware" title="Permalink to this definition">¶</a></dt>
+<dd><p>A WSGI middleware Python class or callable object which, if specified, will be instantiated
+with the Vesper WSGI app (wrapping it).</p>
+<p>Default: <tt class="docutils literal"><span class="pre">wsgi_middleware=None</span></tt></p>
+<p>Example: <tt class="docutils literal"><span class="pre">import</span> <span class="pre">firepython.middleware;</span> <span class="pre">wsgi_middleware</span> <span class="pre">=</span> <span class="pre">firepython.middleware.FirePythonWSGI</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-record_requests">
+<tt class="descname">record_requests</tt><a class="headerlink" href="#confval-record_requests" title="Permalink to this definition">¶</a></dt>
+<dd>Any HTTP requests made are saved to a file. They can be played-back using the <tt class="docutils literal"><span class="pre">debug_filename</span></tt>
+option.</dd></dl>
+
+<dl class="confval">
+<dt id="confval-debug_filename">
+<tt class="descname">debug_filename</tt><a class="headerlink" href="#confval-debug_filename" title="Permalink to this definition">¶</a></dt>
+<dd>If specified, the given file containing a history of requests recorded by <tt class="docutils literal"><span class="pre">record_requests</span></tt>
+is played back before starting the server.</dd></dl>
+
+<dl class="confval">
+<dt id="confval-static_path">
+<tt class="descname">static_path</tt><a class="headerlink" href="#confval-static_path" title="Permalink to this definition">¶</a></dt>
+<dd><p>A string or list specifying the directories that will be searched when resolving static URLs</p>
+<p>Default: the current working directory of the process running the app</p>
+<p>Example: <tt class="docutils literal"><span class="pre">static_path</span> <span class="pre">=</span> <span class="pre">'static'</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-template_path">
+<tt class="descname">template_path</tt><a class="headerlink" href="#confval-template_path" title="Permalink to this definition">¶</a></dt>
+<dd><p>A string or list specifying the directories that will be searched when resolving Mako templates.</p>
+<p>Default: the current working directory of the process running the app</p>
+<p>Example: <tt class="docutils literal"><span class="pre">template_path</span> <span class="pre">=</span> <span class="pre">'templates'</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-default_page_name">
+<tt class="descname">default_page_name</tt><a class="headerlink" href="#confval-default_page_name" title="Permalink to this definition">¶</a></dt>
+<dd><p>The name of the page to be invoke if the request URL doesn&#8217;t include a path
+e.g. <a class="reference external" href="http://www.example.org/">http://www.example.org/</a> is equivalent to <a class="reference external" href="http://www.example.org/index">http://www.example.org/index</a></p>
+<p>default is: &#8216;index.html&#8217;</p>
+<p><cite>default_page_name=&#8217;home.html&#8217;</cite></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-default_mime_type">
+<tt class="descname">default_mime_type</tt><a class="headerlink" href="#confval-default_mime_type" title="Permalink to this definition">¶</a></dt>
+<dd>The MIME type sent on any request that doesn&#8217;t set its own mimetype
+and the app can&#8217;t guess its MIME type
+default is &#8216;&#8217; (not set)
+default_mime_type=&#8217;text/plain&#8217;</dd></dl>
+
+<dl class="confval">
+<dt id="confval-default_expires_in">
+<tt class="descname">default_expires_in</tt><a class="headerlink" href="#confval-default_expires_in" title="Permalink to this definition">¶</a></dt>
+<dd>What to do about Expires HTTP response header if it
+hasn&#8217;t already set by the application. If it&#8217;s value is 0 or None the header
+will not be sent, otherwise the value is the number of seconds in the future
+that responses should expire. To indicate that they already expired set it to -1;
+to indicate that they never expires set it to 31536000 (1 year).
+default is 3600 (1 hour)
+default_expires_in = 0 #disable setting the Expires header by default</dd></dl>
+
+<dl class="confval">
+<dt id="confval-use_etags">
+<tt class="descname">use_etags</tt><a class="headerlink" href="#confval-use_etags" title="Permalink to this definition">¶</a></dt>
+<dd><p>If True, If-None-Match request headers are honors and an etag based
+on a MD5 hash of the response content will be set with every response</p>
+<p>default is True
+use_etags = False #disable</p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-mako_module_dir">
+<tt class="descname">mako_module_dir</tt><a class="headerlink" href="#confval-mako_module_dir" title="Permalink to this definition">¶</a></dt>
+<dd><p>Specifies the directory where the mako templates are compiled.
+This property sets the <cite>module_directory</cite> parameter
+in the <cite>mako.lookup.TemplateLookup</cite> constructor.</p>
+<p>Default is <cite>&#8220;work_dir/mako_module&#8221;</cite> where <a class="reference internal" href="#confval-work_dir"><tt class="xref docutils literal"><span class="pre">work_dir</span></tt></a> is that given configuration value.</p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-template_options">
+<tt class="descname">template_options</tt><a class="headerlink" href="#confval-template_options" title="Permalink to this definition">¶</a></dt>
+<dd><p>This setting is a dictionary that contains keyword arguments for the
+<cite>mako.lookup.TemplateLookup</cite> constructor used when initializing the template engine.
+Keys in this dictionary override the default values for that parameter.</p>
+<p>Default is <cite>{}</cite></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-secure_file_access">
+<tt class="descname">secure_file_access</tt><a class="headerlink" href="#confval-secure_file_access" title="Permalink to this definition">¶</a></dt>
+<dd><p>Limits URLs access to only the directories reachable through <cite>static_path</cite> or <cite>templates_path</cite></p>
+<p>default is True</p>
+<p>secure_file_access = True</p>
+</dd></dl>
+
+</div>
+<div class="section" id="configuration-variables-for-command-line-handling">
+<h2>configuration variables for command line handling<a class="headerlink" href="#configuration-variables-for-command-line-handling" title="Permalink to this headline">¶</a></h2>
+<dl class="confval">
+<dt id="confval-cmd_args">
+<tt class="descname">cmd_args</tt><a class="headerlink" href="#confval-cmd_args" title="Permalink to this definition">¶</a></dt>
+<dd>List of arguments to be passed to &#8216;run-cmds&#8217; action. By default this will be set with any command line argument
+that wasn&#8217;t applied to a built-in command option.</dd></dl>
+
+<dl class="confval">
+<dt id="confval-cmdline_handler">
+<tt class="descname">cmdline_handler</tt><a class="headerlink" href="#confval-cmdline_handler" title="Permalink to this definition">¶</a></dt>
+<dd><p>A function called during command line processing at startup. It takes two arguments: the AppConfig object and the list of command arguments (excluding any arguments applied to built-in command options). Returns a list of arguments to be applied as config settings and set as <cite>cmd_args</cite> if <cite>cmd_args</cite> is not set.</p>
+<p>Default: <tt class="docutils literal"><span class="pre">lambda</span> <span class="pre">app,</span> <span class="pre">args:</span> <span class="pre">args</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-cmd_usage">
+<tt class="descname">cmd_usage</tt><a class="headerlink" href="#confval-cmd_usage" title="Permalink to this definition">¶</a></dt>
+<dd><p>Command usage string</p>
+<p>Default: <cite>&#8220;%prog [options] [settings]&#8221;</cite></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-cmd_help">
+<tt class="descname">cmd_help</tt><a class="headerlink" href="#confval-cmd_help" title="Permalink to this definition">¶</a></dt>
+<dd><p>Help text appended to command line help message (invoked by -h or &#8211;help)</p>
+<p>Default: <cite>&#8220;Settings:n&#8211;[name]=VALUE Add [name] to config settings&#8221;</cite></p>
+</dd></dl>
+
+</div>
+<div class="section" id="advanced-configuration-variables">
+<h2>advanced configuration variables<a class="headerlink" href="#advanced-configuration-variables" title="Permalink to this headline">¶</a></h2>
+<dl class="confval">
+<dt id="confval-app_name">
+<tt class="descname">app_name</tt><a class="headerlink" href="#confval-app_name" title="Permalink to this definition">¶</a></dt>
+<dd><p>A short name for this application, must be unique within the current <tt class="docutils literal"><span class="pre">vesper.app</span></tt> process</p>
+<p>Default: <cite>&#8220;root&#8221;</cite></p>
+<p>Example: <tt class="docutils literal"><span class="pre">app_name</span> <span class="pre">=</span> <span class="pre">'root'</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-actions">
+<tt class="descname">actions</tt><a class="headerlink" href="#confval-actions" title="Permalink to this definition">¶</a></dt>
+<dd>The dictionary that defines the Actions the app should use.
+The key is the name of the trigger and the value is a list of Actions that are invoked in that order. Vesper currently uses these triggers:</dd></dl>
+
+<ul class="simple">
+<li>&#8216;http-request&#8217; is invoked by HTTPRequestProcessor.handleHTTPRequest</li>
+<li>&#8216;load-model&#8217; is invoked on start-up after the app&#8217;s stores have been initialized</li>
+<li>&#8216;run-cmds&#8217; is invoked on start-up (after &#8216;load-model&#8217;) to handle command line arguements</li>
+<li>&#8216;before-add&#8217; and &#8216;before-remove&#8217; is invoked when data is added or removed from a store</li>
+<li>&#8216;before-new&#8217; is invoked when a new resource is added to a store</li>
+<li>&#8216;before-commit&#8217; is invoked at the end of a transaction but trigger still has a chance to modify it</li>
+<li>&#8216;finalize-commit&#8217; is invoked after all transaction participants have successfully prepared to commit, one last chance to abort about the transaction</li>
+<li>&#8216;after-commit&#8217; is invoked after a transaction has completed successfully</li>
+<li>&#8216;after-abort&#8217; is invoked after a transaction was aborted</li>
+<li>triggerName + &#8216;-error&#8217; is invoked when an exception is raised while processing a trigger (e.g. the <cite>http-request-error</cite> trigger is invoked if an error occurs while running the <cite>http-request</cite> trigger).</li>
+</ul>
+<dl class="confval">
+<dt id="confval-default_trigger">
+<tt class="descname">default_trigger</tt><a class="headerlink" href="#confval-default_trigger" title="Permalink to this definition">¶</a></dt>
+<dd><p>Used by Requestor objects as the trigger to use to invoke a request
+default is &#8216;http-request&#8217;.</p>
+<p>Example: <tt class="docutils literal"><span class="pre">default_trigger='http-request'</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-global_request_vars">
+<tt class="descname">global_request_vars</tt><a class="headerlink" href="#confval-global_request_vars" title="Permalink to this definition">¶</a></dt>
+<dd><p>A list of request metadata variables that should be preserved
+when invoking callActions() (e.g. to invoke templates or an error handler)
+default is [] (but <cite>vesper.app</cite>  will always adds the following:
+&#8216;_name&#8217;, &#8216;_noErrorHandling&#8217;, &#8216;__current-transaction&#8217;, and &#8216;__readOnly&#8217;)</p>
+<p>Example: <tt class="docutils literal"><span class="pre">global_request_vars</span> <span class="pre">=</span> <span class="pre">[</span> <span class="pre">'__account',</span> <span class="pre">'_static']</span></tt></p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-get_principal_func">
+<tt class="descname">get_principal_func</tt><a class="headerlink" href="#confval-get_principal_func" title="Permalink to this definition">¶</a></dt>
+<dd>A function that is called to retrieve the
+application-specific Principal (in the security sense) object
+for the current request context.
+It takes one argument that is the dictionary of metadata for the current request
+default: lambda kw: &#8216;&#8217;
+get_principal_func = lambda kw: kw.get(&#8216;__account&#8217;,&#8217;&#8216;)</dd></dl>
+
+<dl class="confval">
+<dt id="confval-validate_external_request">
+<tt class="descname">validate_external_request</tt><a class="headerlink" href="#confval-validate_external_request" title="Permalink to this definition">¶</a></dt>
+<dd><p>A function that is called when receiving an external request (e.g. an http request)
+It is called before invoking runActions(). Use it to make sure the request
+doesn&#8217;t contain metadata that could dangerously confuse request processing.
+Its signature looks like:
+<tt class="docutils literal"><span class="pre">def</span> <span class="pre">validate_external_request(kw)</span></tt>
+where <cite>kw</cite> is the request metadata dictionary (which can be modified if necessary).
+It should raise vesper.app.NotAuthorized if the request should not be processed.</p>
+<p>default is lambda <a href="#id1"><span class="problematic" id="id2">*</span></a>args: True</p>
+</dd></dl>
+
+<dl class="confval">
+<dt id="confval-action_cache_size">
+<tt class="descname">action_cache_size</tt><a class="headerlink" href="#confval-action_cache_size" title="Permalink to this definition">¶</a></dt>
+<dd><p>Sets the maximum number of items to be stored in the Action cache. Set to 0 to disable.</p>
+<p>default is 0</p>
+<p>action_cache_size=1000</p>
+</dd></dl>
+
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="replication.html" title="Replication"
+             >previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>

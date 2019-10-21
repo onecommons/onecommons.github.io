@@ -1,0 +1,474 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>pJSON (persistent json) &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" />
+    <link rel="next" title="vesper.data.DataStore" href="datastore.html" />
+    <link rel="prev" title="Formal Grammar" href="grammar.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="datastore.html" title="vesper.data.DataStore"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grammar.html" title="Formal Grammar"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h3><a href="index.html">Table Of Contents</a></h3>
+            <ul>
+<li><a class="reference external" href="#">pJSON (<cite>persistent json</cite>)</a><ul>
+<li><a class="reference external" href="#introduction">Introduction</a></li>
+<li><a class="reference external" href="#pjson-by-example"><cite>pJSON</cite> by example</a></li>
+<li><a class="reference external" href="#pjson-reference">pJSON reference</a><ul>
+<li><a class="reference external" href="#pjson-document">pJSON document</a></li>
+<li><a class="reference external" href="#top-level-object-array">top-level object array</a></li>
+<li><a class="reference external" href="#ref-pjson-id"><cite>id</cite> property</a></li>
+<li><a class="reference external" href="#ref-objects"><cite>$ref</cite> objects</a></li>
+<li><a class="reference external" href="#reference-patterns">reference patterns</a></li>
+<li><a class="reference external" href="#datatype-objects"><cite>datatype</cite> objects</a></li>
+<li><a class="reference external" href="#datatype-patterns"><cite>datatype patterns</cite></a></li>
+<li><a class="reference external" href="#parse-patterns"><cite>parse patterns</cite></a><ul>
+<li><a class="reference external" href="#match-patterns"><cite>Match patterns</cite></a></li>
+<li><a class="reference external" href="#replacement-patterns"><cite>replacement patterns</cite></a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#namemap-property"><cite>namemap</cite> property</a><ul>
+<li><a class="reference external" href="#refpattern-property"><cite>refpattern</cite> property</a></li>
+<li><a class="reference external" href="#ref-idpatterns"><cite>idpatterns</cite> property</a></li>
+<li><a class="reference external" href="#propertypatterns"><cite>propertypatterns</cite></a></li>
+<li><a class="reference external" href="#sharedpatterns"><cite>sharedpatterns</cite></a></li>
+<li><a class="reference external" href="#datatypepatterns"><cite>datatypepatterns</cite></a></li>
+<li><a class="reference external" href="#exclude"><cite>exclude</cite></a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#context-property"><cite>context</cite> property</a></li>
+<li><a class="reference external" href="#escaping-properties-and-identifiers">escaping properties and identifiers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="grammar.html"
+                                  title="previous chapter">Formal Grammar</a></p>
+            <h4>Next topic</h4>
+            <p class="topless"><a href="datastore.html"
+                                  title="next chapter">vesper.data.DataStore</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/pjson.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="pjson-persistent-json">
+<h1>pJSON (<cite>persistent json</cite>)<a class="headerlink" href="#pjson-persistent-json" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline">¶</a></h2>
+<p>pJSON is the JSON serialization format for reading and writing data into a Vesper datastore.</p>
+<p>The design goals of the format are:</p>
+<ul class="simple">
+<li>concise and familiar: add a minimal set of naming conventions on top of JSON to meet these goals.</li>
+<li>roundtrip-able: no loss of information or introduction of ambiguity when serializing pjson.</li>
+<li>self-describing data-types: there should be no need for a schema definitation to be able read or write the JSON.</li>
+<li>self-describing context: it should be possible to construct pjson document that is guaranteed not to conflict with an independently created document; specifically, allow for the namespacing of identifiers and properties.</li>
+<li>adaptable: to the extent possible without conflicting with the previous goals, allow pre-existing JSON data to be treated as pjson without modification.</li>
+</ul>
+<p>Because the Vesper internal data model is based on the RDF data model, pjson can also be treated as a mapping of JSON to RDF, enabling to be used to convert arbitrary JSON to RDF or a user-friendly JSON format for RDF. This mapping is described in [XXX].</p>
+</div>
+<div class="section" id="pjson-by-example">
+<h2><cite>pJSON</cite> by example<a class="headerlink" href="#pjson-by-example" title="Permalink to this headline">¶</a></h2>
+<p>Here&#8217;s a example of a simple pjson &#8220;document&#8221;:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;string_property&quot;</span> <span class="o">:</span> <span class="s2">&quot;a string&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;number_property&quot;</span> <span class="o">:</span> <span class="mf">1.0</span><span class="p">,</span>
+  <span class="s2">&quot;array_property&quot;</span> <span class="o">:</span> <span class="p">[</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">null</span><span class="p">],</span>
+  <span class="s2">&quot;object_property&quot;</span> <span class="o">:</span> <span class="p">{</span> <span class="s2">&quot;a property&quot;</span> <span class="o">:</span> <span class="s2">&quot;a nested object&quot;</span> <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This is just an ordinary JSON object with the exception that &#8220;id&#8221; property has a specific meaning in <cite>pJSON</cite>: it indicates that the object is persistent and uniquely identified by the value of that attribute. Each of the properties of the object will be associated with the corresponding persistent object. Any valid JSON value is valid. Note that the value of &#8220;object_property&#8221; is a JSON object but because that object doesn&#8217;t have an &#8220;id&#8221; property it is treated like any other JSON value.</p>
+<p>The following example illustrates how to reference persistent objects in <cite>pJSON</cite>:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">[{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;string_property&quot;</span> <span class="o">:</span> <span class="s2">&quot;a string&quot;</span><span class="p">,</span>
+<span class="p">},</span>
+<span class="p">{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;2&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;reference_property&quot;</span> <span class="o">:</span> <span class="p">{</span><span class="s2">&quot;$ref&quot;</span> <span class="o">:</span> <span class="s2">&quot;2&quot;</span><span class="p">}</span>
+<span class="p">}]</span>
+</pre></div>
+</div>
+<p>This example consists of an array of two persistent objects. The <tt class="docutils literal"><span class="pre">{&quot;$ref&quot;</span> <span class="pre">:</span> <span class="pre">&quot;2&quot;}</span></tt> in the second one references the first object. <cite>pJSON</cite> also provides a more concise way represent object references &#8211; as strings instead of a reference object. The following example is identical the prior one:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">[{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;string_property&quot;</span> <span class="o">:</span> <span class="s2">&quot;value1&quot;</span><span class="p">,</span>
+<span class="p">},</span>
+<span class="p">{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;2&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;reference_property&quot;</span> <span class="o">:</span> <span class="s2">&quot;@2&quot;</span>
+<span class="p">}]</span>
+</pre></div>
+</div>
+<p>Any value that matches pattern like <cite>&#64;ref</cite> are treated as an object reference. You can declare an different pattern with <em class="xref">referencepattern</em> property in the <em class="xref">namemap</em>.</p>
+<p><cite>pJSON</cite> doesn&#8217;t define any datatypes other than what is provided by JSON but it does provide a way declare that value has a user-defined datatype that the datastore should be able to interpret. For example, here is object that has a value with the datetype labeled &#8220;date&#8221;:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;3&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;date_property&quot;</span> <span class="o">:</span> <span class="p">{</span><span class="s2">&quot;datatype&quot;</span><span class="o">:</span> <span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span> <span class="o">:</span> <span class="s2">&quot;2010-04-01&quot;</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>You can also define patterns for recognizing these datatypes but unlike object references
+there are no default patterns, so you must declare them in a:ref:<cite>namemap</cite>. The following example
+is equivalent to the previous one but uses a pattern for recognizing dates:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;3&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;date_property&quot;</span> <span class="o">:</span> <span class="s2">&quot;2010-04-01&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;namemap&quot;</span> <span class="o">:</span> <span class="p">{</span>
+                <span class="s2">&quot;datatypepatterns&quot;</span> <span class="o">:</span> <span class="p">{</span> <span class="s2">&quot;date&quot;</span> <span class="o">:</span> <span class="s2">&quot;(\\d\\d\\d\\d-\\d\\d-\\d\\d)&quot;</span> <span class="p">}</span>
+              <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The above example introduces the <em class="xref">namemap</em> property.
+In addition to containing declarations of object reference and datatype patterns like the ones illustrated above,
+you use it to declare <em class="xref">propertypatterns</em> which provide a mechanism similar to XML namespaces.
+You can also it to rename the reserved pJSON properties to prevent conflicts. The example renames the &#8220;id&#8221; property:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+<span class="s2">&quot;namemap&quot;</span> <span class="o">:</span> <span class="p">{</span> <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;oid&quot;</span> <span class="p">},</span>
+<span class="s2">&quot;oid&quot;</span> <span class="o">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span>
+<span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;just another property&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Now &#8220;oid&#8221; identifies the object and the property named &#8220;id&#8221; is treated like a regular property.</p>
+<p>The final property with a pre-defined meaning in pJSON is the <em class="xref">context</em>. It provides a way to associate
+metadata about the object it appears in. The value of this property and how datastore intreprets it is user-defined. For example:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;3&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;foo&quot;</span> <span class="o">:</span> <span class="s2">&quot;bar&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;context&quot;</span> <span class="o">:</span> <span class="s2">&quot;transaction-id:60e6b3c8-e01f-42e7-8cba-482580cda94c&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="pjson-reference">
+<h2>pJSON reference<a class="headerlink" href="#pjson-reference" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="pjson-document">
+<span id="ref-pjson-document"></span><h3>pJSON document<a class="headerlink" href="#pjson-document" title="Permalink to this headline">¶</a></h3>
+<p>The following forms of JSON are valid <cite>pJSON</cite>:</p>
+<ol class="arabic simple">
+<li>If the JSON is an array, it is treated as a <a class="reference internal" href="#top-level-object-array"><em>top-level object array</em></a>.</li>
+<li>If the JSON is an object and doesn&#8217;t have a property named &#8220;pjson&#8221;, it is treated as the sole item in a <em class="xref">top-level-object array</em>.</li>
+</ol>
+<p>3. If the JSON is an object and has a property whose name is equals to <em>&#8220;pjson&#8221;</em>,
+the value of that property must equal to <em>&#8220;0.9&#8221;</em> and it must contain a property named <em>&#8220;data&#8221;</em>
+whose value must be an array of of objects that is treated as a <a class="reference internal" href="#top-level-object-array"><em>top-level object array</em></a>.
+The object may optionally have <em class="xref">namemap</em> or <em class="xref">context</em> properties, which are applied to <a class="reference internal" href="#top-level-object-array"><em>top-level object array</em></a>. Any other properties are ignored.</p>
+<p>For example:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+<span class="s2">&quot;pjson&quot;</span> <span class="o">:</span> <span class="s2">&quot;0.9&quot;</span><span class="p">,</span>
+<span class="s2">&quot;data&quot;</span> <span class="o">:</span> <span class="p">[</span> <span class="p">{</span> <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;1&quot;</span> <span class="p">}</span> <span class="p">],</span>
+<span class="s2">&quot;namemap&quot;</span> <span class="o">:</span> <span class="p">{</span> <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It is an error if the JSON is not an array or object.</p>
+</div>
+<div class="section" id="top-level-object-array">
+<span id="id1"></span><h3>top-level object array<a class="headerlink" href="#top-level-object-array" title="Permalink to this headline">¶</a></h3>
+<p>The top-level object array contains JSON objects. Unlike nested objects, these objects are always treated as persistent even if the <em class="xref">pjson-id</em> is not present. In that case, the behavior is implementation defined; it could assign some autogenerated id or apply a policy to check if the object already exists in the store.</p>
+<p>If an object in a top-level array contains a property named <em>&#8220;pjson&#8221;</em>, it isn&#8217;t processed as a persistent object. Instead, if the object has <em class="xref">namemap</em> or <em class="xref">context</em>, properties those properties are processed and applied to subsequent objects in the array. Also, it is an error if the &#8220;pjson&#8221; property&#8217;s value is not equal to <em>&#8220;0.9&#8221;</em>. Any other properties in that object are ignored.</p>
+</div>
+<div class="section" id="ref-pjson-id">
+<span id="id-property"></span><h3><cite>id</cite> property<a class="headerlink" href="#ref-pjson-id" title="Permalink to this headline">¶</a></h3>
+<p>If a JSON object has a property named &#8220;id&#8221;, that object will correspond to a persistent object
+in the datastore that is uniquely identified by the value of the property and can be referenced by that id elsewhere in the <em class="xref">pjson-document</em>. It is implementation-defined how JSON objects without an &#8220;id&#8221; properties are stored, for example, they could stored as a regular values associated with the property of the closest ancestor (containing) JSON object that has an id, or they could be treated as persistent objects and assigned autogenerated ids.</p>
+<p>When serializing an id property, if a <em class="xref">ref pattern</em> is defined and the id conforms to the pattern, it will be serialized as a reference <a class="footnote-reference" href="#id6" id="id2">[1]</a>. Otherwise the id will be serialized as is and <em class="xref">escaping</em> if the result conflicts with the ref pattern <a class="footnote-reference" href="#id7" id="id3">[2]</a>. When parsing an id property, the parse will attempt to apply the ref pattern first. If it doesn&#8217;t match, the value will parsed as an identifier.</p>
+</div>
+<div class="section" id="ref-objects">
+<span id="ref-pjson-ref-object"></span><h3><cite>$ref</cite> objects<a class="headerlink" href="#ref-objects" title="Permalink to this headline">¶</a></h3>
+<p>If an object contains a property named <em>&#8220;$ref&#8221;</em> it is treated as a reference to the object with an <em class="xref">pjson-id</em> equal to value of that property. If any <em class="xref">id-patterns</em> or <em class="xref">shared-patterns</em> are specified, those are applied to the value. A <cite>$ref</cite> object may also optionally contain a <em class="xref">context</em> property.</p>
+</div>
+<div class="section" id="reference-patterns">
+<span id="ref-ref-patterns"></span><h3>reference patterns<a class="headerlink" href="#reference-patterns" title="Permalink to this headline">¶</a></h3>
+<p>If a <em class="xref">refpattern-property</em> is present in the <em class="xref">namemap</em>, it will be used to recognize JSON values as references.
+If a match is made on a value, it will treated as a reference to the object with the matching id.
+If no <em class="xref">refpattern-property</em> is specified the default pattern <cite>&#64;((::)?URIREF)</cite> will be used <a class="footnote-reference" href="#id8" id="id4">[3]</a>.
+If any <em class="xref">idpatterns</em> or <em class="xref">sharedpatterns</em> are specified, those are applied to the reference that was extracted, so the ref pattern should match the result of applying those patterns.</p>
+<p>Likewise, when serializing references from the datastore, the ref pattern will be applied after any id patterns
+applied, including any <em class="xref">escaping</em>, so the reference pattern needs to match
+the results of applying those id patterns, which might not be the same as data store&#8217;s representation of the id.</p>
+</div>
+<div class="section" id="datatype-objects">
+<span id="pjson-datatype-object"></span><h3><cite>datatype</cite> objects<a class="headerlink" href="#datatype-objects" title="Permalink to this headline">¶</a></h3>
+<p>If an object contains an property named &#8220;datatype&#8221; it is treated as value with the specified datatype.
+The object must also contain a property named &#8220;value&#8221;, whose value will be the value used.
+The value of the <cite>datatype</cite> property can be either &#8216;json&#8217;, &#8216;lang:&#8217; + <em>language code</em>, or a URI reference.
+If it is &#8220;json&#8221;, the datatype of the value will be inferred from the value. If it begins with &#8220;lang:&#8221;, it labels the value
+(which should be a string) with the given language code (but note that not all data stores will retain this label).
+Any other value will be treated as non-JSON datatype whose interpretation is dependent on the data store.
+A <cite>datatype</cite> object may also optionally contain a <em class="xref">context</em> property.</p>
+</div>
+<div class="section" id="datatype-patterns">
+<span id="ref-datatype-patterns"></span><h3><cite>datatype patterns</cite><a class="headerlink" href="#datatype-patterns" title="Permalink to this headline">¶</a></h3>
+<p>If a <a class="reference internal" href="#datatypepatterns-property"><em>datatypepatterns</em></a> is present in the <em class="xref">namemap</em>, it will be used to recognize
+which JSON values are a custom datatype. If a match is made on a value, it will labeled with the specified datatype.</p>
+</div>
+<div class="section" id="parse-patterns">
+<span id="ref-parse-pattern"></span><h3><cite>parse patterns</cite><a class="headerlink" href="#parse-patterns" title="Permalink to this headline">¶</a></h3>
+<p>A <cite>parse pattern</cite> can be either a string or a JSON object.
+If it is a string, it will be intrepreted as a <cite>match pattern</cite> as defined below.
+If it is an JSON object, whose property names are interpreted is a <cite>match pattern</cite>
+and whose value is intrepreted as a <cite>replacement pattern</cite>.</p>
+<div class="section" id="match-patterns">
+<span id="ref-matchpattern"></span><h4><cite>Match patterns</cite><a class="headerlink" href="#match-patterns" title="Permalink to this headline">¶</a></h4>
+<p><cite>Match patterns</cite> may conform to this syntax:</p>
+<p><em>literal?</em>&#8216;(&#8216;<em>regex</em>&#8216;)&#8217;<em>literal?</em></p>
+<p>where <em>regex</em> is a string that will be treated as a regular expression and
+<em>literal</em> are optional strings <a class="footnote-reference" href="#id9" id="id5">[4]</a>. When processing JSON, any
+value that matches the <em>regex</em> will be treated a match.</p>
+<p>If specified, the <em>literals</em> at the begin or end of the pattern also have to match
+but they are ignored as part of the object reference. Note that the parentheses
+around the <em>regex</em> are required to delimitate the regex (even if no <em>literal</em>
+is specified) but ignored when matching values.</p>
+<p>The regular expression syntax follows Javascript&#8217;s regular expressions (but without the leading
+and trailing &#8220;/&#8221;) except two special values can be included in the regex:
+<em>ABSURI</em> and <em>URIREF</em>. The former will expand into regular expression matching
+an absolute URL, the latter expands to regular expression that matches
+any string that looks like a relative URL and matches most strings that don&#8217;t contain spaces
+or other punctuation characters not allowed in URLs.
+As an example, the default <cite>refs</cite> pattern is <tt class="docutils literal"><span class="pre">&#64;((::)?URIREF)</span></tt>.</p>
+<p>If the match pattern does not match this syntax it will treated as a literal prefix
+and the regular expression will default to &#8220;.*&#8221;, i.e. it will match everything after that.
+When matching a value against multiple pattern, patterns with non-emtpy literal prefixes are evaluated first.</p>
+</div>
+<div class="section" id="replacement-patterns">
+<h4><cite>replacement patterns</cite><a class="headerlink" href="#replacement-patterns" title="Permalink to this headline">¶</a></h4>
+<p>The <cite>replacement pattern</cite>, if present, is used to tranform the value by replacing any occurences of
+the sequence &#8220;&#64;&#64;&#8221; in the replace pattern with the match obtained by the regex portion of the <cite>match pattern</cite>.
+If a replacement pattern doesn&#8217;t not contain a &#8220;&#64;&#64;&#8221;, it will be appended at the end.</p>
+<p>For example, this <em class="xref">datatypepatterns</em>:</p>
+<p><tt class="docutils literal"><span class="pre">{&quot;(\d\d\d\d-\d\d-\d\d)&quot;</span> <span class="pre">:</span> <span class="pre">&quot;&#64;&#64;T00:00:00Z&quot;}</span></tt></p>
+<p>will like match patterns like &#8220;2010-04-01&#8221; and pass &#8220;2010-04-01T00:00:00Z&#8221; to the datastore.</p>
+<p>Use of the defaults for the match and replace patterns enables <em class="xref">propertypattern</em> that look very much like xml namespace declarations, for example, a <em class="xref">propertypattern</em> like this:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span> <span class="s2">&quot;html:&quot;</span> <span class="o">:</span> <span class="s2">&quot;http://www.w3.org/1999/xhtml&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;&quot;</span> <span class="o">:</span> <span class="s2">&quot;http://example.org/myschema#&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>is equivalent to:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span> <span class="s2">&quot;html:(.*)&quot;</span> <span class="o">:</span> <span class="s2">&quot;http://www.w3.org/1999/xhtml@@&quot;</span><span class="p">,</span>
+ <span class="s2">&quot;(.*)&quot;</span> <span class="o">:</span> <span class="s2">&quot;http://example.org/myschema#@@&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>and behaves in a similar manner to XML namespace decarations for a &#8220;html&#8221; prefix and the default namespace.</p>
+</div>
+</div>
+<div class="section" id="namemap-property">
+<span id="ref-namemap"></span><h3><cite>namemap</cite> property<a class="headerlink" href="#namemap-property" title="Permalink to this headline">¶</a></h3>
+<p>A <cite>namemap</cite> may contain the following properties: <em class="xref">refpattern</em>, <em class="xref">idpatterns</em>, <em class="xref">datatypepatterns</em>, <em class="xref">propertypatterns</em>, <em class="xref">sharedpatterns</em>, and <em class="xref">exclude</em>.</p>
+<p>It may also contain any of the reserved <cite>pjson</cite> property names
+(i.e. <cite>id</cite>, <cite>$ref</cite>, <cite>namemap</cite>, <cite>datatype</cite> and <cite>context</cite>)
+If present, the value of the property is used as the reserved name.</p>
+<p>The <cite>namemap</cite> will be applied to all properties and embedded objects
+contained within the JSON object that contains the property.
+If an embedded object has a &#8220;namemap&#8221; property, that namemap is merged with the parent namemap
+by having any properties defined in child namemap add or replace parent namemap&#8217;s property.</p>
+<div class="section" id="refpattern-property">
+<span id="ref-refpattern-property"></span><h4><cite>refpattern</cite> property<a class="headerlink" href="#refpattern-property" title="Permalink to this headline">¶</a></h4>
+<p>The value of the <cite>refpattern</cite> property is a <em class="xref">parse-pattern</em> or an empty string. If it is an empty string, reference pattern matching will be disabled. If the parse pattern is a JSON object, it must contain only one <em class="xref">matchpattern</em> as a property.</p>
+<p>If a <em class="xref">idpatterns</em> are specified when parsing pJSON, it will be applied to the result the ref pattern. When serializing reference to pJSON, any specified <em class="xref">idpatterns</em> are applied before applying the refpattern to the object reference.</p>
+<p>When serializing to pJSON, any object references that doesn&#8217;t match the <cite>refpattern</cite>
+pattern will be serialized as <em class="xref">pjson-ref-object</em>.
+Likewise, any values that is not an object reference but <em>does</em> match the <cite>refs</cite>
+pattern will be serialized as <a class="reference internal" href="#pjson-datatype-object"><em>datatype objects</em></a>.</p>
+</div>
+<div class="section" id="ref-idpatterns">
+<span id="idpatterns-property"></span><h4><cite>idpatterns</cite> property<a class="headerlink" href="#ref-idpatterns" title="Permalink to this headline">¶</a></h4>
+<p>XXX <cite>idpatterns</cite> allows persistent ids</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+<span class="s2">&quot;namemap&quot;</span> <span class="o">:</span> <span class="p">{</span>
+ <span class="s2">&quot;idpatterns&quot;</span> <span class="o">:</span> <span class="p">{</span> <span class="s2">&quot;&quot;</span><span class="o">:</span> <span class="s2">&quot;http://example.com/datastore#instance#&quot;</span> <span class="p">}</span>
+<span class="p">},</span>
+<span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span>
+<span class="s2">&quot;a_ref&quot;</span> <span class="o">:</span> <span class="s2">&quot;@2&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="http://example.com">http://example.com</a>/datastore#instance#1 and <a class="reference external" href="http://example.com">http://example.com</a>/datastore#instance#2</p>
+</div>
+<div class="section" id="propertypatterns">
+<span id="ref-propertypatterns"></span><h4><cite>propertypatterns</cite><a class="headerlink" href="#propertypatterns" title="Permalink to this headline">¶</a></h4>
+<p>XXX Provides a mechanism similar to XML namespaces.</p>
+</div>
+<div class="section" id="sharedpatterns">
+<span id="ref-sharedpatterns"></span><h4><cite>sharedpatterns</cite><a class="headerlink" href="#sharedpatterns" title="Permalink to this headline">¶</a></h4>
+<p>XXX Applies to ids, references, and properties. It doesn&#8217;t apply to datatype patterns.</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+<span class="s2">&quot;namemap&quot;</span> <span class="o">:</span> <span class="p">{</span>
+ <span class="s2">&quot;sharedpatterns&quot;</span> <span class="o">:</span> <span class="p">{</span> <span class="s2">&quot;&quot;</span><span class="o">:</span> <span class="s2">&quot;http://myschema.com#&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;rdf:&quot;</span><span class="o">:</span> <span class="s2">&quot;http://w3c.org/RDF#&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;(type|List)&quot;</span> <span class="o">:</span> <span class="s2">&quot;http://w3c.org/RDF#&quot;</span><span class="p">,</span>
+  <span class="p">},</span>
+  <span class="s2">&quot;refpattern&quot;</span> <span class="o">:</span> <span class="s2">&quot;&lt;(ABSURI)&gt;&quot;</span>
+<span class="p">},</span>
+<span class="s2">&quot;prop1&quot;</span> <span class="o">:</span> <span class="s2">&quot;@foo&quot;</span><span class="p">,</span>
+<span class="s2">&quot;rdf:type&quot;</span> <span class="o">:</span> <span class="s2">&quot;@rdf:List&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="datatypepatterns">
+<span id="datatypepatterns-property"></span><h4><cite>datatypepatterns</cite><a class="headerlink" href="#datatypepatterns" title="Permalink to this headline">¶</a></h4>
+<p>The value <cite>datatypepatterns</cite> is an object whose properties&#8217; names declare a datatype. The value of each property can either be a <em class="xref">parse-pattern</em> or an array of <em class="xref">parse-patterns</em>. The name of the property has the same meaning as the value of the <cite>datatype</cite> property of a <a class="reference internal" href="#pjson-datatype-object"><em>datatype objects</em></a>.</p>
+</div>
+<div class="section" id="exclude">
+<h4><cite>exclude</cite><a class="headerlink" href="#exclude" title="Permalink to this headline">¶</a></h4>
+<p>The value of the <em>&#8220;exclude&#8221;</em> property is a list of property names. If present, any property whose name matches one this list will be ignore when parsing the pJSON.</p>
+</div>
+</div>
+<div class="section" id="context-property">
+<h3><cite>context</cite> property<a class="headerlink" href="#context-property" title="Permalink to this headline">¶</a></h3>
+<p>The presence of a <cite>context</cite> property will assign that <cite>context</cite> to all
+properties and descendent objects contained within the JSON object.
+The <cite>context</cite> property can also appear inside a <cite>datatype</cite> or <cite>$ref</cite> object.
+In that case, the context will be applied to only that value.</p>
+</div>
+<div class="section" id="escaping-properties-and-identifiers">
+<span id="ref-pjson-escaping"></span><h3>escaping properties and identifiers<a class="headerlink" href="#escaping-properties-and-identifiers" title="Permalink to this headline">¶</a></h3>
+<p>Property names and id identifiers that begin with &#8220;::&#8221; (two colons) will have those leading colons removed when passed to the underlying datastore
+but remain present when processing <em class="xref">parse-patterns</em>. This provides an escape mechanism for representing reserved property names and avoiding false positives for <em class="xref">parse-patterns</em>. Some examples:</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;::id&quot;</span> <span class="o">:</span> <span class="s2">&quot;just another property&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;::::doublecolonprop&quot;</span> <span class="o">:</span> <span class="s2">&quot;the actual name of this property is ::doublecolonprop&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This object has property named &#8220;id&#8221; which is escaped as &#8220;::id&#8221; to avoid conflicting with the reserved name &#8220;id&#8221;. It also has a property named &#8220;::doublecolonprop&#8221;, which must be written as &#8220;::::doublecolonprop&#8221; because the leading &#8220;::&#8221; will be removed.</p>
+<div class="highlight-javascript"><div class="highlight"><pre><span class="p">{</span>
+  <span class="s2">&quot;id&quot;</span> <span class="o">:</span> <span class="s2">&quot;::foo&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;a reference&quot;</span> <span class="o">:</span> <span class="s2">&quot;@::bar&quot;</span><span class="p">,</span>
+  <span class="s1">&#39;namemap&#39;</span> <span class="o">:</span> <span class="p">{</span> <span class="s2">&quot;idpatterns&quot;</span> <span class="o">:</span> <span class="p">{</span> <span class="s1">&#39;&#39;</span><span class="o">:</span> <span class="s1">&#39;http://example.com/instanceA#&#39;</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This object has an id whose value is &#8220;foo&#8221; and references an object with an id of &#8220;bar&#8221;. If those values weren&#8217;t proceeded with &#8220;::&#8221;, the <em class="xref">idpatterns</em> would have applied and those ids would have been &#8220;<a class="reference external" href="http://example.com/instanceA#foo">http://example.com/instanceA#foo</a>&#8221; and &#8220;<a class="reference external" href="http://example.com/instanceA#bar">http://example.com/instanceA#bar</a>&#8220;.</p>
+<p>When serializing data into <cite>pJSON</cite> the serializer should automatically escape any property names that match a reserved <cite>pJSON</cite> property name or
+match any specified <em class="xref">propertypatterns</em> or <em class="xref">sharedpatterns</em>. Likewise it should escape any identifiers or object references which match
+any specified <em class="xref">idpatterns</em> or <em class="xref">sharedpatterns</em>.</p>
+<table class="docutils footnote" frame="void" id="id6" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id2">[1]</a></td><td>Design note: Ids are serialized using the <em class="xref">ref-patterns</em> to ensure that, when serializing as JSON objects, the value of the id property will equal references to that id. For example, <cite>foo.id == bar.foo</cite> when <cite>foo</cite> is a property whose value is a reference to <cite>foo.id</cite>.</td></tr>
+</tbody>
+</table>
+<table class="docutils footnote" frame="void" id="id7" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id3">[2]</a></td><td>For example, given the default <em class="xref">ref pattern</em>, an id named <em>&#64;1</em> will be serialized as <em>::&#64;1</em> because <em>&#64;&#64;1</em> would not be recognized as a reference (because it doesn&#8217;t match the ref pattern), but <em>&#64;1</em> would mistakingly be parsed into a reference to <em>1</em>, so it needs to be escaped as <em>::&#64;1</em>.</td></tr>
+</tbody>
+</table>
+<table class="docutils footnote" frame="void" id="id8" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id4">[3]</a></td><td>Design note: This pattern was chosen because it always reversible
+&#8211; so that the same <cite>namemap</cite> can be used when serializing <cite>pjson</cite> to generate
+references from the object ids.</td></tr>
+</tbody>
+</table>
+<table class="docutils footnote" frame="void" id="id9" rules="none">
+<colgroup><col class="label" /><col /></colgroup>
+<tbody valign="top">
+<tr><td class="label"><a class="fn-backref" href="#id5">[4]</a></td><td>Design note: default pattern of &#8220;&#64;name&#8221; was chosen because it is concise,
+because the &#8220;&#64;&#8221; intuitively implies a notion of referencing, and because the pattern is unusual enough
+that false positives from JSON created by non-pjson aware sources would be rare.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="datastore.html" title="vesper.data.DataStore"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grammar.html" title="Formal Grammar"
+             >previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>Quick Start &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" />
+    <link rel="next" title="Overview" href="intro.html" />
+    <link rel="prev" title="Introducing Vesper" href="index.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="intro.html" title="Overview"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Introducing Vesper"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h3><a href="index.html">Table Of Contents</a></h3>
+            <ul>
+<li><a class="reference external" href="#">Quick Start</a><ul>
+<li><a class="reference external" href="#download-and-installation">Download and installation</a></li>
+<li><a class="reference external" href="#running-the-administration-server">Running the Administration Server</a></li>
+<li><a class="reference external" href="#making-queries">Making Queries</a></li>
+<li><a class="reference external" href="#using-different-data-stores">Using different data stores</a></li>
+</ul>
+</li>
+</ul>
+
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="index.html"
+                                  title="previous chapter">Introducing Vesper</a></p>
+            <h4>Next topic</h4>
+            <p class="topless"><a href="intro.html"
+                                  title="next chapter">Overview</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/admin.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="quick-start">
+<h1>Quick Start<a class="headerlink" href="#quick-start" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="download-and-installation">
+<h2>Download and installation<a class="headerlink" href="#download-and-installation" title="Permalink to this headline">¶</a></h2>
+<p>You can find Vesper on Github at <a class="reference external" href="https://github.com/aszs/vesper">https://github.com/aszs/vesper</a> or download the latest code as eggs, zips or tarballs at
+<a class="reference external" href="http://onecommons.org/vesper/dist/">http://onecommons.org/vesper/dist/</a>.</p>
+<p>Vesper requires Python 2.4 or later. To install using easy_install, pass it an URL to the egg, for example <tt class="docutils literal"><span class="pre">easy_install</span> <span class="pre">http://onecommons.org/vesper/dist/vesper-LATEST-py2.6.egg</span></tt>. If you are installing from the source directory run either <tt class="docutils literal"><span class="pre">python</span> <span class="pre">setup.py</span> <span class="pre">install</span></tt> or run <tt class="docutils literal"><span class="pre">python</span> <span class="pre">setup.py</span> <span class="pre">develop</span></tt> if you don&#8217;t want to reinstall it everytime its source is updated.</p>
+<p>If you&#8217;ve downloaded the source you can verify it working properly by running the unit tests: <tt class="docutils literal"><span class="pre">cd</span> <span class="pre">tests</span> <span class="pre">&amp;&amp;</span> <span class="pre">python</span> <span class="pre">__init__.py</span></tt></p>
+</div>
+<div class="section" id="running-the-administration-server">
+<h2>Running the Administration Server<a class="headerlink" href="#running-the-administration-server" title="Permalink to this headline">¶</a></h2>
+<p>Once installed, you should be able to start the vesper admin server with <cite>vesper-admin</cite>.  If not, it&#8217;s possible
+that easy_install didn&#8217;t put the script on your path.  Where these scripts are placed is platform
+dependent, but the most common locations are:</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="26%" />
+<col width="74%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">Platform</th>
+<th class="head">Path</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>OS X</td>
+<td>/usr/local/bin</td>
+</tr>
+<tr><td>Debian/Ubuntu</td>
+<td>/usr/bin or /usr/local/bin</td>
+</tr>
+<tr><td>Redhat/Fedora</td>
+<td>/usr/bin</td>
+</tr>
+<tr><td>Windows</td>
+<td>c:\Python2.6\Scripts</td>
+</tr>
+</tbody>
+</table>
+<p>But first, you&#8217;ll need to specify a datastore for it to open.  If you downloaded the vesper.tgz file,
+examples are in the top level under &#8216;examples&#8217;.  If you installed via easy_install or from an egg,
+the files will be in your site-packages inside the vesper egg directory.  (If you need help finding
+this directory, try: <tt class="docutils literal"><span class="pre">&quot;import</span> <span class="pre">vesper;</span> <span class="pre">print</span> <span class="pre">vesper.__file__&quot;</span></tt>)</p>
+<p>From the examples directory, use the following command to open a sample datastore:</p>
+<div class="highlight-python"><pre>vesper-admin -s file://sample.mjson</pre>
+</div>
+<p>On your terminal, you should see something like:</p>
+<div class="highlight-python"><pre>Using FileStore at sample.mjson
+Starting HTTP on port 8000...</pre>
+</div>
+<p>You should also be able to see the vesper admin server on port 8000.</p>
+</div>
+<div class="section" id="making-queries">
+<h2>Making Queries<a class="headerlink" href="#making-queries" title="Permalink to this headline">¶</a></h2>
+<p>For starters, enter the following query in the query field and click &#8216;Go&#8217;:</p>
+<div class="highlight-python"><pre>{ * }</pre>
+</div>
+<p>This will show all objects in the sample datastore.  (There should be XXX)</p>
+<p>One way to think of the query syntax is specifying a <cite>template</cite> of the JSON that you&#8217;d
+like to have matched.  In this case, it&#8217;s matching against a JSON object with anything inside - in other words all objects.</p>
+<p>If you&#8217;d like to narrow down the objects to only those that have a certain attribute, use a query like:</p>
+<div class="highlight-python"><pre>{ "created":* }</pre>
+</div>
+<p>which will match any top-level object (XXX) with a &#8216;created&#8217; attribute.</p>
+<p>For more information on making queries, see the query guide XXX</p>
+</div>
+<div class="section" id="using-different-data-stores">
+<h2>Using different data stores<a class="headerlink" href="#using-different-data-stores" title="Permalink to this headline">¶</a></h2>
+<p>As you saw earlier, <cite>vesper-admin</cite> requires an URL that specifies which datastore it opens.  This URL
+is of the form <cite>protocol://location</cite> and indicates both the type and location of the datastore.  The
+most common types are:</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="20%" />
+<col width="80%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">protocol</th>
+<th class="head">type</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>file</td>
+<td>JSON or YAML text file</td>
+</tr>
+<tr><td>bdb</td>
+<td>Berkeley DB</td>
+</tr>
+<tr><td>mem</td>
+<td>In-memory store (not persistent)</td>
+</tr>
+</tbody>
+</table>
+<p>How the location portion of the URL is interpreted depends on the protocol, but for the file and bdb
+stores it&#8217;s just a path to a file.  If a path to a nonexistent datastore is specified, a new one will be created.</p>
+<p>The memory store doesn&#8217;t require an argument, it simply creates a private, in-memory store that can&#8217;t
+be shared with other processes (so there&#8217;s really no point in trying to give it a name).</p>
+<p>For more information on the different datastores, see XXX.</p>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="intro.html" title="Overview"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Introducing Vesper"
+             >previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>

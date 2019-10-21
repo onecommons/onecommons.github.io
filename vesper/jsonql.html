@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>Introducing jsonQL &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" />
+    <link rel="up" title="jsonQL: a JSON Query Language" href="jsonqltoc.html" />
+    <link rel="next" title="jsonQL Reference" href="spec.html" />
+    <link rel="prev" title="jsonQL: a JSON Query Language" href="jsonqltoc.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="spec.html" title="jsonQL Reference"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="jsonqltoc.html" title="jsonQL: a JSON Query Language"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li>
+          <li><a href="jsonqltoc.html" accesskey="U">jsonQL: a JSON Query Language</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h3><a href="index.html">Table Of Contents</a></h3>
+            <ul>
+<li><a class="reference external" href="#">Introducing jsonQL</a><ul>
+<li><a class="reference external" href="#what-is-jsonql">What is jsonql?</a></li>
+<li><a class="reference external" href="#comparing-approaches-to-data-persistance">Comparing Approaches to Data Persistance</a></li>
+</ul>
+</li>
+</ul>
+
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="jsonqltoc.html"
+                                  title="previous chapter">jsonQL: a JSON Query Language</a></p>
+            <h4>Next topic</h4>
+            <p class="topless"><a href="spec.html"
+                                  title="next chapter">jsonQL Reference</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/jsonql.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="introducing-jsonql">
+<h1>Introducing jsonQL<a class="headerlink" href="#introducing-jsonql" title="Permalink to this headline">¶</a></h1>
+<p>blah blah</p>
+<div class="section" id="what-is-jsonql">
+<h2>What is jsonql?<a class="headerlink" href="#what-is-jsonql" title="Permalink to this headline">¶</a></h2>
+<p>jsonql is a blah blah</p>
+</div>
+<div class="section" id="comparing-approaches-to-data-persistance">
+<h2>Comparing Approaches to Data Persistance<a class="headerlink" href="#comparing-approaches-to-data-persistance" title="Permalink to this headline">¶</a></h2>
+<blockquote>
+<table border="1" class="docutils">
+<colgroup>
+<col width="41%" />
+<col width="11%" />
+<col width="6%" />
+<col width="17%" />
+<col width="6%" />
+<col width="7%" />
+<col width="13%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head">feature</th>
+<th class="head">jsonql</th>
+<th class="head">sql</th>
+<th class="head">orm</th>
+<th class="head">opl</th>
+<th class="head">RDF</th>
+<th class="head">oodbms</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>language independant</td>
+<td>YES</td>
+<td>YES</td>
+<td>NO</td>
+<td>NO</td>
+<td>YES</td>
+<td>DEPENDS</td>
+</tr>
+<tr><td>data store independant</td>
+<td>YES</td>
+<td>NO</td>
+<td>DEPENDS</td>
+<td>NO</td>
+<td>YES</td>
+<td>NO</td>
+</tr>
+<tr><td>dynamic schema</td>
+<td>YES</td>
+<td>NO</td>
+<td>NO</td>
+<td>YES</td>
+<td>YES</td>
+<td>YES</td>
+</tr>
+<tr><td>familar model</td>
+<td>YES</td>
+<td>YES</td>
+<td>YES</td>
+<td>YES</td>
+<td>NO</td>
+<td>NO</td>
+</tr>
+<tr><td>flexible queries</td>
+<td>YES</td>
+<td>YES</td>
+<td>HARD</td>
+<td>NO</td>
+<td>YES</td>
+<td>YES</td>
+</tr>
+<tr><td>public data ready</td>
+<td>YES</td>
+<td>NO</td>
+<td>YES</td>
+<td>NO</td>
+<td>YES</td>
+<td>NO</td>
+</tr>
+<tr><td>easy list and objects</td>
+<td>YES</td>
+<td>NO</td>
+<td>YES</td>
+<td>YES</td>
+<td>NO</td>
+<td>YES</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="spec.html" title="jsonQL Reference"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="jsonqltoc.html" title="jsonQL: a JSON Query Language"
+             >previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li>
+          <li><a href="jsonqltoc.html" >jsonQL: a JSON Query Language</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>

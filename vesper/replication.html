@@ -1,0 +1,194 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>Replication &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" />
+    <link rel="next" title="configuration variables" href="configvars.html" />
+    <link rel="prev" title="<no title>" href="vesper.web.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="configvars.html" title="configuration variables"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="vesper.web.html" title="<no title>"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h3><a href="index.html">Table Of Contents</a></h3>
+            <ul>
+<li><a class="reference external" href="#">Replication</a><ul>
+<li><a class="reference external" href="#introduction">Introduction</a></li>
+<li><a class="reference external" href="#requirements">Requirements</a></li>
+<li><a class="reference external" href="#configure-vesper-instances">Configure Vesper instances</a></li>
+<li><a class="reference external" href="#run-a-message-broker">Run a message broker</a><ul>
+<li><a class="reference external" href="#id1">coilmq</a></li>
+<li><a class="reference external" href="#activemq">ActiveMQ</a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#testing">Testing</a></li>
+</ul>
+</li>
+</ul>
+
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="vesper.web.html"
+                                  title="previous chapter">&lt;no title&gt;</a></p>
+            <h4>Next topic</h4>
+            <p class="topless"><a href="configvars.html"
+                                  title="next chapter">configuration variables</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/replication.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="replication">
+<h1>Replication<a class="headerlink" href="#replication" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline">¶</a></h2>
+<p>Vesper supports asynchronous replication of data between multiple datastore instances using a message queue to broadcast data changes.</p>
+<p>This approach allows for more flexible set of topologies than normally found in database servers (e.g. enabling disconnected nodes and hierarchical topologies) while off-loading reliability and scalability requirements to the message queue broker, of which there are several proven, enterprise-class options available to choose from.</p>
+</div>
+<div class="section" id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Permalink to this headline">¶</a></h2>
+<p><a class="reference external" href="http://code.google.com/p/stomppy/">stomp.py</a> (<tt class="docutils literal"><span class="pre">easy_install</span> <span class="pre">stomp.py</span></tt> if you didn&#8217;t include the &#8220;replication&#8221; extra when you installed vesper [e.g.  <tt class="docutils literal"><span class="pre">easy_install</span> <span class="pre">&quot;vesper[replication]&quot;</span></tt>])</p>
+<p>But note that the current version only works on Python 2.6 or later &#8211; <tt class="docutils literal"><span class="pre">easy_install</span> <span class="pre">http://stomppy.googlecode.com/files/stomp.py-2.0.2.tar.gz</span></tt> for compatibility with older versions of Python.</p>
+<dl class="docutils">
+<dt>A <a class="reference external" href="http://stomp.codehaus.org/">STOMP</a>-compatible message queue broker. The following message queue brokers have been tested:</dt>
+<dd><ul class="first last simple">
+<li>ActiveMQ 5.3.0 or greater. Recommended for production use.</li>
+<li><a class="reference external" href="http://code.google.com/p/coilmq/">coilmq</a> (<tt class="docutils literal"><span class="pre">easy_install</span> <span class="pre">coilmq</span></tt>). (Doesn&#8217;t support Python 2.4)</li>
+<li><a class="reference external" href="http://www.morbidq.com/">MorbidQ</a> 0.8 or greater (<tt class="docutils literal"><span class="pre">easy_install</span> <span class="pre">Twisted</span> <span class="pre">morbid</span></tt>)</li>
+</ul>
+</dd>
+</dl>
+<p>Installing the &#8220;tests&#8221; extra (e.g. <tt class="docutils literal"><span class="pre">easy_install</span> <span class="pre">&quot;vesper[tests]&quot;</span></tt>) will install <cite>coilmq</cite> or <cite>MorbidQ</cite> and <cite>Twisted</cite> if you are running Python 2.4.</p>
+</div>
+<div class="section" id="configure-vesper-instances">
+<h2>Configure Vesper instances<a class="headerlink" href="#configure-vesper-instances" title="Permalink to this headline">¶</a></h2>
+<p>Each instance requires the following configuration variables to be set::</p>
+<div class="highlight-python"><div class="highlight"><pre><span class="c">#each instance needs a different branch id</span>
+<span class="n">branchId</span><span class="o">=</span><span class="s">&quot;0A&quot;</span>
+<span class="c">#revision history must be activated for replication to work</span>
+<span class="n">saveHistory</span> <span class="o">=</span> <span class="bp">True</span>
+<span class="c">#list of (hostname, port) pairs identifying the message broker</span>
+<span class="c">#(specifying more than one will enable failover)</span>
+<span class="n">replication_hosts</span><span class="o">=</span><span class="p">[(</span><span class="s">&#39;localhost&#39;</span><span class="p">,</span> <span class="mi">61613</span><span class="p">)]</span>
+<span class="c">#channel can be any name</span>
+<span class="n">replication_channel</span><span class="o">=</span><span class="s">&quot;VESPER_DATA&quot;</span>
+</pre></div>
+</div>
+<p>If you are plan to use MorbidQ as your message broker also add <tt class="docutils literal"><span class="pre">send_stomp_ack=False</span></tt> to your configuration
+because MorbidQ doesn&#8217;t support replying with STOMP ack messages.</p>
+</div>
+<div class="section" id="run-a-message-broker">
+<h2>Run a message broker<a class="headerlink" href="#run-a-message-broker" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="id1">
+<h3>coilmq<a class="headerlink" href="#id1" title="Permalink to this headline">¶</a></h3>
+<p>Coilmq can be started by running <cite>coilmq</cite> from your shell.</p>
+</div>
+<div class="section" id="activemq">
+<h3>ActiveMQ<a class="headerlink" href="#activemq" title="Permalink to this headline">¶</a></h3>
+<p>To enable the STOMP protocol on ActiveMQ, add a connector to its configuration file, e.g.::</p>
+<div class="highlight-python"><pre>&lt;transportConnectors&gt;
+  &lt;transportConnector name="stomp" uri="stomp://localhost:61613"/&gt;
+&lt;/transportConnectors&gt;</pre>
+</div>
+<p>See <a class="reference external" href="http://activemq.apache.org/stomp.html">http://activemq.apache.org/stomp.html</a> and <a class="reference external" href="http://twiki.cern.ch/twiki/bin/view/EGEE/MsgTutorial">http://twiki.cern.ch/twiki/bin/view/EGEE/MsgTutorial</a> for more info.</p>
+</div>
+</div>
+<div class="section" id="testing">
+<h2>Testing<a class="headerlink" href="#testing" title="Permalink to this headline">¶</a></h2>
+<p>You can verify you have the basic components installed correctly by running the replication unit
+tests found in tests/replicationTest.py, for example::</p>
+<div class="highlight-python"><pre>cd ./tests
+python replicationTest.py</pre>
+</div>
+<p>By default, the tests will launch (and stop) its own instance of a message broker
+(either <cite>coilmq</cite> or <cite>MorbidQ</cite> if you are running Python 2.4). To have the tests use an different message broker,
+use <cite>&#8211;mq host:port</cite> as a command line argument, for example::</p>
+<div class="highlight-python"><pre>python replicationTest.py --mq test-queue:61613</pre>
+</div>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="configvars.html" title="configuration variables"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="vesper.web.html" title="<no title>"
+             >previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>

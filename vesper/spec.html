@@ -1,0 +1,1257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>jsonQL Reference &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" />
+    <link rel="up" title="jsonQL: a JSON Query Language" href="jsonqltoc.html" />
+    <link rel="next" title="Formal Grammar" href="grammar.html" />
+    <link rel="prev" title="Introducing jsonQL" href="jsonql.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li class="right" >
+          <a href="grammar.html" title="Formal Grammar"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="jsonql.html" title="Introducing jsonQL"
+             accesskey="P">previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li>
+          <li><a href="jsonqltoc.html" accesskey="U">jsonQL: a JSON Query Language</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h3><a href="index.html">Table Of Contents</a></h3>
+            <ul>
+<li><a class="reference external" href="#">jsonQL Reference</a><ul>
+<li><a class="reference external" href="#basic-grammar">Basic Grammar</a></li>
+<li><a class="reference external" href="#construct-patterns">Construct Patterns</a><ul>
+<li><a class="reference external" href="#abbreviated-properties-objectitem">Abbreviated properties: <tt class="docutils literal"><span class="pre">objectitem</span></tt></a></li>
+<li><a class="reference external" href="#constructarray"><tt class="docutils literal"><span class="pre">constructarray</span></tt></a></li>
+<li><a class="reference external" href="#constructvalue"><tt class="docutils literal"><span class="pre">constructvalue</span></tt></a></li>
+<li><a class="reference external" href="#property-names-and-id">Property Names and <cite>id</cite></a></li>
+<li><a class="reference external" href="#property-wildcard">Property wildcard (&#8216;*&#8217;)</a></li>
+<li><a class="reference external" href="#forcelist-syntax">&#8220;forcelist&#8221; syntax</a></li>
+<li><a class="reference external" href="#null-values-and-optional-properties">Null values and optional properties</a></li>
+<li><a class="reference external" href="#sub-queries-nested-constructs">Sub-queries (nested constructs)</a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#data-types">Data Types</a><ul>
+<li><a class="reference external" href="#null-handling">null handling</a></li>
+<li><a class="reference external" href="#pseudo-value-types">pseudo-value types</a></li>
+<li><a class="reference external" href="#multiple-values-and-lists">Multiple values and lists</a></li>
+<li><a class="reference external" href="#object-references-and-anonymous-objects">object references and anonymous objects</a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#filtering-the-where-clause">Filtering (the WHERE clause)</a><ul>
+<li><a class="reference external" href="#all-or-nothing-queries">all or nothing queries</a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#object-references-and-joins">Object References and Joins</a><ul>
+<li><a class="reference external" href="#labels">labels</a></li>
+<li><a class="reference external" href="#filter-sets">filter sets</a></li>
+<li><a class="reference external" href="#joins">joins</a></li>
+<li><a class="reference external" href="#maybe-expressions-outer-joins"><cite>maybe</cite> expressions (outer joins)</a></li>
+<li><a class="reference external" href="#uncorrelated-references-cross-joins">uncorrelated references (cross joins)</a></li>
+<li><a class="reference external" href="#the-follow-function-recursive-joins">the follow() function (recursive joins)</a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#expressions">Expressions</a><ul>
+<li><a class="reference external" href="#operator-precedence">Operator Precedence</a></li>
+<li><a class="reference external" href="#type-coercion">Type coercion</a></li>
+<li><a class="reference external" href="#built-in-functions">Built-in functions</a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#sorting-the-results-order-by">Sorting the results: ORDER BY</a></li>
+<li><a class="reference external" href="#groupby-and-aggregate-functions">Groupby and aggregate Functions</a><ul>
+<li><a class="reference external" href="#built-in-aggregate-functions">Built-in aggregate functions</a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#output-modifiers">output modifiers</a><ul>
+<li><a class="reference external" href="#mergeall">MERGEALL</a></li>
+<li><a class="reference external" href="#depth">DEPTH</a></li>
+<li><a class="reference external" href="#limit-and-offset">LIMIT and OFFSET</a></li>
+</ul>
+</li>
+<li><a class="reference external" href="#bind-variables">Bind variables</a></li>
+<li><a class="reference external" href="#namemap">NAMEMAP</a></li>
+</ul>
+</li>
+</ul>
+
+            <h4>Previous topic</h4>
+            <p class="topless"><a href="jsonql.html"
+                                  title="previous chapter">Introducing jsonQL</a></p>
+            <h4>Next topic</h4>
+            <p class="topless"><a href="grammar.html"
+                                  title="next chapter">Formal Grammar</a></p>
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/spec.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="jsonql-reference">
+<h1>jsonQL Reference<a class="headerlink" href="#jsonql-reference" title="Permalink to this headline">¶</a></h1>
+<p>jsonQL is a language for querying data that can be represented in JSON. Abstractly, a jsonQL query operates on collection of JSON objects that conform to <a class="reference external" href="pjson.html"><em>pJSON (persistent json)</em></a> semantics. More concretely, jsonQL works with a Vesper datastore, which provides a logical mapping between objects in a backend datastore to a collection of JSON objects (for example, each object might correspond to a row in table, with a property for each column). A jsonQL query operates on that mapping in a manner similar to a SQL query except that instead of returning rows it returns JSON data structures based on the pattern specified in the query.</p>
+<p>Unless otherwise specified, the example queries here are based on the example datastore found in the <a class="reference external" href="tutorial.html"><em>jsonQL Tutorial</em></a>. You can cut and paste or you can run the admin tool on the sample store.</p>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='48' cols='60'>
+from vesper import app
+model1 = app.createStore(
+'''[
+   {
+     "type": "post",
+     "id": "post1",
+     "contents": "a post",
+     "author": "@user:1"
+   },
+   {
+     "contents": "a comment",
+     "type": "comment",
+     "id": "comment1",
+     "parent": "@post1",
+     "author": "@user:2"
+   },
+   {
+     "author": "@user:1",
+     "type": "comment",
+     "id": "comment2",
+     "parent": "@comment1",
+     "contents": "a reply"
+   },
+   {
+     "author": "@user:1",
+     "type": "comment",
+     "id": "comment3",
+     "parent": "@comment4",
+     "contents": "different parent"
+   },
+   {
+     "displayname": "abbey aardvaark",
+     "type": "user",
+     "id": "user:1",
+     "email": [
+       "abbey@aardvaark.com",
+       "abbey_aardvaak@gmail.com"
+     ]
+   },
+   {
+     "displayname": "billy billygoat",
+     "type": "user",
+     "id": "user:2"
+   }
+ ]''')
+
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">vesper</span> <span class="kn">import</span> <span class="n">app</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">createStore</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;[</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;post&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;post1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;contents&quot;: &quot;a post&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;contents&quot;: &quot;a comment&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;comment1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;parent&quot;: &quot;@post1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;author&quot;: &quot;@user:2&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;author&quot;: &quot;@user:1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;comment2&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;parent&quot;: &quot;@comment1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;contents&quot;: &quot;a reply&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;author&quot;: &quot;@user:1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;comment3&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;parent&quot;: &quot;@comment4&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;contents&quot;: &quot;different parent&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;user:1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;email&quot;: [</span>
+<span class="gp">... </span><span class="sd">      &quot;abbey@aardvaark.com&quot;,</span>
+<span class="gp">... </span><span class="sd">      &quot;abbey_aardvaak@gmail.com&quot;</span>
+<span class="gp">... </span><span class="sd">    ]</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;displayname&quot;: &quot;billy billygoat&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;user:2&quot;</span>
+<span class="gp">... </span><span class="sd">  }</span>
+<span class="gp">... </span><span class="sd">]&#39;&#39;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="section" id="basic-grammar">
+<h2>Basic Grammar<a class="headerlink" href="#basic-grammar" title="Permalink to this headline">¶</a></h2>
+<p>Below is simplifed representation of the JQL grammar (the formal grammar can be found <a class="reference external" href="grammar.html"><em>here</em></a>). This reference guide will walk through each element of language and provide sample queries illustrating each feature of the language. The queries and sample results are based on the sample json used by the [tutorial] (which, btw, might be a better place to start learning about JQL).</p>
+<p>A jsonQL query consists of a &#8220;construct pattern&#8221; that describes the JSON output, which can be any JSON type: an object, an array or a simple value like a string. The syntax for jsonQL construct patterns is:</p>
+<pre>
+<strong id="grammar-token-query">query          </strong> ::=  <a class="reference internal" href="#grammar-token-constructobject"><tt class="xref docutils literal"><span class="pre">constructobject</span></tt></a>
+                    | <a class="reference internal" href="#grammar-token-constructarray"><tt class="xref docutils literal"><span class="pre">constructarray</span></tt></a>
+                    | <a class="reference internal" href="#grammar-token-constructvalue"><tt class="xref docutils literal"><span class="pre">constructvalue</span></tt></a>
+<strong id="grammar-token-constructobject">constructobject</strong> ::=  &quot;{&quot; [<a class="reference internal" href="#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a>]
+                        (<a class="reference internal" href="#grammar-token-objectitem"><tt class="xref docutils literal"><span class="pre">objectitem</span></tt></a> | <a class="reference internal" href="#grammar-token-abbreviateditem"><tt class="xref docutils literal"><span class="pre">abbreviateditem</span></tt></a> [&quot;,&quot;])+
+                         [<a class="reference internal" href="#grammar-token-query_criteria"><tt class="xref docutils literal"><span class="pre">query_criteria</span></tt></a>]
+                      &quot;}&quot;
+<strong id="grammar-token-constructarray">constructarray </strong> ::=  &quot;[&quot; [<a class="reference internal" href="#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a>]
+                      (<a class="reference internal" href="#grammar-token-propertyvalue"><tt class="xref docutils literal"><span class="pre">propertyvalue</span></tt></a> [&quot;,&quot;])+ [<a class="reference internal" href="#grammar-token-query_criteria"><tt class="xref docutils literal"><span class="pre">query_criteria</span></tt></a>]
+                     &quot;]&quot;
+<strong id="grammar-token-constructvalue">constructvalue </strong> ::=  &quot;(&quot;
+                        <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> [<a class="reference internal" href="#grammar-token-query_criteria"><tt class="xref docutils literal"><span class="pre">query_criteria</span></tt></a>]
+                     &quot;)&quot;
+<strong id="grammar-token-objectitem">objectitem     </strong> ::=   <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;:&quot; [&quot;[&quot;] [&quot;omitnull&quot;] [&quot;maybe&quot;] <a class="reference internal" href="#grammar-token-propertyvalue"><tt class="xref docutils literal"><span class="pre">propertyvalue</span></tt></a> [&quot;]&quot;]
+<strong id="grammar-token-propertyvalue">propertyvalue  </strong> ::=  <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> | &quot;*&quot; | <a class="reference internal" href="#grammar-token-nestedconstruct"><tt class="xref docutils literal"><span class="pre">nestedconstruct</span></tt></a>
+<strong id="grammar-token-nestedconstruct">nestedconstruct</strong> ::=  <a class="reference internal" href="#grammar-token-constructarray"><tt class="xref docutils literal"><span class="pre">constructarray</span></tt></a> | <a class="reference internal" href="#grammar-token-constructobject"><tt class="xref docutils literal"><span class="pre">constructobject</span></tt></a>
+<strong id="grammar-token-abbreviateditem">abbreviateditem</strong> ::=  &quot;ID&quot; | &quot;*&quot; | [&quot;[&quot;] [&quot;omitnull&quot;] [&quot;maybe&quot;] <a class="reference internal" href="#grammar-token-propertyname"><tt class="xref docutils literal"><span class="pre">propertyname</span></tt></a> [&quot;]&quot;]
+<strong id="grammar-token-propertyname">propertyname   </strong> ::=  NAME | &quot;&lt;&quot; CHAR+ &quot;&gt;&quot;
+<strong id="grammar-token-query_criteria">query_criteria </strong> ::=  [&quot;WHERE&quot; <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>]
+                     [&quot;GROUP BY&quot; (<a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>[&quot;,&quot;])+]
+                     [&quot;ORDER BY&quot; (<a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> [&quot;ASC&quot;|&quot;DESC&quot;][&quot;,&quot;])+]
+                     [&quot;LIMIT&quot; number]
+                     [&quot;OFFSET&quot; number]
+                     [&quot;DEPTH&quot; number]
+                     [&quot;MERGEALL&quot;]
+                     [&quot;NAMEMAP&quot; &quot;=&quot; <a class="reference internal" href="#grammar-token-namemapdict"><tt class="xref docutils literal"><span class="pre">namemapdict</span></tt></a>]
+<strong id="grammar-token-namemapdict">namemapdict    </strong> ::=  &quot;{&quot; [((NAME | STRING) &quot;:&quot; (STRING | <a class="reference internal" href="#grammar-token-namemapdict"><tt class="xref docutils literal"><span class="pre">namemapdict</span></tt></a>) &quot;,&quot;?)+] &quot;}&quot;
+</pre>
+<p>The syntax for jsonQL expressions is:</p>
+<pre>
+<strong id="grammar-token-expression">expression       </strong> ::=  <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;and&quot; <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                       | <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;or&quot; <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                       | &quot;maybe&quot; <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                       | &quot;not&quot; <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                       | <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> <a class="reference internal" href="#grammar-token-operator"><tt class="xref docutils literal"><span class="pre">operator</span></tt></a> <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>
+                       | <a class="reference internal" href="#grammar-token-filterset"><tt class="xref docutils literal"><span class="pre">filterset</span></tt></a>
+                       | <a class="reference internal" href="#grammar-token-atom"><tt class="xref docutils literal"><span class="pre">atom</span></tt></a>
+                       | &quot;(&quot; <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;)&quot;
+<strong id="grammar-token-operator">operator         </strong> ::=  &quot;+&quot; | &quot;-&quot; | &quot;*&quot; | &quot;/&quot; | &quot;%&quot; | &quot;=&quot; | &quot;==&quot;
+                       | &quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;=&gt;&quot; | [&quot;not&quot;] &quot;in&quot;
+<strong id="grammar-token-filterset">filterset        </strong> ::=  &quot;{&quot; [<a class="reference internal" href="#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a>] <a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a> &quot;}&quot;
+<strong id="grammar-token-atom">atom             </strong> ::=  <a class="reference internal" href="#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a> | <a class="reference internal" href="#grammar-token-bindvar"><tt class="xref docutils literal"><span class="pre">bindvar</span></tt></a> | <a class="reference internal" href="#grammar-token-constant"><tt class="xref docutils literal"><span class="pre">constant</span></tt></a> | <a class="reference internal" href="#grammar-token-objectreference"><tt class="xref docutils literal"><span class="pre">objectreference</span></tt></a>
+                       | <a class="reference internal" href="#grammar-token-functioncall"><tt class="xref docutils literal"><span class="pre">functioncall</span></tt></a> | <a class="reference internal" href="#grammar-token-propertyreference"><tt class="xref docutils literal"><span class="pre">propertyreference</span></tt></a>
+<strong id="grammar-token-label">label            </strong> ::=  &quot;?&quot;NAME
+<strong id="grammar-token-bindvar">bindvar          </strong> ::=  &quot;:&quot;NAME
+<strong id="grammar-token-objectreference">objectreference  </strong> ::=  &quot;&#64;&quot;NAME | &quot;&#64;&lt;&quot; CHAR+ &quot;&gt;&quot;
+<strong id="grammar-token-propertyreference">propertyreference</strong> ::=  [<a class="reference internal" href="#grammar-token-label"><tt class="xref docutils literal"><span class="pre">label</span></tt></a>&quot;.&quot;]<a class="reference internal" href="#grammar-token-propertyname"><tt class="xref docutils literal"><span class="pre">propertyname</span></tt></a>[&quot;.&quot;<a class="reference internal" href="#grammar-token-propertyname"><tt class="xref docutils literal"><span class="pre">propertyname</span></tt></a>]+
+<strong id="grammar-token-functioncall">functioncall     </strong> ::=  NAME([<a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>[&quot;,&quot;]]+ [NAME&quot;=&quot;<a class="reference internal" href="#grammar-token-expression"><tt class="xref docutils literal"><span class="pre">expression</span></tt></a>[&quot;,&quot;]]+)
+<strong id="grammar-token-constant">constant         </strong> ::=  STRING | NUMBER | &quot;true&quot; | &quot;false&quot; | &quot;null&quot;
+</pre>
+</div>
+<div class="section" id="construct-patterns">
+<h2>Construct Patterns<a class="headerlink" href="#construct-patterns" title="Permalink to this headline">¶</a></h2>
+<p>There are three top level constructions depending on whether you want to construct results as JSON objects (dictionaries), arrays (lists) or simple values (such as a string or number).</p>
+<p>A jsonQL query consists of a pattern describes a JSON object (dictionary), a list (array) or simple value &#8211; executing query will construct a list of objects that match the pattern. This example returns a list of all the objects that have properties named &#8220;displayname&#8221; and &#8220;type&#8221;:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span>
+     <span class="s2">&quot;displayname&quot;</span> <span class="p">:</span> <span class="nv">displayname</span><span class="p">,</span>
+     <span class="s2">&quot;type&quot;</span> <span class="p">:</span> <span class="nv">type</span>
+     <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='7' cols='60'>
+model1.query(
+  '''{
+     "displayname" : displayname,
+     "type" : type
+     }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{</span>
+<span class="gp">... </span><span class="sd">    &quot;displayname&quot; : displayname,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot; : type</span>
+<span class="gp">... </span><span class="sd">    }</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="go">    &quot;displayname&quot;: &quot;billy billygoat&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+<p>Both the property name and value are expressions. In this example, the property names is simply string constants while the property value are property references. In the next example, the property name is the object id and property value is a
+more complex expression. It uses the MERGEALL option to return a single dictionary that is a merge of the results.</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span>
+   <span class="nv">id</span> <span class="p">:</span> <span class="nb">upper</span><span class="p">(</span><span class="nv">displayname</span><span class="p">)</span>
+   <span class="kr">MERGEALL</span>
+ <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='7' cols='60'>
+model1.query(
+  '''{
+   id : upper(displayname)
+   MERGEALL
+ }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{</span>
+<span class="gp">... </span><span class="sd">  id : upper(displayname)</span>
+<span class="gp">... </span><span class="sd">  MERGEALL</span>
+<span class="gp">... </span><span class="sd">}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;user:1&quot;: &quot;ABBEY AARDVAARK&quot;,</span>
+<span class="go">    &quot;user:2&quot;: &quot;BILLY BILLYGOAT&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+<div class="section" id="abbreviated-properties-objectitem">
+<h3>Abbreviated properties: <a class="reference internal" href="#grammar-token-objectitem"><strong class="xref">objectitem</strong></a><a class="headerlink" href="#abbreviated-properties-objectitem" title="Permalink to this headline">¶</a></h3>
+<p>When a single property name appears instead of a name-value pair, it is
+treated as a name-value pair where the name is the name of the property and
+the value is a reference to the property. So the following example is
+equivalent to the first query:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="nv">displayname</span><span class="p">,</span> <span class="nv">type</span> <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{ displayname, type }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{ displayname, type }&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="go">    &quot;displayname&quot;: &quot;billy billygoat&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="constructarray">
+<h3><a class="reference internal" href="#grammar-token-constructarray"><strong class="xref">constructarray</strong></a><a class="headerlink" href="#constructarray" title="Permalink to this headline">¶</a></h3>
+<p>You can also construct results as arrays (lists) instead of objects. This query selects the same objects but it formats each result as a list not an object.</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">[</span><span class="nv">displayname</span><span class="p">,</span> <span class="nv">type</span><span class="p">]</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''[displayname, type]''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;[displayname, type]&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  [</span>
+<span class="go">    &quot;abbey aardvaark&quot;,</span>
+<span class="go">    &quot;user&quot;</span>
+<span class="go">  ],</span>
+<span class="go">  [</span>
+<span class="go">    &quot;billy billygoat&quot;,</span>
+<span class="go">    &quot;user&quot;</span>
+<span class="go">  ]</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="constructvalue">
+<h3><a class="reference internal" href="#grammar-token-constructvalue"><strong class="xref">constructvalue</strong></a><a class="headerlink" href="#constructvalue" title="Permalink to this headline">¶</a></h3>
+<p>You can select simple values (strings or numbers) by wrapping an <a class="reference internal" href="#grammar-token-expression"><strong class="xref">expression</strong></a> in parentheses. For example:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">(</span><span class="nv">displayname</span><span class="p">)</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''(displayname)''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;(displayname)&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  &quot;abbey aardvaark&quot;,</span>
+<span class="go">  &quot;billy billygoat&quot;</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="property-names-and-id">
+<h3>Property Names and <cite>id</cite><a class="headerlink" href="#property-names-and-id" title="Permalink to this headline">¶</a></h3>
+<p>Name tokens not used elsewhere in the grammar are treated as a reference to object properties.
+You can specify properties whose name match reserved keywords or have illegal characters by wrapping the property name with &#8220;&lt;&#8221; and &#8220;&gt;&#8221;. For example, <cite>&lt;where&gt;</cite> or <cite>&lt;a property with spaces&gt;</cite>.</p>
+<p><cite>id</cite> is a reserved name that always refers to the id of the object, not a property named &#8220;id&#8221;.
+Such a property can written as <cite>&lt;id&gt;</cite>.</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="s1">&#39;key&#39;</span> <span class="p">:</span> <span class="nv">id</span><span class="p">,</span> <span class="nv">&lt;id&gt;</span><span class="p">,</span> <span class="nv">&lt;a property with spaces&gt;</span><span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='18' cols='60'>
+from vesper import app
+model2 = app.createStore(
+'''[
+   {
+     "a property with spaces": "this property name has spaces",
+     "namemap": {
+       "id": "key"
+     },
+     "key": "1",
+     "id": "a property named id"
+   }
+ ]''')
+
+
+model2.query(
+  '''{ 'key' : id, <id>, <a property with spaces>}''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">vesper</span> <span class="kn">import</span> <span class="n">app</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model2</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">createStore</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;[</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;a property with spaces&quot;: &quot;this property name has spaces&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;namemap&quot;: {</span>
+<span class="gp">... </span><span class="sd">      &quot;id&quot;: &quot;key&quot;</span>
+<span class="gp">... </span><span class="sd">    },</span>
+<span class="gp">... </span><span class="sd">    &quot;key&quot;: &quot;1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;a property named id&quot;</span>
+<span class="gp">... </span><span class="sd">  }</span>
+<span class="gp">... </span><span class="sd">]&#39;&#39;&#39;</span><span class="p">)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model2</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{ &#39;key&#39; : id, &lt;id&gt;, &lt;a property with spaces&gt;}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;id&quot;: &quot;a property named id&quot;,</span>
+<span class="go">    &quot;key&quot;: &quot;@1&quot;,</span>
+<span class="go">    &quot;a property with spaces&quot;: &quot;this property name has spaces&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="property-wildcard">
+<h3>Property wildcard (&#8216;*&#8217;)<a class="headerlink" href="#property-wildcard" title="Permalink to this headline">¶</a></h3>
+<p>The &#8220;*&#8221; will expand to all properties defined for the object. For example, this query retrieves all objects in the store:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span><span class="nv">*</span><span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{*}''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{*}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;parent&quot;: &quot;@post1&quot;,</span>
+<span class="go">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;comment1&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;a comment&quot;,</span>
+<span class="go">    &quot;author&quot;: &quot;@user:2&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;,</span>
+<span class="go">    &quot;email&quot;: [</span>
+<span class="go">      &quot;abbey@aardvaark.com&quot;,</span>
+<span class="go">      &quot;abbey_aardvaak@gmail.com&quot;</span>
+<span class="go">    ],</span>
+<span class="go">    &quot;id&quot;: &quot;user:1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;post&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;post1&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;a post&quot;,</span>
+<span class="go">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;parent&quot;: &quot;@comment1&quot;,</span>
+<span class="go">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;comment2&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;a reply&quot;,</span>
+<span class="go">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;parent&quot;: &quot;@comment4&quot;,</span>
+<span class="go">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;comment3&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;different parent&quot;,</span>
+<span class="go">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="go">    &quot;displayname&quot;: &quot;billy billygoat&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;user:2&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="forcelist-syntax">
+<h3>&#8220;forcelist&#8221; syntax<a class="headerlink" href="#forcelist-syntax" title="Permalink to this headline">¶</a></h3>
+<p>You can use wrap the property value with brackets to force the value of a property to always be a list, even when the value just as one value or is <cite>null</cite>. If the value is <cite>null</cite>, an empty list (<cite>[]</cite>) will be used. For example, compare the results of the following two examples which are identical except for the second one&#8217;s use of &#8220;forcelist&#8221;:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="nv">id</span><span class="p">,</span> <span class="nv">mixed</span> <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='37' cols='60'>
+from vesper import app
+model3 = app.createStore(
+'''[
+   {
+     "a_list": [
+       "a",
+       "b"
+     ],
+     "id": "1"
+   },
+   {
+     "a_list": "c",
+     "id": "1"
+   },
+   {
+     "mixed": [
+       "a",
+       "b"
+     ],
+     "a_list": null,
+     "id": "1"
+   },
+   {
+     "mixed": "c",
+     "id": "2"
+   },
+   {
+     "mixed": null,
+     "id": "3"
+   }
+ ]''')
+
+
+model3.query(
+  '''{ id, mixed }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">vesper</span> <span class="kn">import</span> <span class="n">app</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model3</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">createStore</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;[</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;a_list&quot;: [</span>
+<span class="gp">... </span><span class="sd">      &quot;a&quot;,</span>
+<span class="gp">... </span><span class="sd">      &quot;b&quot;</span>
+<span class="gp">... </span><span class="sd">    ],</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;1&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;a_list&quot;: &quot;c&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;1&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;mixed&quot;: [</span>
+<span class="gp">... </span><span class="sd">      &quot;a&quot;,</span>
+<span class="gp">... </span><span class="sd">      &quot;b&quot;</span>
+<span class="gp">... </span><span class="sd">    ],</span>
+<span class="gp">... </span><span class="sd">    &quot;a_list&quot;: null,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;1&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;mixed&quot;: &quot;c&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;2&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;mixed&quot;: null,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;3&quot;</span>
+<span class="gp">... </span><span class="sd">  }</span>
+<span class="gp">... </span><span class="sd">]&#39;&#39;&#39;</span><span class="p">)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model3</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{ id, mixed }&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;mixed&quot;: [</span>
+<span class="go">      &quot;a&quot;,</span>
+<span class="go">      &quot;b&quot;</span>
+<span class="go">    ],</span>
+<span class="go">    &quot;id&quot;: &quot;1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;mixed&quot;: null,</span>
+<span class="go">    &quot;id&quot;: &quot;3&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;mixed&quot;: &quot;c&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;2&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="nv">id</span><span class="p">,</span> <span class="p">[</span><span class="nv">mixed</span><span class="p">]</span> <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model3.query(
+  '''{ id, [mixed] }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model3</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{ id, [mixed] }&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;mixed&quot;: [</span>
+<span class="go">      &quot;a&quot;,</span>
+<span class="go">      &quot;b&quot;</span>
+<span class="go">    ],</span>
+<span class="go">    &quot;id&quot;: &quot;1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;mixed&quot;: [],</span>
+<span class="go">    &quot;id&quot;: &quot;3&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;mixed&quot;: [</span>
+<span class="go">      &quot;c&quot;</span>
+<span class="go">    ],</span>
+<span class="go">    &quot;id&quot;: &quot;2&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="null-values-and-optional-properties">
+<h3>Null values and optional properties<a class="headerlink" href="#null-values-and-optional-properties" title="Permalink to this headline">¶</a></h3>
+<p>results will only include objects that contain the property referenced in the construct list,
+For example, the next example just returns one object because only one has a both a displayname and auth property.</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span><span class="nv">displayname</span><span class="p">,</span> <span class="nv">email</span><span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{displayname, email}''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{displayname, email}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;,</span>
+<span class="go">    &quot;email&quot;: [</span>
+<span class="go">      &quot;abbey@aardvaark.com&quot;,</span>
+<span class="go">      &quot;abbey_aardvaak@gmail.com&quot;</span>
+<span class="go">    ]</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+<p>If property references are modified &#8220;maybe&#8221; before them then objects without that property will be included in the result. For example:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span><span class="nv">displayname</span><span class="p">,</span> <span class="kr">maybe</span> <span class="nv">email</span><span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{displayname, maybe email}''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{displayname, maybe email}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;,</span>
+<span class="go">    &quot;email&quot;: [</span>
+<span class="go">      &quot;abbey@aardvaark.com&quot;,</span>
+<span class="go">      &quot;abbey_aardvaak@gmail.com&quot;</span>
+<span class="go">    ]</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;billy billygoat&quot;,</span>
+<span class="go">    &quot;email&quot;: null</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+<p>This query still specifies that &#8220;auth&#8221; property appears in every object in the result &#8211; objects that doesn&#8217;t have a &#8220;auth&#8221; property defined have that property value set to null. If you do not want the property included in that case, you can use the the <cite>OMITNULL</cite> modifier instead:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span><span class="nv">displayname</span><span class="p">,</span> <span class="kr">omitnull</span> <span class="kr">maybe</span> <span class="nv">email</span><span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{displayname, omitnull maybe email}''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{displayname, omitnull maybe email}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;,</span>
+<span class="go">    &quot;email&quot;: [</span>
+<span class="go">      &quot;abbey@aardvaark.com&quot;,</span>
+<span class="go">      &quot;abbey_aardvaak@gmail.com&quot;</span>
+<span class="go">    ]</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;billy billygoat&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+<p>The above examples illustrate using MAYBE and OMITNULL on appreviated properties.
+Specifically <cite>maybe property</cite> is an abbreviation for  <cite>&#8216;property&#8217; : maybe property</cite>
+and <cite>omitnull property</cite> is an abbreviation for <cite>&#8216;property&#8217; : omitnull property</cite>.</p>
+<p><cite>omitnull</cite> must appear before the property name and omits the property whenever its value evaluates to null.
+For example, here&#8217;s a silly query that specifies a &#8220;nullproperty&#8221; property with a constant value
+but it will never be included in the result because of the &#8220;omitnull&#8221;.</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span><span class="nv">displayname</span><span class="p">,</span> <span class="s2">&quot;nullproperty&quot;</span> <span class="p">:</span> <span class="kr">omitnull</span> <span class="kc">null</span><span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{displayname, "nullproperty" : omitnull null}''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{displayname, &quot;nullproperty&quot; : omitnull null}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;billy billygoat&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+<p>The &#8220;forcelist&#8221; syntax can be combined with <cite>MAYBE</cite> or <cite>OMITNULL</cite>. For example:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span><span class="nv">displayname</span><span class="p">,</span> <span class="p">[</span><span class="kr">maybe</span> <span class="nv">email</span><span class="p">]}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{displayname, [maybe email]}''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{displayname, [maybe email]}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;,</span>
+<span class="go">    &quot;email&quot;: [</span>
+<span class="go">      &quot;abbey@aardvaark.com&quot;,</span>
+<span class="go">      &quot;abbey_aardvaa@gmail.com&quot;</span>
+<span class="go">    ]</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;displayname&quot;: &quot;billy billygoat&quot;,</span>
+<span class="go">    &quot;email&quot;: []</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="sub-queries-nested-constructs">
+<h3>Sub-queries (nested constructs)<a class="headerlink" href="#sub-queries-nested-constructs" title="Permalink to this headline">¶</a></h3>
+<p>The value of a property or array item can be another query instead of an <em class="xref">expression</em>. These sub-query can construct objects or arrays (<a class="reference internal" href="#grammar-token-constructobject"><strong class="xref">constructobject</strong></a> or a <a class="reference internal" href="#grammar-token-constructarray"><strong class="xref">constructarray</strong></a>) &#8211; <a class="reference internal" href="#grammar-token-constructvalue"><strong class="xref">constructvalue</strong></a> queries are not allowed as sub-queries.</p>
+<p>If the sub-query doesn&#8217;t have a <em class="xref">filter</em> associated with it, the sub-query will be  evaluated in the context of the parent object. For example:</p>
+<p>If the sub-query&#8217;s filter has references to the outer query (via <em class="xref">labels</em>) the filter will be joined with the outer query and it will be evaluated using the rows from the resulting join. For example:</p>
+<p>Otherwise, the sub-query will be evaluated independently for each result of the outer query. For example:</p>
+</div>
+</div>
+<div class="section" id="data-types">
+<h2>Data Types<a class="headerlink" href="#data-types" title="Permalink to this headline">¶</a></h2>
+<p>A jsonQL implementation supports at least the data types defined by JSON and may support additional data types if the underlying datastore supports them.</p>
+<p>The JSON data types are: (unicode) strings, (floating point) numbers, booleans (true and false) and null. Limits such max string length or numeric range and precision and semantics such as numeric overflow behavior are not specified by jsonQL, they will be dependent on the underlying datastore and implementation language. Most database support richer basic basic data types, for example integer, floating point and decimal, the implementation is responsible for appropriate promotion.</p>
+<p>The values of JSON data types can be expressed in a query as literals that match the JSON syntax. Datastore-specific data type values can be expressed using datastore-specific query functions which construct or convert its arguments, for example, date functions.</p>
+<p>They will be serialized as pjson. If the data type is compatible with JSON type it may converted (for example, from exact precision decimal type to JSON&#8217;s floating point number) depending on the fidelity needed. In addition, if a <em class="xref">NAMEMAP</em> is specified in the query customize the serialization.</p>
+<p>Implicit type conversion, by default, is conversion is lenient [example] but the underlying datastore might be string.</p>
+<div class="section" id="null-handling">
+<h3>null handling<a class="headerlink" href="#null-handling" title="Permalink to this headline">¶</a></h3>
+<p>Unlike sql, null value are treated as distinct values, i.e. &#8220;null = null&#8221; evaluates to true and &#8220;null != null&#8221; evaluates to false. Operators and functions generally follow SQL: if one of the operands or arguments is null the result is null.</p>
+<p>footnote: Follow SQL for functions and operators: systems that don&#8217;t follow these null semantics, generally don&#8217;t support functions (most NO-SQL) or don&#8217;t support nulls at all (SPARQL).
+Also, unlike SQL null equality, these semantics is generally intuitive.</p>
+<p>Aggregate functions, for example, <cite>count()</cite> ignores null values.</p>
+<p>null &lt; 0 so null go first with order by.</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">[</span><span class="kc">null</span><span class="o">=</span><span class="kc">null</span><span class="p">,</span> <span class="kc">null</span><span class="o">!=</span><span class="kc">null</span><span class="p">,</span> <span class="kc">null</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="kc">null</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="o">+</span><span class="kc">null</span><span class="p">,</span> <span class="nb">trim</span><span class="p">(</span><span class="kc">null</span><span class="p">),</span> <span class="kc">null</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">null</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='26' cols='60'>
+from vesper import app
+model4 = app.createStore(
+'''[
+   {
+     "id": "1",
+     "value": null
+   },
+   {
+     "id": "2",
+     "value": ""
+   },
+   {
+     "id": "3",
+     "value": true
+   },
+   {
+     "notvalue": "a",
+     "id": "4"
+   }
+ ]''')
+
+
+model4.query(
+  '''[null=null, null!=null, null=0, null='', 1+null, trim(null), null > 0, null < 0]''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">vesper</span> <span class="kn">import</span> <span class="n">app</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model4</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">createStore</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;[</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;value&quot;: null</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;2&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;value&quot;: &quot;&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;3&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;value&quot;: true</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;notvalue&quot;: &quot;a&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;4&quot;</span>
+<span class="gp">... </span><span class="sd">  }</span>
+<span class="gp">... </span><span class="sd">]&#39;&#39;&#39;</span><span class="p">)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model4</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;[null=null, null!=null, null=0, null=&#39;&#39;, 1+null, trim(null), null &gt; 0, null &lt; 0]&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  [</span>
+<span class="go">    true,</span>
+<span class="go">    false,</span>
+<span class="go">    false,</span>
+<span class="go">    false,</span>
+<span class="go">    null,</span>
+<span class="go">    null,</span>
+<span class="go">    false,</span>
+<span class="go">    true</span>
+<span class="go">  ]</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="pseudo-value-types">
+<h3>pseudo-value types<a class="headerlink" href="#pseudo-value-types" title="Permalink to this headline">¶</a></h3>
+<p>matches value in the list not the list itself. The data-store may support data types that is serialized as a JSON array, the semantics will not apply. [Example]</p>
+<p>order may not be preserved.</p>
+<p>Objects without (public) unique identifiers can be treated as value types;
+they may not be queried. Note the implementation may store these as object and even provide (for example, forUpdate).</p>
+</div>
+<div class="section" id="multiple-values-and-lists">
+<h3>Multiple values and lists<a class="headerlink" href="#multiple-values-and-lists" title="Permalink to this headline">¶</a></h3>
+<ul class="simple">
+<li>list construction &#8211; multiple values are represented as lists</li>
+</ul>
+<p>Note that the actually semantics of inserting pjson depends on the data store it is being inserted into. For example,
+does inserted a property that already exists on an object might add a new value or replace the current one.</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="nv">id</span><span class="p">,</span> <span class="nv">a_list</span> <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model3.query(
+  '''{ id, a_list }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model3</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{ id, a_list }&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;a_list&quot;: [</span>
+<span class="go">      &quot;a&quot;,</span>
+<span class="go">      &quot;b&quot;,</span>
+<span class="go">      &quot;c&quot;,</span>
+<span class="go">      null</span>
+<span class="go">    ],</span>
+<span class="go">    &quot;id&quot;: &quot;1&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="object-references-and-anonymous-objects">
+<h3>object references and anonymous objects<a class="headerlink" href="#object-references-and-anonymous-objects" title="Permalink to this headline">¶</a></h3>
+<p>If an object is anonymous it will be expanded, otherwise an object reference object will be output. This behavior can be overridden using the <cite>DEPTH</cite> directive, which will force object references to be expanded, even if objects are duplicated.</p>
+<p>When a top-level (not embeddd) object is added to a data store without an id it is assigned an autogenerated id (cf. pjson docs). Embedded objects without ids are private and can not be referenced. [what about references amongst themselves?] Filters will not match embedded objects unless referenced through a property. [this implies no need to generate a join &#8211; but what if the property can have a reference to both public and private &#8211; need to double filtering?]</p>
+</div>
+</div>
+<div class="section" id="filtering-the-where-clause">
+<h2>Filtering (the WHERE clause)<a class="headerlink" href="#filtering-the-where-clause" title="Permalink to this headline">¶</a></h2>
+<p>The <cite>where</cite> clause select which objects should appear in the result set.</p>
+<p>In addition, if the construct clause references a property whose
+values are filtered, only those filters will be included in the result.</p>
+<p>In other words, results are grouped by the object id.</p>
+<p>value = 1 and value = 2
+value in (1, 2)</p>
+<ul class="simple">
+<li>property references in construct</li>
+<li>matching lists</li>
+<li>matching datatypes</li>
+</ul>
+<div class="section" id="all-or-nothing-queries">
+<h3>all or nothing queries<a class="headerlink" href="#all-or-nothing-queries" title="Permalink to this headline">¶</a></h3>
+</div>
+</div>
+<div class="section" id="object-references-and-joins">
+<h2>Object References and Joins<a class="headerlink" href="#object-references-and-joins" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="labels">
+<h3>labels<a class="headerlink" href="#labels" title="Permalink to this headline">¶</a></h3>
+<p>You can create a reference to an object creating object labels, which look this this syntax: <cite>?identifier</cite>.</p>
+<p>By declaring the variable</p>
+<p>Once an objected labels, you can create joins by referencing that label in an expression.</p>
+<p>This is example, value of the contains property will be any object that</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="nl">?post</span>
+     <span class="nv">*</span><span class="p">,</span>
+     <span class="s1">&#39;comments&#39;</span> <span class="p">:</span> <span class="p">{</span> <span class="nv">*</span> <span class="kr">where</span> <span class="nv">parent</span> <span class="o">=</span> <span class="nl">?post</span><span class="p">}</span>
+     <span class="kr">where</span> <span class="nv">type</span> <span class="o">=</span> <span class="s1">&#39;post&#39;</span>
+     <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='8' cols='60'>
+model1.query(
+  '''{ ?post
+     *,
+     'comments' : { * where parent = ?post}
+     where type = 'post'
+     }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="gp">... </span><span class="sd">    { ?post</span>
+<span class="gp">... </span><span class="sd">    *,</span>
+<span class="gp">... </span><span class="sd">    &#39;comments&#39; : { * where parent = ?post}</span>
+<span class="gp">... </span><span class="sd">    where type = &#39;post&#39;</span>
+<span class="gp">... </span><span class="sd">    }</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">null</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="filter-sets">
+<h3>filter sets<a class="headerlink" href="#filter-sets" title="Permalink to this headline">¶</a></h3>
+<p>When a filter expression is surrounded by braces (<cite>{</cite> and <cite>}</cite>) the filter is applied
+separately from the rest of the expression, and is evaluated as an object reference
+to the object that met that criteria. These object references have the same semantics
+as label references. The object references can optionally be labeled and are typically
+used to create joins.</p>
+<p>Note that a filter expression like <cite>{id = ?foo}</cite> is logically equivalent to labeling the group <cite>?foo</cite>.</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="nv">*</span>
+ <span class="kr">where</span> <span class="nv">type</span> <span class="o">=</span> <span class="s1">&#39;comment&#39;</span> <span class="ow">and</span> <span class="nv">parent</span> <span class="o">=</span> <span class="p">{</span> <span class="nv">type</span> <span class="o">=</span> <span class="s1">&#39;post&#39;</span><span class="p">}</span>
+ <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='6' cols='60'>
+model1.query(
+  '''{ *
+ where type = 'comment' and parent = { type = 'post'}
+ }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="gp">... </span><span class="sd">{ *</span>
+<span class="gp">... </span><span class="sd">where type = &#39;comment&#39; and parent = { type = &#39;post&#39;}</span>
+<span class="gp">... </span><span class="sd">}</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">null</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="joins">
+<h3>joins<a class="headerlink" href="#joins" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="maybe-expressions-outer-joins">
+<h3><cite>maybe</cite> expressions (outer joins)<a class="headerlink" href="#maybe-expressions-outer-joins" title="Permalink to this headline">¶</a></h3>
+<p>The &#8220;MAYBE&#8221; operator indicates that the expression it modifies is an optional part of the filter set.
+MAYBE can modify property references and join conditions; it is an error to modify any other expression.
+When &#8220;maybe&#8221; modifies a property reference it indicates that the existence of a property not required. When &#8220;maybe&#8221; modifies a join condition (an expression that joins two filter sets together) if the condition does not match any objects, any references to the missing objects&#8217; id or properties will replaced with nulls (this is know as an &#8220;outer join&#8221;).</p>
+<p>For example, object don&#8217;t</p>
+<p>#property reference in filter prop = maybe ?label and ?label.type = &#8216;type&#8217;</p>
+<p>#can also appear in the construction: { maybe foo}</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span>
+ <span class="nv">prop1</span><span class="p">,</span> <span class="kr">maybe</span> <span class="nv">prop2</span>
+ <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='6' cols='60'>
+model1.query(
+  '''{
+ prop1, maybe prop2
+ }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="gp">... </span><span class="sd">{</span>
+<span class="gp">... </span><span class="sd">prop1, maybe prop2</span>
+<span class="gp">... </span><span class="sd">}</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">null</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="uncorrelated-references-cross-joins">
+<h3>uncorrelated references (cross joins)<a class="headerlink" href="#uncorrelated-references-cross-joins" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="the-follow-function-recursive-joins">
+<h3>the follow() function (recursive joins)<a class="headerlink" href="#the-follow-function-recursive-joins" title="Permalink to this headline">¶</a></h3>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="nl">?post</span>
+     <span class="nv">*</span><span class="p">,</span>
+     <span class="s1">&#39;comments&#39;</span> <span class="p">:</span> <span class="p">{</span><span class="nl">?comment</span> <span class="nv">*</span> <span class="kr">where</span> <span class="nl">?comment</span> <span class="ow">in</span> <span class="nf">rfollow</span><span class="p">(</span><span class="nl">?post</span><span class="p">,</span> <span class="nv">parent</span><span class="p">,</span> <span class="kc">true</span><span class="p">)}</span>
+     <span class="kr">where</span> <span class="nv">type</span> <span class="o">=</span> <span class="s1">&#39;post&#39;</span>
+     <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='8' cols='60'>
+model1.query(
+  '''{ ?post
+     *,
+     'comments' : {?comment * where ?comment in rfollow(?post, parent, true)}
+     where type = 'post'
+     }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="gp">... </span><span class="sd">    { ?post</span>
+<span class="gp">... </span><span class="sd">    *,</span>
+<span class="gp">... </span><span class="sd">    &#39;comments&#39; : {?comment * where ?comment in rfollow(?post, parent, true)}</span>
+<span class="gp">... </span><span class="sd">    where type = &#39;post&#39;</span>
+<span class="gp">... </span><span class="sd">    }</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;id&quot;: &quot;post1&quot;,</span>
+<span class="go">    &quot;type&quot;: &quot;post&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;a post&quot;,</span>
+<span class="go">    &quot;comments&quot;: [</span>
+<span class="go">      {</span>
+<span class="go">        &quot;parent&quot;: &quot;@post1&quot;,</span>
+<span class="go">        &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="go">        &quot;id&quot;: &quot;comment1&quot;,</span>
+<span class="go">        &quot;contents&quot;: &quot;a comment&quot;,</span>
+<span class="go">        &quot;author&quot;: &quot;@user:2&quot;</span>
+<span class="go">      },</span>
+<span class="go">      {</span>
+<span class="go">        &quot;parent&quot;: &quot;@comment1&quot;,</span>
+<span class="go">        &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="go">        &quot;id&quot;: &quot;comment2&quot;,</span>
+<span class="go">        &quot;contents&quot;: &quot;a reply&quot;,</span>
+<span class="go">        &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="go">      }</span>
+<span class="go">    ],</span>
+<span class="go">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="expressions">
+<h2>Expressions<a class="headerlink" href="#expressions" title="Permalink to this headline">¶</a></h2>
+<p>Expressions can be evaluated in two contexts: when they appear inside the where clause and when they appear inside the construction
+WHAT ABOUT: order by, group by ?</p>
+<p>If an expression contains a property reference whose value a list and the expression doesn&#8217;t contain any :ref:<a href="#id1"><span class="problematic" id="id2">`</span></a>aggregate functions&#8217;, the expression will be evaluated for each item in that list, resulting in a list. If the expression contains more than one property reference, the expression will be evaluated on each tuple obtained from a cartesian product of the list values, using an order based on the depth-first appearance of the property references.</p>
+<div class="section" id="operator-precedence">
+<h3>Operator Precedence<a class="headerlink" href="#operator-precedence" title="Permalink to this headline">¶</a></h3>
+<p>Follows SQL, from highest to lowest.</p>
+<p>( )
+.
+unary + / unary - (right)
+* / %
++ -
+&lt; &lt;= &gt; &gt;= = !=
+in
+not
+maybe
+and
+or</p>
+<p>Operators with equal precedence are evaluated from left-to-right, except for the unary operator, which evaluate from right-to-left.</p>
+</div>
+<div class="section" id="type-coercion">
+<h3>Type coercion<a class="headerlink" href="#type-coercion" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="built-in-functions">
+<h3>Built-in functions<a class="headerlink" href="#built-in-functions" title="Permalink to this headline">¶</a></h3>
+</div>
+</div>
+<div class="section" id="sorting-the-results-order-by">
+<h2>Sorting the results: ORDER BY<a class="headerlink" href="#sorting-the-results-order-by" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="groupby-and-aggregate-functions">
+<h2>Groupby and aggregate Functions<a class="headerlink" href="#groupby-and-aggregate-functions" title="Permalink to this headline">¶</a></h2>
+<p>If a &#8220;group by&#8221; clause is not specified, the aggregate function will be apply</p>
+<div class="section" id="built-in-aggregate-functions">
+<h3>Built-in aggregate functions<a class="headerlink" href="#built-in-aggregate-functions" title="Permalink to this headline">¶</a></h3>
+<p>count, min, max, sum, avg follow standard SQL semantics with regard to null handling,
+<em>total</em> follow the semantics sqllite&#8217;s <em>total</em>, described here: <a class="reference external" href="http://www.sqlite.org/lang_aggfunc.html">http://www.sqlite.org/lang_aggfunc.html</a></p>
+</div>
+</div>
+<div class="section" id="output-modifiers">
+<h2>output modifiers<a class="headerlink" href="#output-modifiers" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="mergeall">
+<h3>MERGEALL<a class="headerlink" href="#mergeall" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="depth">
+<h3>DEPTH<a class="headerlink" href="#depth" title="Permalink to this headline">¶</a></h3>
+<p>DEPTH may result in duplicate objects being constructed if there are multiple reference to the same object, including circular references [hmmm... better not choose a arbitrary to number to expand all like DEPTH 1000].
+Objects no properties are not serialized as objects, they will remain an object reference.</p>
+<p>Note: expand a particular object, use ... or use DEPTH in a nested construct.</p>
+</div>
+<div class="section" id="limit-and-offset">
+<h3>LIMIT and OFFSET<a class="headerlink" href="#limit-and-offset" title="Permalink to this headline">¶</a></h3>
+<p>LIMIT and OFFSET are applied to the final resultset, after any GROUP BY and ORDER BY operations, but before the MERGEALL operation.</p>
+</div>
+</div>
+<div class="section" id="bind-variables">
+<h2>Bind variables<a class="headerlink" href="#bind-variables" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="namemap">
+<h2>NAMEMAP<a class="headerlink" href="#namemap" title="Permalink to this headline">¶</a></h2>
+<p>The value of a NAMEMAP declaration matches pjson&#8217;s namemap and is used both when parsing the query and when serializing the resultset.</p>
+<p>The namemap applies to the construct pattern it appears in and in any nested constructs.
+If a nested construct has a NAMEMAP described, the effective namemap is the merger of this namemap with the effective parent namemap, as specified for pjson.</p>
+<style>
+.example-plaintext { position:absolute; z-index: 2; background-color: lightgray;}
+.close-example-plaintext { float:right;
+  padding-right: 3px;
+  font-size: .83em;
+  line-height: 0.7em;
+  vertical-align: baseline;
+}
+.close-example-plaintext:hover { color: #CA7900; cursor: pointer; }
+.toolbar { background-color: lightgray; float:right;
+    border:1px solid;
+    padding: 1px;
+    text-decoration:underline;
+}
+.toolbar:hover { color: #CA7900; cursor: pointer; }
+</style>
+<script>
+$().ready(function(){
+  $('.example-plaintext ~ .highlight-python pre').prepend("<span class='toolbar'>Copy Code</span");
+  $('.toolbar').click(function() {
+    $(this).parents('.highlight-python').prev('.example-plaintext:last')
+      .slideDown('fast').find('textarea').focus();
+  });
+  $('.close-example-plaintext').click(function() {
+        $(this).parents('.example-plaintext').slideUp('fast').find('textarea').blur();
+  });
+});
+</script></div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="grammar.html" title="Formal Grammar"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="jsonql.html" title="Introducing jsonQL"
+             >previous</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li>
+          <li><a href="jsonqltoc.html" >jsonQL: a JSON Query Language</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>

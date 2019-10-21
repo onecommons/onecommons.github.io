@@ -11,3 +11,6 @@ collections:
 description: A cloud for the people, by the people, and of the people.
 theme: jekyll-theme-tactile
 google_analytics: UA-139138613-1
+include:
+  - _sources
+  - _static

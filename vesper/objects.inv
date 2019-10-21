@@ -1,0 +1,27 @@
+# Sphinx inventory version 1
+# Project: Vesper
+# Version: 0.1
+vesper.web mod vesper.web.html
+vesper.data.DataStore mod datastore.html
+vesper.app mod vesper.app.html
+vesper.data.DataStore.BasicStore class datastore.html
+vesper.data.DataStore.BasicStore.create method datastore.html
+vesper.data.DataStore.BasicStore.isDirty method datastore.html
+vesper.data.DataStore.TwoPhaseTxnModelAdapter.isDirty method datastore.html
+vesper.data.DataStore.DataStore.getStateKey method datastore.html
+vesper.data.DataStore.TwoPhaseTxnGraphManagerAdapter.isDirty method datastore.html
+vesper.data.DataStore.DataStoreError exception datastore.html
+vesper.data.DataStore.BasicStore.updateAll method datastore.html
+vesper.app.Requestor class vesper.app.html
+vesper.data.DataStore.BasicStore.remove method datastore.html
+vesper.app.argsToKw function vesper.app.html
+vesper.data.DataStore.DataStore class datastore.html
+vesper.data.DataStore.TwoPhaseTxnGraphManagerAdapter class datastore.html
+vesper.data.DataStore.BasicStore.replace method datastore.html
+vesper.data.DataStore.BasicStore.update method datastore.html
+vesper.data.DataStore.TwoPhaseTxnModelAdapter class datastore.html
+vesper.app.createApp function vesper.app.html
+vesper.app.defaultActionCacheKeyPredicateFactory function vesper.app.html
+vesper.app.Action class vesper.app.html
+vesper.app.DoNotHandleException exception vesper.app.html
+vesper.app.assignAttrs function vesper.app.html

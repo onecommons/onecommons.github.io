@@ -1,0 +1,629 @@
+<html>
+<head>
+<!--
+retrieved from 
+http://web.archive.org/web/20070219215242/http://dsonline.computer.org/portal/site/dsonline/menuitem.9ed3d9924aeb0dcd82ccc6716bbe36ec/index.jsp?&pName=dso_level1&path=dsonline/0511&file=x5sem.xml&xsl=article.xsl&
+-->
+<title>Building a Semantic Wiki</title><meta name="keywords" content="IEEE Distributed Systems Online, Semantic Web, Semantic Wiki, content management framework"><meta name="description" content="Rhizome is an experimental, open source content management framework that can capture and represent informal, human-authored content in a semantically rich manner. Rhizome aims to help bring about a new kind of commons?one of ideas. "><meta HTTP-EQUIV="Content-Language" CONTENT="en-US"><meta HTTP-EQUIV="Content-Type" content="text-html; charset=utf-8"><meta name="DC.Language" content="en"><meta rel="schema.DC" href="http://dublincore.org/documents/dces/"><meta name="DC.Publisher" content="IEEE Computer Society"><meta name="DC.Type" content="text"><meta name="DC.Format" content="text/html"><meta name="DC.Title" content="Building a Semantic Wiki"><meta name="DC.Description" content="Rhizome is an experimental, open source content management framework that can capture and represent informal, human-authored content in a semantically rich manner. Rhizome aims to help bring about a new kind of commons?one of ideas. "><meta name="DC.Date" content="2005-11"><meta name="DC.Relation.IsPartOf" content="Distributed Systems Online"><meta name="DC.Subject" content="IEEE Distributed Systems Online, Semantic Web, Semantic Wiki, content management framework"><meta name="DC.Source" content="http://dsonline.computer.org/"><meta name="DC.Rights" content="Copyright &copy; 2005 Institute of Electrical and Electronics Engineers, Inc. All rights reserved."><meta name="DC.Creator" content="Adam Souzis"><meta name="NEWDATE" content="2005/11/02">
+
+</head>
+<body>
+
+<link href="building_files/dsostyles_2.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+      @media print {
+      .mmenu {
+            position:absolute;
+            display: none;
+            }
+      }
+</style>
+<!--
+left nav will appear here
+-->
+<div id="maincontent">
+  <!-- Begin pageContent -->
+  
+
+    
+          <table cellspacing="0" cellpadding="0" border="0">
+        <tr>
+
+
+
+  <!--  <td width=90 valign="top" align="left">-->
+   
+<td id="PortalColumn1" valign="top" align="left">
+<!--<div id="PortalColumn1">-->
+	
+
+<div xmlns:java="java" xmlns:fo="http://www.w3.org/1999/XSL/Format" align="right">
+<table align="right" class="email_print">
+<tr>
+<td></td>
+</tr>
+<tr>
+<td></td>
+</tr>
+</table>
+</div><div class="inPrint">From <i>IEEE Intelligent Systems</i>
+</div><div class="InsideArticleSubTitle">The Semantic Web</div><div class="InsideArticleTitle">Building a Semantic Wiki</div><div class="InsideArticleBodytext"><p class="authoraffil">Adam Souzis <span
+class="dotall">&#8226;</span>&#160;Liminal Systems</p>
+
+<p><span class="dropcap_all">T</span>he Semantic Web vision of a &#34;unifying
+logical language that enables concepts to be progressively linked into a
+universal Web&#34; (as Tim Berners-Lee put it)<sup>1</sup> is part of a long
+lineage of dreams of a universal repository of ideas: from Diderot's universal
+encyclopedia in the 18th century to Vannevar Bush's Memex at the beginning of
+the computer age to Ted Nelson's Xanadu in the 1970s. However, the Semantic
+Web's development so far has focused primarily on metadata and carefully
+designed data structures. To realize Berners-Lee's vision, the Semantic Web
+must capture and represent content created every day by people without special
+training&#8212;such content includes blogs, emails, and discussion groups.</p>
+
+<p><a target="_blank" href="http://www.liminalzone.org">Rhizome</a> (download
+at <a target="_blank"
+href="http://sourceforge.net/projects/rx4rdf">http://sourceforge.net/projects/rx4rdf</a>)
+is an experimental, open source content management framework I've created that
+can capture and represent informal, human-authored content in a semantically
+rich manner. Rhizome aims to help bring about a new kind of commons&#8212;one
+of ideas. This commons wouldn't comprise just a web of interlinked pages of
+content, as is the current World Wide Web, but a web of relationships between
+the underlying ideas and distinctions that the content implies: a permanent,
+universally accessible interlinking of content based on imputed semantics such
+as concepts, definitions, or structured argumentation.</p>
+
+<h1>The challenges</h1>
+
+<p>Semantic Web technologies such as RDF provide a good foundation for creating
+this kind of network. RDF's two most important characteristics are that RDF
+resources are globally unique and therefore can be referenced universally, and
+that the monotonic semantic model doesn't make the closed-world
+assumption.<sup>2</sup> More specifically, one can always make new statements
+about a resource, enabling a decentralized network in which to safely discover
+new facts without invalidating previous conclusions.</p>
+
+<p>However, current Semantic Web technologies fall short of meeting some of the
+challenges that informal, human-authored content presents. Rhizome focuses on
+addressing two of these challenges. The first is the ability to handle
+ambiguity, inconsistency, and multiple views and perspectives. Related to this,
+we need ways to model content so that we can maintain appropriate semantics
+even as the content is replicated and altered. The second is Semantic Web
+technology's ease of use. We need to make this technology dramatically easier
+to use, for both developers and end users. Semantic Web technologies are
+difficult conceptually, even for experienced software developers. It's
+difficult to imagine nontechnical end users effectively authoring RDF
+statements without software assistance. Even for sufficiently trained users,
+writing the required precise statements takes much more time and effort than
+writing informal text. Thus, these two challenges are interrelated, because the
+less we need precise, consistent statements, the easier it is to create
+semantic content.</p>
+
+<p>The Rhizome application stack lets developers build Web applications that
+use familiar technology such as XML and XSLT (extensible stylesheet language
+transformations) but run in an environment where the outside world (for
+example, data sources and incoming requests) is presented as a universe of RDF
+statements. Rhizome is designed for applications such as</p>
+
+<ul>
+<li>a wiki-like application that lets the user create arbitrary RDF resources
+and the application logic for presenting and interacting with them,</li>
+
+<li>a personal note management and publishing tool for keeping track of and
+extracting metadata and user annotations from a variety of local sources such
+as plain-text files and comments in source code, and</li>
+
+<li>a discussion forum in which users can classify and structure responses with
+typed annotations instead of email-like quoting.</li>
+</ul>
+
+<h1>Overview</h1>
+
+<p>Rhizome consists of a stack of components (see figure 1). The
+&#34;Architecture&#34; section describes these components in more detail, but
+first I'll start with an overview.</p>
+
+<p><img src="building_files/x5sem01.jpg" width="400"
+height="281" alt="Figure 1" /></p>
+
+<p class="figurecap">Figure 1. The Rhizome architecture stack.</p>
+
+<h2>The components</h2>
+
+<p>At the top of the stack is <i>Rhizome Wiki</i>, a wiki-like content
+management and delivery system that treats all content, metadata, and structure
+as RDF and lets users edit any RDF resource as they would a wiki page. Rhizome
+Wiki uses a couple of custom text formats to make writing semantic content
+easier:</p>
+
+<ul>
+<li><i>ZML</i> is a plain-text formatting language similar to those found in
+wikis, except that users can create ad hoc structure and use special formatting
+conventions to indicate semantic intent.</li>
+
+<li><i>RxML</i> is a simple, alternative format for RDF that aims to be as easy
+to use as an application properties file. Thus, novices can author and edit RDF
+metadata. It's specified as XML but designed for authoring in ZML.</li>
+</ul>
+
+<p>Rhizome Wiki runs on top of <i>Raccoon</i>, a simple application server that
+uses an RDF model for its data store. Raccoon uses <i>RxPath</i> to translate
+arbitrary requests&#8212;currently HTTP, XML-RPC, and command line
+arguments&#8212;to RDF resources. Each of these can be associated with style
+sheets in RxSLT and RxUpdate,<sup>3</sup> languages that are subsets of XSLT
+and XUpdate.</p>
+
+<p>RxPath is an RDF data access engine that provides a deterministic mapping
+between the RDF abstract syntax and the XPath data model. This lets users
+access RDF data stores as a (virtual) XML DOM (document object model) and query
+them using RxPath, a language syntactically identical to XPath 1.0. Building on
+this are RxSLT and RxUpdate, languages for transforming and updating the RDF
+data store; they are syntactically identical to XSLT and XUpdate, respectively.
+Other XML technologies that rely on XPath can be easily adopted, such as using
+Schematron to validate an RDF model.</p>
+
+<h2>Rhizome in action</h2>
+
+<p>To see how Rhizome uses these various components, let's take a look at how a
+user creates a page of content using Rhizome Wiki. Figure 2 shows three
+different views of a page created in Rhizome Wiki, illustrating how to create
+structured content that's transformed into and stored as RDF. The page
+represents a FAQ (frequently asked questions), a familiar document convention.
+Rhizome makes it easy to turn relatively informal document conventions like
+FAQs into semantically meaningful resources&#8212;in this case, an RDF resource
+for each question-and-answer pair. This feature helps fulfill the Semantic
+Web's promise: If FAQs were exposed on the Web this way, building applications
+that could aggregate them and provide specialized interfaces for tasks such as
+browsing, tagging, and rating would be much easier.</p>
+
+<p>Figure 2a shows the page's presentation view, a FAQ with just one question
+and answer. Notice that the presentation is specific to FAQ resources: When
+users request a FAQ resource, Rhizome invokes an RxSLT style sheet to transform
+the RDF resource into XHTML. Because RxSLT is syntactically identical to XSLT,
+I was able to adopt, with minimal modifications, an XSLT style sheet for
+displaying FAQs from an unrelated project (<a target="_blank"
+href="http://forrest.apache.org">Apache Forrest</a>). This ability to easily
+adapt XML technology is one way Rhizome strives to make RDF easier to
+adopt.</p>
+
+<p>Figure 2b shows the same page in edit mode, revealing that the source isn't
+RDF but ZML. Compared to similar wiki text formats, ZML has some unique
+features: It lets users create ad hoc structural elements mapped to XML
+elements or RDF resources and has syntactic constructs for explicit semantics
+such as the metadata annotation in figure 2b. When a user saves a page of ZML
+content, Rhizome Wiki converts the ZML to RDF before saving the RDF in its data
+store. We can see this RDF in figure 2c, which shows the sample page's metadata
+view. The label &#34;metadata&#34; is a bit misleading because Rhizome stores
+everything as RDF, so, in a sense this is also the data view. This view
+displays the RDF using RxML.</p>
+
+<p><img src="building_files/x5sem02-2.jpg" width="500"
+height="946" alt="Figure 2" /></p>
+
+<p class="figurecap">Figure 2. (a) A sample page created in a fresh
+installation of Rhizome Wiki. (b) A screenshot of Rhizome Wiki in edit mode on
+a page created using ZML. (c) The metadata view of the sample page showing the
+underlying RDF.</p>
+
+<p>The RDF that makes up this page comes from three sources: the process of
+converting the ZML to RDF, called <i>shredding</i>; the structural properties
+created by the handler that handles the &#34;save&#34; action when an edit is
+completed; and the user-defined metadata. From this view, users can edit any of
+this RDF directly, thus enabling them to change the wiki application's behavior
+and structure. To mitigate the inherent dangers of this level of openness,
+Rhizome Wiki provides fine-grain authorization and validation alongside the use
+of contexts.</p>
+
+<h1>Architecture</h1>
+
+<p>As figure 1 illustrates, Rhizome's components are arranged as a stack in
+which higher-level components depend on the lower-level components, but not
+vice versa. We can see how the components are integrated by examining each one
+from the bottom to the top of the stack.</p>
+
+<h2>RxPath data access</h2>
+
+<p>The main motivation for creating RxPath was to make RDF easier to use,
+especially for developers more familiar with XML than RDF. RxPath does this in
+two ways. First, it enables users to apply familiar XML technologies to RDF
+models in a straightforward way. For example, users can extract and format
+content in an RDF model using a standard XSLT style sheet without relying on
+any extension functions or elements. Users can author and even test and debug
+the style sheet with standard XSLT development tools. Second, RxPath lets us
+visualize an RDF model much like a standard XML DOM, reducing much of the
+conceptual impedance between RDF and XML. This should reduce RDF's learning
+curve for a developer with competence in XML and related technologies and
+therefore contribute to RDF's widespread adoption.</p>
+
+<p>RxPath maps the set of (subject, predicate, object) triples in an RDF model
+into a virtual and possibly infinitely recursive tree in which</p>
+
+<ul>
+<li>the root has a child node corresponding to each resource in the model,</li>
+
+<li>each resource node has child nodes for each statement that it's the subject
+of, and</li>
+
+<li>each statement node has a single child node corresponding to the
+statement's object.</li>
+</ul>
+
+<p>If the object is a resource, it might in turn have child nodes that
+correspond to the statements that the resource is subject of, and so on. Given
+such a tree, an XPath expression such as <span
+class="programcode">/foaf:Document/dc:creator/*</span> will select a set
+containing all the authors of each document resource in the RDF model.</p>
+
+<p>RxPath also supports named graphs<sup>4</sup> (also known as contexts), a
+common extension to the RDF model used to partition RDF statements into groups.
+RxPath uses a unique approach to contexts by treating them not as a one-to-one
+mapping with a subgraph of an RDF model, but as a collection of subgraphs
+composed through union and difference operators. This enables Rhizome to use
+contexts simultaneously and efficiently to model many different concepts, such
+as metadata versioning, transactions, provenance, application partitioning, and
+personalization (user customizations). For example, Raccoon's transaction log
+of changes made to the RDF store is represented as a collection of contexts,
+each of which adds or subtracts from the previous context. Using contexts lets
+Rhizome capture when, where, how, and by whom a set of statements was made.</p>
+
+<h2>Raccoon application server</h2>
+
+<p>Raccoon's goal is to present a uniform and purely semantic environment for
+applications. This enables the creation of applications that are easily
+migrated and distributed and that are resistant to change. Raccoon is designed
+primarily for applications that look at the world as a universe of RDF
+statements, but it also works with XML-centric applications.</p>
+
+<p>Raccoon isn't designed to be a full-featured application server and in fact
+will often be embedded in another application server. Raccoon's job as an
+application server is a narrow one&#8212;to map a request to a response,
+possibly modifying the state of the application in the process:</p>
+
+<p>Request <img src="building_files/right_arrow.gif"
+width="18" height="13" alt="rt arrow" />&#160;Application (Rules + Store) <img
+src="building_files/right_arrow.gif" width="18"
+height="13" alt="rt arrow" />&#160;Response</p>
+
+<p>A request is a dictionary of simple values, and an application defines a
+pipeline of RxPath expressions that transform the request into the response.
+Raccoon presents both the request and the application's state using the RxPath
+data model. This approach enables the creation of applications that can be
+transparently distributed and aggressively cached. Application code is always
+executed within the context of a request. There are external requests, such as
+HTTP requests, and internal ones, such as the requests sent when an application
+starts or stops. Raccoon also provides basic transaction coordination for
+managing updates to the RDF store. Using contexts enables the application to
+choose an appropriate consistency model for its needs. If full global atomic
+consistency isn't needed, Raccoon can cache request responses even more
+aggressively and still provide the appropriate levels of cache coherency.</p>
+
+<p>To get a sense of how an application built on Raccoon uses rules to
+implement functionality, take a look at the metadata in figure 2c. In
+particular, take note of the following properties:</p>
+
+<ul>
+<li><i>wiki:name</i>. When Raccoon receives a request for a URL, it uses this
+subproperty of rdfs:label to find the RDF resource that corresponds to the URL.
+The rule is written in RxPath as <span
+class="programcode">/*[wiki:name=$_path]</span>.</li>
+
+<li><i>wiki:doctype</i>. After the previous rule selects the resource, other
+rules look for a display handler on the basis of the type of resource and the
+requested action. The rule that invokes the RxSLT resource that transforms the
+FAQ resource into HTML is <span class="programcode">/*[wiki:handle-doctype=
+$__resource/ wiki:doctype]</span>.</li>
+</ul>
+
+<p>Each rule I've discussed is defined in the application configuration file
+for Rhizome Wiki. By simply adding rules and corresponding metadata, we can add
+sophisticated functionality. Many Rhizome Wiki features, such as its release
+workflow and authorization model, are implemented in this manner.</p>
+
+<h2>ZML and RxML</h2>
+
+<p>A common assumption made about the Semantic Web is that special software
+will assist in authoring content for the Semantic Web. But until the day this
+functionality is built into word processors, text editors, Web page forms, and
+all the other places a user can enter text, this assumption will limit the
+Semantic Web's growth. Instead, Rhizome follows wiki design
+principles<sup>5</sup> and introduces ZML, a plain-text format with simple text
+conventions to guide presentation, thus allowing users to create content with
+explicit semantics anywhere that text can be entered. Another advantage of
+using a wiki-like text format for authoring semantic content is that, unlike
+word processor formats or even HTML with CSS, wiki text formats provide very
+limited presentational options. This limitation makes it hard for naive or
+undisciplined users to express semantics through presentation (for example, by
+using text effects).</p>
+
+<p>However, enabling the authoring of content with explicit semantics requires
+significant enhancements to existing wiki formats. First, users must be able to
+create arbitrary structures. To this end, users can use ZML as a simple,
+concise alternative syntax for XML, enabling them to author any XML construct.
+In fact, the result of parsing ZML is XML.</p>
+
+<p>One advantage of this approach is that it lets arbitrary HTML or XML be
+converted to ZML again, enabling roundtrip conversions. For example, users can
+write content in ZML, edit it in a Wysiwyg HTML editor, or process it by some
+specialized tools that consume XML, and then view it as ZML again.</p>
+
+<p>On the other hand, ZML provides no intrinsic translation to
+RDF&#8212;instead, Rhizome Wiki maps the resulting XML using rule-based
+shredding, which I'll describe in a moment. Several reasons for this exist.
+First, current standardized ontology languages, such as OWL, aren't yet
+powerful enough to infer equivalencies between a generic RDF representation and
+its appropriate domain-specific ontology. Second, the most intuitive markup
+structure for a particular application doesn't always submit to a
+straightforward mapping to RDF; shredding gives us flexibility to handle these
+cases.</p>
+
+<p>Finally, there's the pragmatic issue: Always representing all structural
+elements as RDF creates a tremendous volume of RDF statements, especially if
+order is preserved. Creating this mass of RDF statements would also open
+heretofore unexplored (by Rhizome) questions of composition: how to reason
+about, present, modify, and reintegrate resources that are parts of a larger
+resource.</p>
+
+<p>ZML needs special syntax to make it easy to explicitly express semantic
+intent. One requirement is the ability to create metadata annotations of both
+content and structural elements (for example, section headers or list items).
+We also need formatting rules that can express semantic distinctions that are
+elided in current wiki text formats. For example, we must distinguish between
+creating a reference to a WikiName (which, in the case of Rhizome Wiki, is an
+RDF resource's name) and creating a hyperlink, which has explicit
+presentational intent and generally implies a relationship between the content
+and the link target. Similarly, we must distinguish between anchors and their
+common use as a way to name document sections.</p>
+
+<p>Figure 2b includes an example of ZML that illustrates some of these
+features, demonstrating the syntax for creating structural elements
+(transformed to XML elements), unordered lists, hyperlinks, and metadata
+annotation.</p>
+
+<p>Rhizome Wiki also uses RxML (see figure 2c). Although RxML can express any
+set of RDF statements, it presents the RDF in a constrained, simplified manner:
+a list of resource URIs, each of which has a set of property name-value pairs.
+Its goal is to let novices read and edit RDF metadata using a structure
+conceptually similar to and only incrementally more complicated than
+application properties' file formats such as Microsoft Windows' .ini files.</p>
+
+<h2>Rhizome Wiki</h2>
+
+<p>Rhizome Wiki offers all the basic wiki functionality, such as letting users
+create and edit pages on an ad hoc basis, along with some more advanced content
+management features such as roles and groups, release workflow, and basic facet
+navigation.</p>
+
+<p>Almost all of Rhizome's functionality is implemented in its dynamic pages,
+which are written in RxSLT, XSLT, and RxUpdate. Users can edit these like any
+other pages, making it easy to incrementally add and change functionality. They
+can also use RxUpdate to migrate the underlying schema at runtime. This
+flexibility makes access control very important&#8212;to this end, Rhizome uses
+a flexible schema for authorizing both application-level actions and
+statement-level changes to the RDF store.</p>
+
+<p>One factor limiting the Semantic Web's growth is the reliance on generic
+formats for representing RDF. Although RxML tries to mitigate this (especially
+compared with the complexity of the W3C's standard XML representation of RDF),
+it's unrealistic to expect the vast installed base of applications to be
+enhanced to support RDF anytime soon. Rhizome's approach to this issue is
+shredding, or providing a framework for extracting RDF statements from a
+variety of content formats.</p>
+
+<p>Rhizome lets users create rules that trigger shredding on the basis of the
+content's type. For example, shredding an RDF/XML document would consist of
+parsing the RDF; shredding an HTML document with a GRDDL (Gleaning Resource
+Descriptions from Dialects of Languages)6 link would consist of invoking the
+referenced XSLT script; and shredding an MP3 file would consist of extracting
+the metadata out of the embedded ID3 tag. Using contexts, Rhizome can retain
+the relationships between an instance of content and statements extracted from
+it, enabling it to know, for example, that the statements might be out of date
+when content has changed.</p>
+
+<p>For instance, when the user saves the ZML in figure 2b, shredding occurs,
+resulting in the RDF in figure 2c. A shredder can be associated with content
+types, and shredding is recursive. So, in this case, the first shredder invoked
+was for ZML, and it simply parsed the ZML to XML and invoked the XML shredder.
+The generic XML shredder is an XSLT style sheet that recursively invokes
+shredders specific to an XML namespace. Finally, the shredder associated with
+the FAQ XML namespace is an RxUpdate script that for each FAQ element adds an
+RDF resource to the store on the basis of a specific FAQ ontology.</p>
+
+<h1>Peer-to-peer future</h1>
+
+<p>A &#34;commons&#34; implies shared resources, equally available to all. If
+we think concretely about how to build the commons of ideas I mentioned in the
+introduction, we realize it must be built on a robust, decentralized,
+peer-to-peer infrastructure. One possible architecture could look like
+this:</p>
+
+<ul>
+<li>All (public) RDF statements are stored in a global distributed store and
+are accessed through the RxPath processor through next-generation, distributed
+hash tables such as PGrid.<sup>7</sup></li>
+
+<li>Application files are stored in a peer-to-peer content distribution network
+such as Coral.<sup>8</sup> Unlike a typical CDN, the nodes would have
+Raccoon-like processors that would actively process the content using the
+global RDF store. During processing, the cached results would also be added to
+the CDN.</li>
+</ul>
+
+<p>Several of Rhizome's design elements support this type of architecture:</p>
+
+<ul>
+<li>Raccoon presents a purely semantic view of the environment that enables
+applications to be independent of their physical environment.</li>
+
+<li>Raccoon's rules-based approach makes it easer to distribute and cache
+application processing.</li>
+
+<li>RxPath's path-based query model can use peer-to-peer lookup primitives more
+easily than tuple-based query languages such as SQL (Structured Query Language)
+or Sparql (Query Language for RDF).</li>
+
+<li>RxPath's use of contexts lets applications choose a consistency model
+appropriate for a decentralized, distributed environment (contexts also enable
+statements to be clustered for efficient distributed querying).</li>
+</ul>
+
+<p><span class="dropcap_all">R</span>hizome's implementation is freely
+available, open source, and implemented in Python. Although it's fully
+functional, it's still very much in an experimental state. Rhizome uses a novel
+architecture to enable a unique approach for addressing some</p>
+
+<p>of the challenges of creating semantically explicit content, but many more
+challenges exist. Some of the more difficult ones include the stability of
+names, the composition of resources, change management, and conflict
+resolution. These challenges will shape Rhizome's future development.</p>
+
+<p><b>References</b></p>
+
+<ol>
+<li>T. Berners-Lee, J. Hendler, and O. Lassila, &#34;The Semantic Web,&#34;
+<i>Scientific Am</i>., May 2001, pp. 28&#8211;37.</li>
+
+<li>P. Hayes, <i><a target="_blank" href="http://www.w3.org/TR/rdf-mt.">RDF
+Semantics</a></i>, World Wide Web Consortium (W3C) recommendation, Feb.
+2004.</li>
+
+<li>A. Laux and L. Martin, <i><a target="_blank"
+href="http://xmldb-org.sourceforge.net/xupdate/xupdate-wd.html">XUpdate&#8212;XML
+Update Language</a></i>, XUpdate Working Group specification, 14 Sept.
+2000.</li>
+
+<li>J. Carroll et al., &#34;Named Graphs, Provenance and Trust,&#34; <i>Proc.
+14th Int'l Conf. World Wide Web</i> (WWW 05), ACM Press, 2005, pp.
+613&#8211;622.</li>
+
+<li>W. Cunningham, <a target="_blank"
+href="http://c2.com/cgi/wiki?WikiDesignPrinciples">Wiki Design
+Principles</a>.</li>
+
+<li>D. Hazael-Massieux and D. Connolly, <i><a target="_blank"
+href="http://www.w3.org/TR/2004/NOTE-grddl-20040413">Gleaning Resource
+Descriptions from Dialects of Languages (GRDDL)</a></i>, World Wide Web
+Consortium (W3C) note, 13 Apr. 2004.</li>
+
+<li>K. Aberer et al., &#34;GridVine: Building Internet-Scale Semantic Overlay
+Networks,&#34; <i>Proc. 3rd Int'l Semantic Web Conf.</i> (ISWC 04), LNCS 3298,
+Springer, 2004, pp. 107&#8211;121.</li>
+
+<li>M.J. Freedman, E. Freudenthal, and D. Mazi&#232;res, &#34;Democratizing
+Content Publication with Coral,&#34; <i>Proc. 1st Symp. Networked Systems
+Design and Implementation</i> (NSDI 04), Usenix Assoc., 2004, pp.
+239&#8211;252.</li>
+</ol>
+
+<p class="vita"><img align="left" width="68" alt="Adam Souzis" height="84"
+src="building_files/auSouzis.jpg" /><b>Adam Souzis</b>
+is founder of Liminal Systems. Contact him at <a
+href="mailto:asouzis@users.sourceforge.net">asouzis@users.sourceforge.net</a>.</p>
+
+<p class="vita">&#160;</p><p align="left" class="relatedlinkshead">Related Links</p>
+<ul class="relatedlinkslist">
+<li>
+<a target="_blank" href="/portal/site/dsonline/index.jsp?pageID=dso_level1&path=dsonline/topics/was&file=index.xml&xsl=article.xsl">DS Online's Web Services Community</a>
+</li>
+<li>
+<a target="_blank" href="http://doi.ieeecomputersociety.org/10.1109/MIC.2005.96">"A Semantic Web Services Architecture" </a>
+</li>
+<li>
+<a target="_blank" href="http://doi.ieeecomputersociety.org/10.1109/MC.2005.350">"Search on the Semantic Web" </a>
+</li>
+</ul>
+<hr>
+<br>
+<table class="citation_table">
+<tr>
+<td><strong>Cite this article:</strong>
+<br>Adam Souzis, "Building a Semantic Wiki," <i>IEEE Intelligent Systems</i>, vol. 20, no. 5, pp. 87-91.</td>
+</tr>
+</table>
+<br>
+<p align="center">
+<a href="http://dsonline.computer.org"><img border="0" src="building_files/dingbat.gif" alt="dso"></a>
+</p>
+</div><img height="1" width="490" border="0" alt=" " src="/portal/cms_docs_dsonline/dsonline/images/spacer.gif">
+
+
+
+	  
+	  
+	
+
+
+	
+    
+
+
+<!--</div>-->	
+</td>			  
+
+
+      <!-- horizontal spacer between div/column layouts - begins -->
+
+	  <!-- horizontal spacer between div/column layouts - ends -->
+
+
+
+  <!--  <td width=10 valign="top" align="left">-->
+   
+<td id="PortalColumn2" valign="top" align="left">
+<!--<div id="PortalColumn2">-->
+	
+    
+        
+	
+	  
+	    
+
+
+
+
+
+
+	  
+	  
+	
+
+
+	
+    
+
+
+<!--</div>-->	
+</td>			  
+
+
+
+<!--  </div>-->
+
+  
+
+</tr>
+</table> 
+
+
+
+  <!-- End pageContent -->
+</div>
+
+
+
+
+
+<div id="footer">
+  <table>
+    <tr>
+      <td><div align="left"><i>IEEE Distributed Systems Online</i> | ISSN: 1541-4922 | http://dsonline.computer.org</div>        </td>
+    </tr>
+    <tr>
+      <td>      This site and all contents (unless otherwise noted) are Copyright &copy;2007, IEEE, Inc. All rights reserved.</td>
+    </tr>
+  </table>
+</div>
+  
+</body>
+
+</html>

@@ -1,0 +1,863 @@
+body {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+	background-image: url(/portal/cms_docs_dsonline/dsonline/images/page_bg.jpg);
+	background-repeat: repeat-y;
+}
+
+.printOnly {
+	background-color:#FFFFFF;
+	background-image:url(/portal/cms_docs_dsonline/dsonline/images/white_bg.gif);
+	margin:10px;
+}
+
+a {
+	color: #006699;
+	text-decoration: none;
+}
+ 
+a:visited {
+	color: #006699;
+	text-decoration: none;
+}
+	
+a:hover {
+	color:#009999;
+	text-decoration: underline;
+}
+
+
+img {
+	border:0;
+}
+
+.heading1 {
+	font: 18px Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	color:#003366;
+	margin-bottom:0;
+}
+.heading1_smallcaps {
+	font: 16px Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	color:#003366;
+	margin-bottom:0;
+	text-transform: uppercase;
+}
+
+.h1_smallcaps {
+	font: 16px Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	color:#003366;
+	margin-bottom:0;
+	text-transform: uppercase;
+}
+
+.heading2, {
+	font: 16px  Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	margin-bottom:-5;
+}
+.heading2_smallcaps, h2_smallcaps {
+	font: 14px  Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	margin-bottom:-5;
+	text-transform: uppercase;
+}
+
+h3{
+	font: 14px Verdana, Arial, Helvetica, sans-serif;
+	color:#006699;
+	font-weight:bold;
+	margin-bottom:0;
+}
+.h3_smallcaps {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	color:#006699;
+	font-weight:bold;
+	margin-bottom:0;
+	text-transform: uppercase;
+}
+
+/* styles for the blue comp soc logo area */ 
+#logoheader {
+	width:100%;
+	height: 47px;
+	max-height:47px;
+	background-attachment: fixed;
+	background-image: url(http://www.computer.org/portal/cms_docs_cs/ieeecs/images/logo_bgbar.gif);
+	background-repeat:repeat-x;
+	overflow:hidden;
+}
+
+#logoheader img{
+	float:left;
+	margin-top:-30px;
+}
+
+/* styles for the white search textbox area */
+#searchbarhead {
+	margin-right:15px;
+	padding:9px 0 0 0;
+	height:47px;
+	text-align:right;
+	white-space:nowrap;
+	font-size:10px;
+	color:#FFFFFF;
+	background-attachment: fixed;
+	background-image:url(http://www.computer.org/portal/cms_docs_cs/ieeecs/images/logo.gif);
+	background-repeat:no-repeat;
+}
+
+#searchbarhead form {
+	margin-left:300px;
+}
+
+#searchbarhead a:link {
+    color:#FFFFFF;
+	text-decoration : none; 
+	padding: 0 0 0 10px;
+}
+#searchbarhead a:visited {
+    color:#FFFFFF;
+	text-decoration : none;
+	padding: 0 0 0 20px; 
+}
+#searchbarhead a:hover {
+	color:#FFFFFF;
+	text-decoration:underline;
+}
+#searchbarhead input{
+	padding:0 5px 0 5px;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:10px;
+}
+
+/* styles for the navigation links */
+
+#headernav {
+	height:25px;
+	border-top: 1px solid #000033;
+	background-color:#EEEEEE;
+	white-space:nowrap;
+	font-size:10px;
+	overflow:hidden;
+}
+
+#headernav ul{
+	margin:5px 0 0 0;
+	height:20px;
+	padding:0;
+	list-style:none;
+	white-space:nowrap;
+
+}
+
+#headernav li{
+	display:inline;
+	margin:0;
+	padding:0;
+	border-right:1px solid silver;
+}
+
+#headernav img.right{
+	display:inline;
+	margin:-22px 0 0 0;
+	padding:0;
+	border:0;
+	float:right;
+}
+
+#headernav a:link, #headernav a:visited {
+    color: #003366;
+	text-decoration:none;
+	padding:0 7px;
+
+}
+
+#headernav a:hover {
+    color:#009999;
+	text-decoration:underline;
+}
+
+/* styles for the dsonline area */
+#logofield {
+	font: x-small Verdana, Geneva, Arial, Helvetica, sans-serif;
+	color: #000033;
+	height:70px;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color:#000033;
+	background-image: url(/portal/cms_docs_dsonline/dsonline/images/logo_bg.jpg);
+	background-repeat: repeat-x;
+	background-color: white;
+}
+#tagline{
+	font: 10px Verdana, Geneva, Arial, Helvetica, sans-serif;
+	position: absolute;
+	width: 400px;
+	top: 92px;
+	left: 420px;
+}
+
+
+.fontsize1 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	font-style: italic;
+	color: #666666;
+}
+.fontsize2 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-style: italic;
+	color: #666666;
+}
+.fontsize3 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	font-style: italic;
+	color: #666666;
+}
+
+#fontsizer {
+	padding: 0 30px 5px 5px;
+	background-color: #EEEEEE; /*background-image: url(/portal/cms_docs_dsonline/dsonline/images/ieee_logo_top.gif);
+	background-repeat:no-repeat;
+	background-position:right;*/
+	color: Navy;
+	text-align: right;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #000066;
+	border-left-width: 1px;
+	border-left-style: solid;
+	border-left-color: #000033;
+	font-size: 10px;
+}
+#footer { 
+margin:30px 240px 10px 240px; 
+padding:5px 15px 0 15px; 
+height:50px; 
+border-top-width: 1px; border-top-style: solid; border-top-color: #CCCCCC; text-align:left; } 
+#footer td { 
+font: 9px Verdana, Arial, Helvetica, sans-serif; 
+text-align:center; }
+
+/* for printer-friendly*/
+#mainContent h1
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 20px;
+	color: #006699;
+	text-decoration: none;
+	font-weight: bolder;
+	line-height: 20px
+}
+
+#mainContent h2
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	color: #000000;
+	text-decoration: none;
+	font-weight: bolder;
+	line-height: 18px
+}
+
+
+#introContent 
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #000000;
+	line-height: 18px;
+}
+
+#introContent TD
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #000000;
+	line-height: 18px;
+}
+
+
+#introContent A {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+	color: #006699;
+	line-height: 18px;
+}
+
+#moduleWrapper h2
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 18px;
+	font-weight: bold;
+	color: #CC6600;
+}
+
+#moduleWrapper h3
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 17px;
+	font-weight: bold;
+	color: #CC6600;
+}
+
+#moduleWrapper h4
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	font-weight: bold;
+	color: #CC6600;
+}
+
+#moduleWrapper h5
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	color: #CC6600;
+}
+
+#moduleWrapper TD
+{
+	background: White;
+}
+
+#moduleWrapper .moduleText TD
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #000000;
+	line-height: 18px;
+}
+
+#moduleWrapper .bodycopyblacklargespaced
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #000000;
+	line-height: 18px;
+}
+
+#moduleWrapper .bodycopyblacklargespaced A
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	line-height: 18px;
+}
+
+#moduleWrapper li
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	line-height: 18px;
+}
+
+#moduleWrapper li A
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	line-height: 18px;
+}
+
+
+#moduleText P
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #000000;
+	line-height: 18px;
+}
+
+#moduleText P A
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #000000;
+	line-height: 18px;
+}
+
+
+.moduleText 
+{
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #000000;
+	line-height: 15px;
+}
+#introtext{
+	font: 9px Verdana, Geneva, Arial, Helvetica, sans-serif;
+	position: absolute;
+	width: 400px;
+	top: 92px;
+	left: 420px;
+}
+
+#maincontent {
+	margin:0 0 5px 230px;
+}
+
+#maincontentTable {
+	width:100%;
+}
+	
+table.sidebar h1 {font: 2em Georgia, "Times New Roman", serif; letter-spacing: 1px;}
+table.sidebar h2 {font: 1.5em Georgia, "Times New Roman", serif; letter-spacing: 1px;}	
+	
+#PortalColumn1 {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	line-height:1.75em;
+	border:0;
+	padding:30px 20px 10px 0;
+}
+
+#PortalColumn1 th{
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	font-weight:900;
+	color:#006699;
+	text-align:left;
+	padding:5px;
+	background-color:#F4F4F4;
+	border-bottom:1px solid silver;	
+}
+
+#PortalColumn1 td{
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	line-height:1.75em;
+}
+
+#PortalColumn1  h1{
+	font: 18px Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	color:#003366;
+	margin-bottom:0;
+}
+
+#PortalColumn1  h2{
+	font: 16px  Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	margin-bottom:0;
+}
+
+#PortalColumn1  h3{
+	font: 14px Verdana, Arial, Helvetica, sans-serif;
+	color:#006699;
+	font-weight:bold;
+	margin-bottom:0;
+}
+
+#PortalColumn1  h3 a{
+	color:#006699;
+}
+
+#PortalColumn1  h3 a:hover{
+	color:#FF9933;
+}
+
+#PortalColumn1  h4{
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	color:#003366;
+	font-weight:bold;
+	margin-bottom:0;
+}
+
+#PortalColumn1  h5{
+	font: 11px Verdana, Arial, Helvetica, sans-serif;
+	color:#003366;
+	font-weight:bold;
+	margin-bottom:0;
+}
+
+#PortalColumn1  h6{
+	font: 10px Verdana, Arial, Helvetica, sans-serif;
+	color:#003366;
+	letter-spacing:2px;
+	font-weight:bold;
+}
+	
+#PortalColumn2 {
+	width: 175px;
+	padding: 30px 15px 30px 15px;
+	border-left: 1px dotted #CCCCCC;
+	font: 11px Verdana, Arial, Helvetica, sans-serif;
+	line-height: 1.25em;
+}
+
+#PortalColumn2 img {
+	text-align:center;
+}
+
+
+h1{
+	font: 16px Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	color:#003366;
+	margin-bottom:0;
+}
+
+h2{
+	font: 14px  Arial, Verdana, Helvetica, sans-serif;
+	font-weight:bold;
+	margin-bottom:0;
+}
+
+#PortalColumn2  h3{
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	color:#006699;
+	font-weight:bold;
+	margin-bottom:0;
+}
+
+#PortalColumn2  h3 a{
+	color:#006699;
+}
+
+#PortalColumn2  h3 a:hover{
+	color:#FF9933;
+}
+
+#PortalColumn2  h4{
+	font: 11px Verdana, Arial, Helvetica, sans-serif;
+	color:#003366;
+	font-weight:bold;
+	margin-bottom:0;
+}
+
+#PortalColumn2  h5{
+	font: 11px Verdana, Arial, Helvetica, sans-serif;
+	color:#003366;
+	font-weight:bold;
+	margin-bottom:0;
+}
+
+#PortalColumn2  h6{
+	font: 10px Verdana, Arial, Helvetica, sans-serif;
+	color:#003366;
+	letter-spacing:2px;
+	font-weight:bold;
+}
+
+#toc_header {
+	font: 18px Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #000066;
+	border-bottom: thin solid #000066;
+	letter-spacing: 0.10em;
+	margin: 0 0 0 0;
+	padding-top: 10px;
+	display: block;
+}
+
+#toc_header a:hover {
+	color:#009999;
+	text-decoration: none;
+}
+
+
+.crumb {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+}
+
+.articleDate{
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	color:#666666;
+}
+
+.tocMoreLink {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+}
+
+.captionText {
+	font:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	color:#990000;
+	font-variant:small-caps;
+}
+
+.articleSubTitle {
+	font: 14px bolder Verdana, Arial, Helvetica, sans-serif;
+	letter-spacing: 0.1em;
+	font-variant:small-caps;
+	margin:0 0 0 0;	
+}
+
+.homepage_articleTitle {
+	font: bold 14px Arial, Helvetica, sans-serif;
+	letter-spacing: .05em;
+}
+
+.articletitle td {
+	font: bolder 18px Verdana, Geneva, Arial, Helvetica, sans-serif;
+	color: #003366;
+	letter-spacing: 1px;
+	word-spacing: 1px;
+}
+.articletitle {
+	font: bolder 18px Verdana, Geneva, Arial, Helvetica, sans-serif;
+	color: #003366;
+	letter-spacing: 1px;
+	word-spacing: 1px;
+}
+
+.articleauthor {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	margin-bottom: .2em;
+	font-weight: bolder;
+}
+
+.articleSummary {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	line-height:1.5em;
+	padding-bottom:20px;
+}
+
+
+.homepage_feed table{
+	font:12px Verdana, Arial, Helvetica, sans-serif;
+	width:175px;
+	background-color:#FFFFFF;
+	margin-bottom:10px;
+}
+
+
+.InsideArticleBodytext {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	line-height: 1.5em;
+}
+
+	
+.TOCdate {
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color:#990000;
+	text-transform: uppercase;
+	font-size: 14px;
+	padding-bottom: 5px;
+}
+
+.inprint {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	color: Gray;
+	margin-bottom: 3px;
+}
+
+.InsideArticleTitle
+{
+	font: bolder 18px Verdana, Geneva, Arial, Helvetica, sans-serif;
+	color: #003366;
+	letter-spacing: 1px;
+	word-spacing: 1px;
+}
+
+.InsideArticleSubTitle {
+	font: bold 12px Verdana, Geneva, Arial, Helvetica, sans-serif;
+	color: black;
+	text-transform: none;
+	letter-spacing: 1px;
+	margin-bottom: 3px;
+}
+
+.InsideArticleAuthor {
+	font: bold 12px Verdana, Geneva, Arial, Helvetica, sans-serif;
+}
+.InsideArticleByline {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	margin-bottom: .2em;
+	font-weight: bold;
+}
+
+.edinfo {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+}
+
+
+
+.vita{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: normal;
+	color: #000000;
+}
+
+.deptdropcap{
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 26pt;
+	font-weight: bold;
+	font-style: italic;
+	color: #FF9933;
+	line-height: 1.25em;
+}
+
+.featdropcap{
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 26pt;
+	font-weight: bold;
+	font-style: italic;
+	color: #FF9933;
+	line-height: 1.25em;
+}
+
+.dropcap_all{
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 26pt;
+	font-weight: bold;
+	font-style: italic;
+	color: #FF9933;
+	line-height: 1.25em;
+}
+
+
+.authoraffil{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #000000;
+	padding-top: 10px;
+}
+
+.figurecap {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #000000;
+	font-weight: bold;
+	letter-spacing: 1px;
+}
+
+.figurecap_smallcaps {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #000000;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	line-height: 95%;
+}
+.relatedlinkshead{
+	font-family: Trebuchet, Verdana, Geneva, Arial, Helvetica, sans-serif;
+	border-bottom: medium solid Navy;
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 5px;
+	width: 300px;
+	color: Navy;
+	margin-bottom: 2px;
+}
+
+.relatedlinkslist{
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	list-style: outside url(../images/art_icn.gif);
+}
+
+.smallcaps {
+	font-variant: normal;
+	font-size: 11px;
+	text-transform: uppercase;
+}
+
+
+
+.programcode {
+	font-family: "Courier New", Courier, mono;
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.resourcetitle {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: bold;
+	color: #0099ff;
+}
+
+
+.intro {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-style: italic;
+	color: #666666;
+	line-height: 20px;
+}
+
+.intro_smallcaps {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-style: italic;
+	color: #666666;
+	line-height: 20px;
+	text-transform: uppercase;
+}
+
+.dingbat {  
+	text-align: center; 
+	padding-top: 3px; 
+	padding-right: 3px; 
+	padding-bottom: 3px; 
+	padding-left: 3px
+}
+
+.bbibref {
+	vertical-align: super;
+	font-size: 12px;
+}
+
+.smallgreytext {  
+	font-family: Verdana, Arial, Helvetica, sans-serif; 
+	font-size: 12px; 
+	color: #666666
+}
+
+
+.deptdot, 
+.featdot, 
+.specialdot, 
+.dotall, 
+.highlight {
+	color: #FF9933;
+}
+
+.citation_table {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	border: 1px solid #003366;
+	font-weight: normal;
+	color: #666666;
+	background-color: #F2F2F2;
+	width: 100%;
+}
+
+.citation_table td {
+	padding:4px 4px 4px 10px;
+	vertical-align:middle;
+}
+.citation_text {
+	font: 12px Verdana, Arial, Helvetica, sans-serif;
+	font-weight: normal;
+	color: #666666;
+}
+
+.backtoarticle {
+	font-size: 12px;
+	color: #5A5A5A;
+}
+#feed {
+	background-color: #EEEEEE;
+	width: 120px;
+	margin-left: 5px;
+	border-top: 1px solid #CCCCCC;
+	border-right: 1px solid #CCCCCC;
+	border-bottom: 1px solid #999999;
+	border-left: 1px solid #999999;
+	padding: 5px;
+	font-size: 10px;
+}

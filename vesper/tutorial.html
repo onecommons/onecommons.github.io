@@ -1,0 +1,419 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
+    <title>jsonQL Tutorial &mdash; Vesper</title>
+    <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript">
+      var DOCUMENTATION_OPTIONS = {
+        URL_ROOT:    '#',
+        VERSION:     '0.1',
+        COLLAPSE_MODINDEX: false,
+        FILE_SUFFIX: '.html',
+        HAS_SOURCE:  true
+      };
+    </script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <link rel="top" title="Vesper" href="index.html" /> 
+  </head>
+  <body>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             accesskey="M">modules</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+      <div class="sphinxsidebar">
+        <div class="sphinxsidebarwrapper">
+            <h3><a href="index.html">Table Of Contents</a></h3>
+            <ul>
+<li><a class="reference external" href="#">jsonQL Tutorial</a><ul>
+<li><a class="reference external" href="#intro">Intro</a></li>
+<li><a class="reference external" href="#select-all-objects-in-database">select all objects in database</a></li>
+<li><a class="reference external" href="#select-particular-of-properties-from-the-database">select particular of properties from the database</a></li>
+</ul>
+</li>
+</ul>
+
+            <h3>This Page</h3>
+            <ul class="this-page-menu">
+              <li><a href="_sources/tutorial.txt"
+                     rel="nofollow">Show Source</a></li>
+            </ul>
+          <div id="searchbox" style="display: none">
+            <h3>Quick search</h3>
+              <form class="search" action="search.html" method="get">
+                <input type="text" name="q" size="18" />
+                <input type="submit" value="Go" />
+                <input type="hidden" name="check_keywords" value="yes" />
+                <input type="hidden" name="area" value="default" />
+              </form>
+              <p class="searchtip" style="font-size: 90%">
+              Enter search terms or a module, class or function name.
+              </p>
+          </div>
+          <script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="jsonql-tutorial">
+<h1>jsonQL Tutorial<a class="headerlink" href="#jsonql-tutorial" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="intro">
+<h2>Intro<a class="headerlink" href="#intro" title="Permalink to this headline">¶</a></h2>
+<p>This tutorial will walk you through a series of interactive examples of JQL simple enough that you can follow along in your Python interpreter if you so desire. For those of you familar with SQL, we&#8217;ll also show equivalent SQL examples side-by-side.</p>
+<p>First we&#8217;ll create a simple JSON store with some sample JSON. For readability, we&#8217;ll use native Python dictionaries and lists instead of strings of JSON.</p>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='48' cols='60'>
+from vesper import app
+model1 = app.createStore(
+'''[
+   {
+     "type": "post",
+     "id": "post1",
+     "contents": "a post",
+     "author": "@user:1"
+   },
+   {
+     "contents": "a comment",
+     "type": "comment",
+     "id": "comment1",
+     "parent": "@post1",
+     "author": "@user:2"
+   },
+   {
+     "author": "@user:1",
+     "type": "comment",
+     "id": "comment2",
+     "parent": "@comment1",
+     "contents": "a reply"
+   },
+   {
+     "author": "@user:1",
+     "type": "comment",
+     "id": "comment3",
+     "parent": "@comment4",
+     "contents": "different parent"
+   },
+   {
+     "displayname": "abbey aardvaark",
+     "type": "user",
+     "id": "user:1",
+     "email": [
+       "abbey@aardvaark.com",
+       "abbey_aardvaak@gmail.com"
+     ]
+   },
+   {
+     "displayname": "billy billygoat",
+     "type": "user",
+     "id": "user:2"
+   }
+ ]''')
+
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">vesper</span> <span class="kn">import</span> <span class="n">app</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span> <span class="o">=</span> <span class="n">app</span><span class="o">.</span><span class="n">createStore</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;[</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;post&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;post1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;contents&quot;: &quot;a post&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;contents&quot;: &quot;a comment&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;comment1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;parent&quot;: &quot;@post1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;author&quot;: &quot;@user:2&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;author&quot;: &quot;@user:1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;comment2&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;parent&quot;: &quot;@comment1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;contents&quot;: &quot;a reply&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;author&quot;: &quot;@user:1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;comment3&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;parent&quot;: &quot;@comment4&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;contents&quot;: &quot;different parent&quot;</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;user:1&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;email&quot;: [</span>
+<span class="gp">... </span><span class="sd">      &quot;abbey@aardvaark.com&quot;,</span>
+<span class="gp">... </span><span class="sd">      &quot;abbey_aardvaak@gmail.com&quot;</span>
+<span class="gp">... </span><span class="sd">    ]</span>
+<span class="gp">... </span><span class="sd">  },</span>
+<span class="gp">... </span><span class="sd">  {</span>
+<span class="gp">... </span><span class="sd">    &quot;displayname&quot;: &quot;billy billygoat&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="gp">... </span><span class="sd">    &quot;id&quot;: &quot;user:2&quot;</span>
+<span class="gp">... </span><span class="sd">  }</span>
+<span class="gp">... </span><span class="sd">]&#39;&#39;&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Four top-level objects, two users and two projects.
+Many-to-many to One user we have two postal addresses and another we have any at all.</p>
+<p>The <a class="reference external" href="pjson.html"><em>pJSON (persistent json)</em></a> module does the serialization from JSON to an internal representation that can be saved in a variety of backends ranging from a JSON text file to SQL database, RDF datastores and simple Memcache or BerkeleyDb. By default <tt class="xref docutils literal"><span class="pre">raccoon.createStore()</span></tt> will use a simple in-memory store.</p>
+<p>To illustrate let&#8217;s create SQL schema that will data mapping. One to many</p>
+<table width='100%' align='center'><tr valign='top'><td><table border="1" class="docutils">
+<colgroup>
+<col width="16%" />
+<col width="84%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head" colspan="2">table <em>users</em></th>
+</tr>
+<tr><th class="head">id</th>
+<th class="head">displayname</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>1</td>
+<td>abbey aardvaark</td>
+</tr>
+<tr><td>2</td>
+<td>billy billlygoat</td>
+</tr>
+</tbody>
+</table>
+</td><td width=20></td><td><table border="1" class="docutils">
+<colgroup>
+<col width="22%" />
+<col width="78%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head" colspan="2">table <em>user_emails</em></th>
+</tr>
+<tr><th class="head">user_id</th>
+<th class="head">email</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>1</td>
+<td><a class="reference external" href="mailto:abbey&#37;&#52;&#48;aardvaark&#46;com">abbey<span>&#64;</span>aardvaark<span>&#46;</span>com</a></td>
+</tr>
+<tr><td>1</td>
+<td><a class="reference external" href="mailto:abbey_aardvaak&#37;&#52;&#48;gmail&#46;com">abbey_aardvaak<span>&#64;</span>gmail<span>&#46;</span>com</a></td>
+</tr>
+</tbody>
+</table>
+</td></tr><tr valign='top'><td><table border="1" class="docutils">
+<colgroup>
+<col width="10%" />
+<col width="20%" />
+<col width="30%" />
+<col width="40%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head" colspan="4">table <em>posts</em></th>
+</tr>
+<tr><th class="head">id</th>
+<th class="head">author</th>
+<th class="head">contents</th>
+<th class="head">title</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>1</td>
+<td>1</td>
+<td>&#8220;a post&#8221;</td>
+<td>&#8220;first post&#8221;</td>
+</tr>
+</tbody>
+</table>
+</td><td width=20></td><td><table border="1" class="docutils">
+<colgroup>
+<col width="8%" />
+<col width="16%" />
+<col width="49%" />
+<col width="11%" />
+<col width="16%" />
+</colgroup>
+<thead valign="bottom">
+<tr><th class="head" colspan="5">table <em>comments</em></th>
+</tr>
+<tr><th class="head">id</th>
+<th class="head">author</th>
+<th class="head">contents</th>
+<th class="head">post</th>
+<th class="head">parent</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr><td>1</td>
+<td>1</td>
+<td>&#8220;a comment&#8221;</td>
+<td>1</td>
+<td>null</td>
+</tr>
+<tr><td>1</td>
+<td>2</td>
+<td>&#8220;a reply&#8221;</td>
+<td>null</td>
+<td>1</td>
+</tr>
+<tr><td>3</td>
+<td>1</td>
+<td>&#8220;different parent&#8221;</td>
+<td>null</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+</td></td><table><p>Now we can start querying the database.</p>
+</div>
+<div class="section" id="select-all-objects-in-database">
+<h2>select all objects in database<a class="headerlink" href="#select-all-objects-in-database" title="Permalink to this headline">¶</a></h2>
+<p>Let&#8217;s start with query that retrieves all records from the store:</p>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span><span class="nv">*</span><span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{*}''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{*}&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[</span>
+<span class="go">  {</span>
+<span class="go">    &quot;parent&quot;: &quot;@post1&quot;,</span>
+<span class="go">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;comment1&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;a comment&quot;,</span>
+<span class="go">    &quot;author&quot;: &quot;@user:2&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="go">    &quot;displayname&quot;: &quot;abbey aardvaark&quot;,</span>
+<span class="go">    &quot;email&quot;: [</span>
+<span class="go">      &quot;abbey@aardvaark.com&quot;,</span>
+<span class="go">      &quot;abbey_aardvaak@gmail.com&quot;</span>
+<span class="go">    ],</span>
+<span class="go">    &quot;id&quot;: &quot;user:1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;post&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;post1&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;a post&quot;,</span>
+<span class="go">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;parent&quot;: &quot;@comment1&quot;,</span>
+<span class="go">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;comment2&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;a reply&quot;,</span>
+<span class="go">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;parent&quot;: &quot;@comment4&quot;,</span>
+<span class="go">    &quot;type&quot;: &quot;comment&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;comment3&quot;,</span>
+<span class="go">    &quot;contents&quot;: &quot;different parent&quot;,</span>
+<span class="go">    &quot;author&quot;: &quot;@user:1&quot;</span>
+<span class="go">  },</span>
+<span class="go">  {</span>
+<span class="go">    &quot;type&quot;: &quot;user&quot;,</span>
+<span class="go">    &quot;displayname&quot;: &quot;billy billygoat&quot;,</span>
+<span class="go">    &quot;id&quot;: &quot;user:2&quot;</span>
+<span class="go">  }</span>
+<span class="go">]</span>
+</pre></div>
+</div>
+<p>This is roughly equivalent to the &#8220;SELECT * FROM table&#8221; in SQL except of course this just retrieves rows from one table, not the whole database. This points to one conceptual difference before JQL and SQL:  JQL has no notion of tables: queries apply to all objects in the database.</p>
+</div>
+<div class="section" id="select-particular-of-properties-from-the-database">
+<h2>select particular of properties from the database<a class="headerlink" href="#select-particular-of-properties-from-the-database" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-jsonql"><div class="highlight"><pre><span class="p">{</span> <span class="nv">foo</span><span class="p">,</span> <span class="nv">bar</span> <span class="p">}</span>
+</pre></div>
+</div>
+ <div class='example-plaintext' style='display:none'>
+ <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
+ <textarea rows='4' cols='60'>
+model1.query(
+  '''{ foo, bar }''')
+
+ </textarea></div><div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">model1</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+<span class="gp">... </span><span class="sd">&#39;&#39;&#39;{ foo, bar }&#39;&#39;&#39;</span><span class="p">)</span>
+<span class="go">[]</span>
+</pre></div>
+</div>
+<style>
+.example-plaintext { position:absolute; z-index: 2; background-color: lightgray;}
+.close-example-plaintext { float:right;
+  padding-right: 3px;
+  font-size: .83em;
+  line-height: 0.7em;
+  vertical-align: baseline;
+}
+.close-example-plaintext:hover { color: #CA7900; cursor: pointer; }
+.toolbar { background-color: lightgray; float:right;
+    border:1px solid;
+    padding: 1px;
+    text-decoration:underline;
+}
+.toolbar:hover { color: #CA7900; cursor: pointer; }
+</style>
+<script>
+$().ready(function(){
+  $('.example-plaintext ~ .highlight-python pre').prepend("<span class='toolbar'>Copy Code</span");
+  $('.toolbar').click(function() {
+    $(this).parents('.highlight-python').prev('.example-plaintext:last')
+      .slideDown('fast').find('textarea').focus();
+  });
+  $('.close-example-plaintext').click(function() {
+        $(this).parents('.example-plaintext').slideUp('fast').find('textarea').blur();
+  });
+});
+</script></div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="modindex.html" title="Global Module Index"
+             >modules</a> |</li>
+        <li><a href="index.html">Vesper</a> &raquo;</li> 
+      </ul>
+    </div>
+    <div class="footer">
+      &copy; Copyright 2009, the Vesper team (see AUTHORS).
+      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.5.
+    </div>
+  </body>
+</html>
