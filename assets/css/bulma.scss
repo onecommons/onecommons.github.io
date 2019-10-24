@@ -28,6 +28,7 @@ $family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier,
 $navbar-breakpoint: 800px;
 $body-background-color: $tan;
 $navbar-background-color: $tan;
+$navbar-box-shadow-size: 0;
 
 @import "bulma";
 @import "rouge-github";
@@ -41,6 +42,10 @@ $navbar-background-color: $tan;
   .hero {
     padding: 2rem;
   }
+}
+
+.concept > section, .redborder {
+  border-top: 1px solid $red;
 }
 
 .projects {
@@ -183,6 +188,10 @@ h1, h2, strong {
 
 .washed {
   background-color: $tan;
+}
+
+.darktan {
+  background-color: $darktan;
 }
 
 .lightblue {
