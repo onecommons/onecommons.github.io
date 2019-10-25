@@ -2,20 +2,20 @@
 comment: in git
 ---
 
-# GitErOp
+# Unfurl
 
 ## AWS SAAS Product Overview
 
-By subscribing to our SAAS service you can run your GitErOp scripts in an environment running hundreds of other services -- all created using freely available GitErOp so you can quickly test the integration of your services with the assurance that you can easily recreate those services in your own environment.
+By subscribing to our SAAS service you can run your Unfurl scripts in an environment running hundreds of other services -- all created using freely available Unfurl so you can quickly test the integration of your services with the assurance that you can easily recreate those services in your own environment.
 
-## What is GitErOp?
+## What is Unfurl?
 
-At its most ambitious, GitErOp aims to be a package manager for the cloud,
+At its most ambitious, Unfurl aims to be a package manager for the cloud,
 enabling you to easily deploy and integrate live services.
 
 More simply, it is tool that helps you use Git to record and deploy changes to your devops infrastructure.
 
-By using Git and GitErOp to deploy cloud infrastructure as reproducible building blocks we can use open source development techniques to manage and run live services.
+By using Git and Unfurl to deploy cloud infrastructure as reproducible building blocks we can use open source development techniques to manage and run live services.
 
 ## Old Intro
 
@@ -49,7 +49,7 @@ Giterop is a tool for building and maintaining an Kubernetes or Openshift cluste
 
 ## Component format
 
-MVP: giterop just entrypoint for openshift-ansible container
+MVP: unfurl just entrypoint for openshift-ansible container
 
 	[https://github.com/ansibleplaybookbundle/ansible-playbook-bundle/blob/master/docs/developers.md#apb-spec-file]() (roughly based on [https://github.com/openservicebrokerapi/servicebroker/blob/v2.13/profile.md#service-metadata]())
 
@@ -89,13 +89,13 @@ Some components can be installed multiple times with different parameters. There
 
 * Reconcile a manifest with cluster:
 
-`giterop --config=kube.config ./manifest.yaml`
+`unfurl --config=kube.config ./manifest.yaml`
 
 XXX Connection can be either via ssh or local kubectl/oc depending on component...
 
 * add a component to cluster named in manifest (commits local component changes and updates manifest):
 
-`giterop provision path/to/component ./manifests/clustername.yaml`
+`unfurl provision path/to/component ./manifests/clustername.yaml`
 
 If cluster is different from manifest, create new manifest?
 
