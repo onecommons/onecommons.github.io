@@ -3,7 +3,7 @@
 
 As the [ecosystem diagram](./ecosystem) illustrates, onecommons.org, the entity responsible for governance, is envisioned as a not-for-profit organization devoted to fulfilling the OneCommons' mission and vision that is run by an independent board elected by OneCommons' users.
 
-Its core operating principle is one of minimalism -- for it to have no more authority and influence than is necessary.
+Its core operating principle is one of minimalism and devolution -- for it to have no more authority and influence than is necessary.
 
 It is limited in its mandate and authority and is independent of the entities that receive material gain from building and running the platform. This design stems from the need for governance mechanisms that foster the core principles and defining characteristics of the platform (for example, and perhaps most notably, those that are resistant to capture by self-interested groups) without placing unnecessary constraints that inhibit its evolution and growth.
 
