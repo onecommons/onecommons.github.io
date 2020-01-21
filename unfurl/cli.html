@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
+    <title>Command line usage &#8212; Unfurl 0.0.1 documentation</title>
+
+    <link rel="stylesheet" href="_static/basic.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="_static/bootstrap-4.3.1-dist/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="_static/sphinxbootstrap4.css" type="text/css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/underscore.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <script type="text/javascript" src="_static/language_data.js"></script>
+    <script type="text/javascript" src="_static/bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="_static/sphinxbootstrap4.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Introduction" href="guide.html" />
+    <link rel="prev" title="Overview" href="README.html" /> 
+  </head><body>
+  <nav class="navbar navbar-expand-md  fixed-top navbar-dark bg-dark flex-wrap">
+    <button class="navbar-toggler ml-auto py-2" type="button" data-toggle="collapse" data-target="#exCollapsingNavbar2">
+      &#9776;
+    </button>
+      <div class="navbar-collapse collapse" id="exCollapsingNavbar2">
+           <a class="navbar-brand py-1" href="index.html">
+              <img class="logo" src="_static/unfurl_logo_light.svg" alt="Unfurl"/>
+          </a>
+          <ul class="navbar-nav mr-auto">
+          
+              <li class="nav-item dropdown d-none d-sm-block" id="navbar-pages">
+                  <a class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                  <ul class="dropdown-menu">
+                  <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#goals">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#features">Features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#installation">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#requirements">Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#developing">Developing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#running-unit-tests">Running unit tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#learn-more">Learn more</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command line usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#unfurl">unfurl</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-clone">clone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-deploy">deploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-git">git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-help">help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-init">init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-newinstance">newinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-plan">plan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-run">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-undeploy">undeploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-version">version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-vs">Unfurl vs. …</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#ansible">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#terraform">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#tosca-orchestrators-e-g-cloudify-ystia-orchestrator">TOSCA Orchestrators (e.g. Cloudify, Ystia Orchestrator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-concepts">Unfurl Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#from-the-tosca-specification">From the TOSCA Specification:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#unfurl-specific">Unfurl specific</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#processing-model">Processing Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#operations-and-tasks">Operations and tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Merge directive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html#expression-syntax">Expression syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html#module-unfurl">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.manifest">Manifest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.configurator">Configurators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.runtime">Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.util">Util</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">JSON Schema</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#manifest">Manifest</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id1">manifest</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changelog">Changelog</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id2">changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance-and-status-components">instance and status components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance">Instance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html##/definitions/instance">Instance</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#status">status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changes">changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#the-operational-state-of-the-instance">the operational state of the instance</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#generic-helper-types">Generic Helper Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                  </ul>
+              </li>
+          </ul>
+          <div class="dropdown-divider d-block d-sm-none mb-4"></div>
+             
+<form class="form-inline" action="search.html" method="get">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+      </div>
+
+      <!--<div class="row hidden-sm-up">
+          <div class="collapse navbar-toggleable-xs container" id="exCollapsingNavbar2">
+              <div class="container">
+             　　 <a class="navbar-brand" href="index.html">
+                      <img class="logo" src="_static/unfurl_logo_light.svg" alt="Unfurl"/>
+                  </a>
+              </div>
+              <ul class="nav navbar-nav">
+              </ul>
+              <div class="dropdown-divider"></div>
+              <div class="navbar-text">search<div>
+              
+<form class="form-inline" action="search.html" method="get">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+          </div>
+      </div>-->
+    </nav>
+  </div>
+
+    <div class="related d-flex justify-content-between bg-light flex-wrap" role="navigation" aria-label="related navigation">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Unfurl 0.0.1 documentation</a></li>
+            <li class="breadcrumb-item active">Command line usage</li>
+        </ol>
+       <div>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+               <a href="README.html" title="Previous Chapter: Overview" class="btn btn-primary" role="botton" accesskey="P">
+                   &laquo; Overview
+               </a>
+               <a href="guide.html" title="Next Chapter: Introduction" class="btn btn-primary" role="botton" accesskey="N">
+                   Introduction &raquo;
+               </a>
+           </div>
+       </div>
+    </div>
+
+  <div class="main container-fluid">
+    <div class="row"> 
+      <div class="sphinxsidebar d-none d-md-block">
+        <div class="sphinxsidebarwrapper">          
+            <h4>Table Of Contents</h4>
+            
+            
+              <div class="sidebartoctree">
+                <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#goals">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#features">Features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#installation">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#requirements">Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#developing">Developing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#running-unit-tests">Running unit tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#learn-more">Learn more</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command line usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#unfurl">unfurl</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-clone">clone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-deploy">deploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-git">git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-help">help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-init">init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-newinstance">newinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-plan">plan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-run">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-undeploy">undeploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-version">version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-vs">Unfurl vs. …</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#ansible">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#terraform">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#tosca-orchestrators-e-g-cloudify-ystia-orchestrator">TOSCA Orchestrators (e.g. Cloudify, Ystia Orchestrator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-concepts">Unfurl Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#from-the-tosca-specification">From the TOSCA Specification:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#unfurl-specific">Unfurl specific</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#processing-model">Processing Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#operations-and-tasks">Operations and tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Merge directive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html#expression-syntax">Expression syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html#module-unfurl">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.manifest">Manifest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.configurator">Configurators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.runtime">Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.util">Util</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">JSON Schema</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#manifest">Manifest</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id1">manifest</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changelog">Changelog</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id2">changelog</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance-and-status-components">instance and status components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance">Instance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html##/definitions/instance">Instance</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#status">status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changes">changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#the-operational-state-of-the-instance">the operational state of the instance</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#generic-helper-types">Generic Helper Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+              </div>
+            
+          
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="README.html"
+                        title="previous chapter">Overview</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="guide.html"
+                        title="next chapter">Introduction</a></p>
+<div id="searchbox" style="display: none">
+    <form class="form search" action="search.html" method="get">
+      <input type="text" name="q" class="form-control" placeholder="Search..." />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+
+<script type="text/javascript">$('#searchbox').show(0);</script>
+  <ul class="this-page-menu list-unstyled text-right">
+    <li><a href="_sources/cli.rst.txt"
+           rel="nofollow">Show Source</a></li>
+  </ul>
+        </div>
+      </div> 
+
+      <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="command-line-usage">
+<h1>Command line usage<a class="headerlink" href="#command-line-usage" title="Permalink to this headline">¶</a></h1>
+<div class="contents local topic" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#unfurl" id="id1">unfurl</a></p>
+<ul>
+<li><p><a class="reference internal" href="#unfurl-clone" id="id2">clone</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-deploy" id="id3">deploy</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-git" id="id4">git</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-help" id="id5">help</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-init" id="id6">init</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-newinstance" id="id7">newinstance</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-plan" id="id8">plan</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-run" id="id9">run</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-undeploy" id="id10">undeploy</a></p></li>
+<li><p><a class="reference internal" href="#unfurl-version" id="id11">version</a></p></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="unfurl">
+<h2><a class="toc-backref" href="#id1">unfurl</a><a class="headerlink" href="#unfurl" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl <span class="o">[</span>OPTIONS<span class="o">]</span> COMMAND <span class="o">[</span>ARGS<span class="o">]</span>...
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-home">
+<code class="sig-name descname">--home</code><code class="sig-prename descclassname"> &lt;home&gt;</code><a class="headerlink" href="#cmdoption-unfurl-home" title="Permalink to this definition">¶</a></dt>
+<dd><p>path to .unfurl home</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-v">
+<code class="sig-name descname">-v</code><code class="sig-prename descclassname"></code><code class="sig-prename descclassname">, </code><code class="sig-name descname">--verbose</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-v" title="Permalink to this definition">¶</a></dt>
+<dd><p>verbose mode (-vvv for more)</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-q">
+<code class="sig-name descname">-q</code><code class="sig-prename descclassname"></code><code class="sig-prename descclassname">, </code><code class="sig-name descname">--quiet</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-q" title="Permalink to this definition">¶</a></dt>
+<dd><p>Only output errors to the stdout</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-logfile">
+<code class="sig-name descname">--logfile</code><code class="sig-prename descclassname"> &lt;logfile&gt;</code><a class="headerlink" href="#cmdoption-unfurl-logfile" title="Permalink to this definition">¶</a></dt>
+<dd><p>Log file for messages during quiet operation</p>
+</dd></dl>
+
+<p class="rubric">Environment variables</p>
+<span class="target" id="unfurl-home-unfurl-home"></span><dl class="envvar">
+<dt>
+<code class="sig-name descname">UNFURL_HOME</code></dt>
+<dd><blockquote>
+<div><p>Provide a default for <a class="reference internal" href="#cmdoption-unfurl-home"><code class="xref std std-option docutils literal notranslate"><span class="pre">--home</span></code></a></p>
+</div></blockquote>
+</dd></dl>
+
+<div class="section" id="unfurl-clone">
+<h3><a class="toc-backref" href="#id2">clone</a><a class="headerlink" href="#unfurl-clone" title="Permalink to this headline">¶</a></h3>
+<p>Create a new project by cloning the given specification repository and creating a new instance repository.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl clone <span class="o">[</span>OPTIONS<span class="o">]</span> SPEC_REPO_DIR NEW_PROJECT_DIR
+</pre></div>
+</div>
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-clone-arg-spec-repo-dir">
+<code class="sig-name descname">SPEC_REPO_DIR</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-clone-arg-spec-repo-dir" title="Permalink to this definition">¶</a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-clone-arg-new-project-dir">
+<code class="sig-name descname">NEW_PROJECT_DIR</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-clone-arg-new-project-dir" title="Permalink to this definition">¶</a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-deploy">
+<h3><a class="toc-backref" href="#id3">deploy</a><a class="headerlink" href="#unfurl-deploy" title="Permalink to this headline">¶</a></h3>
+<p>Deploy the given manifest</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl deploy <span class="o">[</span>OPTIONS<span class="o">]</span> <span class="o">[</span>MANIFEST<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-instance">
+<code class="sig-name descname">--instance</code><code class="sig-prename descclassname"> &lt;instance&gt;</code><a class="headerlink" href="#cmdoption-unfurl-deploy-instance" title="Permalink to this definition">¶</a></dt>
+<dd><p>instance name to target</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-template">
+<code class="sig-name descname">--template</code><code class="sig-prename descclassname"> &lt;template&gt;</code><a class="headerlink" href="#cmdoption-unfurl-deploy-template" title="Permalink to this definition">¶</a></dt>
+<dd><p>TOSCA template to target</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-prune">
+<code class="sig-name descname">--prune</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-deploy-prune" title="Permalink to this definition">¶</a></dt>
+<dd><p>delete instances that are no longer used</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-all">
+<code class="sig-name descname">--all</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-deploy-all" title="Permalink to this definition">¶</a></dt>
+<dd><p>(re)run all configurations</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-upgrade">
+<code class="sig-name descname">--upgrade</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-deploy-upgrade" title="Permalink to this definition">¶</a></dt>
+<dd><p>run configurations with major version changes or whose spec has changed</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-repair">
+<code class="sig-name descname">--repair</code><code class="sig-prename descclassname"> &lt;repair&gt;</code><a class="headerlink" href="#cmdoption-unfurl-deploy-repair" title="Permalink to this definition">¶</a></dt>
+<dd><p>re-run configurations that are in an error or degraded state</p>
+<dl class="field-list simple">
+<dt class="field-odd">Options</dt>
+<dd class="field-odd"><p>error|degraded|missing|none</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-update">
+<code class="sig-name descname">--update</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-deploy-update" title="Permalink to this definition">¶</a></dt>
+<dd><p>run configurations that whose spec has changed but don’t require a major version change</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-add">
+<code class="sig-name descname">--add</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-deploy-add" title="Permalink to this definition">¶</a></dt>
+<dd><p>run newly added configurations</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-jobexitcode">
+<code class="sig-name descname">--jobexitcode</code><code class="sig-prename descclassname"> &lt;jobexitcode&gt;</code><a class="headerlink" href="#cmdoption-unfurl-deploy-jobexitcode" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set exit code to 1 if job status is not ok.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Options</dt>
+<dd class="field-odd"><p>error|degraded|never</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-commit">
+<code class="sig-name descname">--commit</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-deploy-commit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Commit modified files to the instance repository. (Default: True)</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-dryrun">
+<code class="sig-name descname">--dryrun</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-deploy-dryrun" title="Permalink to this definition">¶</a></dt>
+<dd><p>Do not modify anything, just do a dry run.</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-deploy-arg-manifest">
+<code class="sig-name descname">MANIFEST</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-deploy-arg-manifest" title="Permalink to this definition">¶</a></dt>
+<dd><p>Optional argument</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-git">
+<h3><a class="toc-backref" href="#id4">git</a><a class="headerlink" href="#unfurl-git" title="Permalink to this headline">¶</a></h3>
+<p>unfurl git –dir=/path/to/start [gitoptions] [gitcmd] [gitcmdoptions]: Runs command on each project repository.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl git <span class="o">[</span>OPTIONS<span class="o">]</span> <span class="o">[</span>GITARGS<span class="o">]</span>...
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-git-dir">
+<code class="sig-name descname">--dir</code><code class="sig-prename descclassname"> &lt;dir&gt;</code><a class="headerlink" href="#cmdoption-unfurl-git-dir" title="Permalink to this definition">¶</a></dt>
+<dd><p>path to spec repository</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-git-arg-gitargs">
+<code class="sig-name descname">GITARGS</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-git-arg-gitargs" title="Permalink to this definition">¶</a></dt>
+<dd><p>Optional argument(s)</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-help">
+<h3><a class="toc-backref" href="#id5">help</a><a class="headerlink" href="#unfurl-help" title="Permalink to this headline">¶</a></h3>
+<p>Get help on a command</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl <span class="nb">help</span> <span class="o">[</span>OPTIONS<span class="o">]</span> <span class="o">[</span>CMD<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-help-arg-cmd">
+<code class="sig-name descname">CMD</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-help-arg-cmd" title="Permalink to this definition">¶</a></dt>
+<dd><p>Optional argument</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-init">
+<h3><a class="toc-backref" href="#id6">init</a><a class="headerlink" href="#unfurl-init" title="Permalink to this headline">¶</a></h3>
+<p>unfurl init [project] # creates a unfurl project with new spec and instance repos</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl init <span class="o">[</span>OPTIONS<span class="o">]</span> <span class="o">[</span>PROJECTDIR<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-init-mono">
+<code class="sig-name descname">--mono</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-init-mono" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a one repository for both spec and instances.</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-init-existing">
+<code class="sig-name descname">--existing</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-init-existing" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add project to nearest existing repository.</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-init-arg-projectdir">
+<code class="sig-name descname">PROJECTDIR</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-init-arg-projectdir" title="Permalink to this definition">¶</a></dt>
+<dd><p>Optional argument</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-newinstance">
+<h3><a class="toc-backref" href="#id7">newinstance</a><a class="headerlink" href="#unfurl-newinstance" title="Permalink to this headline">¶</a></h3>
+<p>Creates a new instance repository for the given specification repository.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl newinstance <span class="o">[</span>OPTIONS<span class="o">]</span> SPEC_REPO_DIR NEW_INSTANCE_DIR
+</pre></div>
+</div>
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-newinstance-arg-spec-repo-dir">
+<code class="sig-name descname">SPEC_REPO_DIR</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-newinstance-arg-spec-repo-dir" title="Permalink to this definition">¶</a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-newinstance-arg-new-instance-dir">
+<code class="sig-name descname">NEW_INSTANCE_DIR</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-newinstance-arg-new-instance-dir" title="Permalink to this definition">¶</a></dt>
+<dd><p>Required argument</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-plan">
+<h3><a class="toc-backref" href="#id8">plan</a><a class="headerlink" href="#unfurl-plan" title="Permalink to this headline">¶</a></h3>
+<p>Print the given deployment plan</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl plan <span class="o">[</span>OPTIONS<span class="o">]</span> <span class="o">[</span>MANIFEST<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-instance">
+<code class="sig-name descname">--instance</code><code class="sig-prename descclassname"> &lt;instance&gt;</code><a class="headerlink" href="#cmdoption-unfurl-plan-instance" title="Permalink to this definition">¶</a></dt>
+<dd><p>instance name to target</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-template">
+<code class="sig-name descname">--template</code><code class="sig-prename descclassname"> &lt;template&gt;</code><a class="headerlink" href="#cmdoption-unfurl-plan-template" title="Permalink to this definition">¶</a></dt>
+<dd><p>TOSCA template to target</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-prune">
+<code class="sig-name descname">--prune</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-plan-prune" title="Permalink to this definition">¶</a></dt>
+<dd><p>delete instances that are no longer used</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-all">
+<code class="sig-name descname">--all</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-plan-all" title="Permalink to this definition">¶</a></dt>
+<dd><p>(re)run all configurations</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-upgrade">
+<code class="sig-name descname">--upgrade</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-plan-upgrade" title="Permalink to this definition">¶</a></dt>
+<dd><p>run configurations with major version changes or whose spec has changed</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-repair">
+<code class="sig-name descname">--repair</code><code class="sig-prename descclassname"> &lt;repair&gt;</code><a class="headerlink" href="#cmdoption-unfurl-plan-repair" title="Permalink to this definition">¶</a></dt>
+<dd><p>re-run configurations that are in an error or degraded state</p>
+<dl class="field-list simple">
+<dt class="field-odd">Options</dt>
+<dd class="field-odd"><p>error|degraded|missing|none</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-update">
+<code class="sig-name descname">--update</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-plan-update" title="Permalink to this definition">¶</a></dt>
+<dd><p>run configurations that whose spec has changed but don’t require a major version change</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-add">
+<code class="sig-name descname">--add</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-plan-add" title="Permalink to this definition">¶</a></dt>
+<dd><p>run newly added configurations</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-query">
+<code class="sig-name descname">--query</code><code class="sig-prename descclassname"> &lt;query&gt;</code><a class="headerlink" href="#cmdoption-unfurl-plan-query" title="Permalink to this definition">¶</a></dt>
+<dd><p>Run the given expression</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-trace">
+<code class="sig-name descname">--trace</code><code class="sig-prename descclassname"> &lt;trace&gt;</code><a class="headerlink" href="#cmdoption-unfurl-plan-trace" title="Permalink to this definition">¶</a></dt>
+<dd><p>set the query’s trace level</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-workflow">
+<code class="sig-name descname">--workflow</code><code class="sig-prename descclassname"> &lt;workflow&gt;</code><a class="headerlink" href="#cmdoption-unfurl-plan-workflow" title="Permalink to this definition">¶</a></dt>
+<dd><p>plan workflow (default: deploy)</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-plan-arg-manifest">
+<code class="sig-name descname">MANIFEST</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-plan-arg-manifest" title="Permalink to this definition">¶</a></dt>
+<dd><p>Optional argument</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-run">
+<h3><a class="toc-backref" href="#id9">run</a><a class="headerlink" href="#unfurl-run" title="Permalink to this headline">¶</a></h3>
+<p>Run an ad-hoc command in the context of the given manifest.
+Use “–” to separate the given command line, for example:</p>
+<p>&gt; unfurl run – echo ‘hello!’</p>
+<p>If –host or –module is set, the ansible configurator will be used. e.g.:</p>
+<p>&gt; unfurl run –host=example.com – echo ‘hello!’</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl run <span class="o">[</span>OPTIONS<span class="o">]</span> <span class="o">[</span>CMDLINE<span class="o">]</span>...
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-run-manifest">
+<code class="sig-name descname">--manifest</code><code class="sig-prename descclassname"> &lt;manifest&gt;</code><a class="headerlink" href="#cmdoption-unfurl-run-manifest" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-run-jobexitcode">
+<code class="sig-name descname">--jobexitcode</code><code class="sig-prename descclassname"> &lt;jobexitcode&gt;</code><a class="headerlink" href="#cmdoption-unfurl-run-jobexitcode" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set exit code to 1 if job status is not ok.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Options</dt>
+<dd class="field-odd"><p>error|degraded|never</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-run-commit">
+<code class="sig-name descname">--commit</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-run-commit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Commit modified files to the instance repository. (Default: True)</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-run-dryrun">
+<code class="sig-name descname">--dryrun</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-run-dryrun" title="Permalink to this definition">¶</a></dt>
+<dd><p>Do not modify anything, just do a dry run.</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-run-instance">
+<code class="sig-name descname">--instance</code><code class="sig-prename descclassname"> &lt;instance&gt;</code><a class="headerlink" href="#cmdoption-unfurl-run-instance" title="Permalink to this definition">¶</a></dt>
+<dd><p>instance name to target</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-run-template">
+<code class="sig-name descname">--template</code><code class="sig-prename descclassname"> &lt;template&gt;</code><a class="headerlink" href="#cmdoption-unfurl-run-template" title="Permalink to this definition">¶</a></dt>
+<dd><p>TOSCA template to target</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-run-host">
+<code class="sig-name descname">--host</code><code class="sig-prename descclassname"> &lt;host&gt;</code><a class="headerlink" href="#cmdoption-unfurl-run-host" title="Permalink to this definition">¶</a></dt>
+<dd><p>host to run the command on</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-run-m">
+<code class="sig-name descname">-m</code><code class="sig-prename descclassname"></code><code class="sig-prename descclassname">, </code><code class="sig-name descname">--module</code><code class="sig-prename descclassname"> &lt;module&gt;</code><a class="headerlink" href="#cmdoption-unfurl-run-m" title="Permalink to this definition">¶</a></dt>
+<dd><p>ansible module to run (default: command)</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-run-arg-cmdline">
+<code class="sig-name descname">CMDLINE</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-run-arg-cmdline" title="Permalink to this definition">¶</a></dt>
+<dd><p>Optional argument(s)</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-undeploy">
+<h3><a class="toc-backref" href="#id10">undeploy</a><a class="headerlink" href="#unfurl-undeploy" title="Permalink to this headline">¶</a></h3>
+<p>Destroy what was deployed.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl undeploy <span class="o">[</span>OPTIONS<span class="o">]</span> <span class="o">[</span>MANIFEST<span class="o">]</span>
+</pre></div>
+</div>
+<p class="rubric">Options</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-undeploy-instance">
+<code class="sig-name descname">--instance</code><code class="sig-prename descclassname"> &lt;instance&gt;</code><a class="headerlink" href="#cmdoption-unfurl-undeploy-instance" title="Permalink to this definition">¶</a></dt>
+<dd><p>instance name to target</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-undeploy-template">
+<code class="sig-name descname">--template</code><code class="sig-prename descclassname"> &lt;template&gt;</code><a class="headerlink" href="#cmdoption-unfurl-undeploy-template" title="Permalink to this definition">¶</a></dt>
+<dd><p>TOSCA template to target</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-undeploy-jobexitcode">
+<code class="sig-name descname">--jobexitcode</code><code class="sig-prename descclassname"> &lt;jobexitcode&gt;</code><a class="headerlink" href="#cmdoption-unfurl-undeploy-jobexitcode" title="Permalink to this definition">¶</a></dt>
+<dd><p>Set exit code to 1 if job status is not ok.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Options</dt>
+<dd class="field-odd"><p>error|degraded|never</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-undeploy-commit">
+<code class="sig-name descname">--commit</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-undeploy-commit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Commit modified files to the instance repository. (Default: True)</p>
+</dd></dl>
+
+<dl class="option">
+<dt id="cmdoption-unfurl-undeploy-dryrun">
+<code class="sig-name descname">--dryrun</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-undeploy-dryrun" title="Permalink to this definition">¶</a></dt>
+<dd><p>Do not modify anything, just do a dry run.</p>
+</dd></dl>
+
+<p class="rubric">Arguments</p>
+<dl class="option">
+<dt id="cmdoption-unfurl-undeploy-arg-manifest">
+<code class="sig-name descname">MANIFEST</code><code class="sig-prename descclassname"></code><a class="headerlink" href="#cmdoption-unfurl-undeploy-arg-manifest" title="Permalink to this definition">¶</a></dt>
+<dd><p>Optional argument</p>
+</dd></dl>
+
+</div>
+<div class="section" id="unfurl-version">
+<h3><a class="toc-backref" href="#id11">version</a><a class="headerlink" href="#unfurl-version" title="Permalink to this headline">¶</a></h3>
+<p>Print the current version</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>unfurl version <span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="clearer"></div>
+      </div>
+    </div>
+<footer class="footer d-flex justify-content-between flex-wrap">
+    <div class="copyright">
+        <div>&copy; Copyright 2019, Adam Souzis.</div>
+      <div>Generated by <a href="http://sphinx.pocoo.org/">Sphinx</a> 2.3.1 using <a href="https://github.com/myyasuda/sphinxbootstrap4theme">sphinxbootstrap4theme</a> 0.6.0.</div>
+    </div>
+    <div>
+        <a href="#" class="btn btn-primary btn-sm" role="botton">Back to top</a>
+    </div>
+</footer>
+  </body>
+</html>

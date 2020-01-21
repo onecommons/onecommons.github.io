@@ -14,3 +14,4 @@ google_analytics: UA-139138613-1
 include:
 - _sources
 - _static
+- _images
