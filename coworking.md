@@ -16,7 +16,7 @@ The office is conveniently located two blocks from the 24th Street Bart station,
 
 🧛 24/7 access
 
-📶 WIFI
+📶 WiFi
 
 🍴 Shared kitchen and communal dining area
 
@@ -33,6 +33,8 @@ The office is conveniently located two blocks from the 24th Street Bart station,
 🖨 ️Free use of printer / scanner/ copier/ fax
 
 💺 Desks, chairs and monitors provided (or you can bring your own)
+
+📭 Mail and package service
 
 🐶 Dog Friendly
 
