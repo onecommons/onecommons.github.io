@@ -51,7 +51,7 @@ San Francisco, CA 94110</a>
 
 <div class="columns">
   <div class="column"><img src='images/cw/lobby.jpeg'/></div>
-  <div class="column"><img src='images/cw/reception.jpeg'/></div>
+  <div class="column"><img src='images/cw/front.jpeg'/></div>
 </div>
 <div class="columns">
   <div class="column"><img src='images/cw/desk.jpeg'/></div>
