@@ -61,4 +61,4 @@ Arguments after `--` are passed to the test runner, e.g. to run an individual te
 
 ## Learn more
 
-Check out the rest of Unfurl's documentation [here](https://www.onecommons.org/unfurl/) 
+Check out the rest of Unfurl's documentation [here](https://www.onecommons.org/unfurl/guide.html) 

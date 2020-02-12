@@ -8,23 +8,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     
-    <title>Merge directive &#8212; Unfurl 0.0.1 documentation</title>
+    <title>Python API &#8212; Unfurl 0.0.1 documentation</title>
 
     <link rel="stylesheet" href="_static/basic.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <link rel="stylesheet" href="_static/bootstrap-4.3.1-dist/css/bootstrap.min.css" type="text/css" />
     <link rel="stylesheet" href="_static/sphinxbootstrap4.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-    <script type="text/javascript" src="_static/jquery.js"></script>
-    <script type="text/javascript" src="_static/underscore.js"></script>
-    <script type="text/javascript" src="_static/doctools.js"></script>
-    <script type="text/javascript" src="_static/language_data.js"></script>
-    <script type="text/javascript" src="_static/bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="_static/sphinxbootstrap4.js"></script>
+    <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="_static/bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
+    <script src="_static/sphinxbootstrap4.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="JSON Schema" href="jsonschema.html" />
-    <link rel="prev" title="Introduction" href="guide.html" /> 
+    <link rel="prev" title="Configuration Files" href="jsonschema.html" /> 
   </head><body>
   <nav class="navbar navbar-expand-md  fixed-top navbar-dark bg-dark flex-wrap">
     <button class="navbar-toggler ml-auto py-2" type="button" data-toggle="collapse" data-target="#exCollapsingNavbar2">
@@ -87,42 +86,79 @@
 <li class="toctree-l2"><a class="reference internal" href="guide.html#operations-and-tasks">Operations and tasks</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Merge directive</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#expression-syntax">Expression syntax</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#module-unfurl">Python API</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#imports">Imports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#yaml-pre-processing-with-merge-directives">YAML pre-processing with merge directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#restoring-merge-directives">Restoring merge directives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#eval-expressions">Eval expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#expression-syntax">Expression Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#function-syntax">Function Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#semantics">Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#special-keys">Special keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">Configuration Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#files">Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#manifest-yaml">manifest.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id1">manifest.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changelog-yaml">changelog.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id2">changelog.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#unfurl-yaml">unfurl.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id3">unfurl.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#sections">Sections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#instance">Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#status">Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#job-record">Job Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#task-record">Task Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#implementation-definition">implementation definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#state">state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#changeid">changeId</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#timestamp">Timestamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#generic-version-identifier">Generic Version Identifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#reusable-helper-definitions">Reusable helper definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#instances">instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#attributes">attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#atomic">atomic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#schema">schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Python API</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.manifest">Manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.configurator">Configurators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.runtime">Runtime</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.job">Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.plan">Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.localenv">Localenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.init">Init</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.util">Util</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">JSON Schema</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#manifest">Manifest</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id1">manifest</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changelog">Changelog</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id2">changelog</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance-and-status-components">instance and status components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance">Instance</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html##/definitions/instance">Instance</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#status">status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changes">changes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#the-operational-state-of-the-instance">the operational state of the instance</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#generic-helper-types">Generic Helper Types</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -164,15 +200,12 @@
     <div class="related d-flex justify-content-between bg-light flex-wrap" role="navigation" aria-label="related navigation">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="index.html">Unfurl 0.0.1 documentation</a></li>
-            <li class="breadcrumb-item active">Merge directive</li>
+            <li class="breadcrumb-item active">Python API</li>
         </ol>
        <div>
           <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-               <a href="guide.html" title="Previous Chapter: Introduction" class="btn btn-primary" role="botton" accesskey="P">
-                   &laquo; Introduction
-               </a>
-               <a href="jsonschema.html" title="Next Chapter: JSON Schema" class="btn btn-primary" role="botton" accesskey="N">
-                   JSON Schema &raquo;
+               <a href="jsonschema.html" title="Previous Chapter: Configuration Files" class="btn btn-primary" role="botton" accesskey="P">
+                   &laquo; Configuration Files
                </a>
            </div>
        </div>
@@ -234,42 +267,79 @@
 <li class="toctree-l2"><a class="reference internal" href="guide.html#operations-and-tasks">Operations and tasks</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Merge directive</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#expression-syntax">Expression syntax</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#module-unfurl">Python API</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#imports">Imports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#yaml-pre-processing-with-merge-directives">YAML pre-processing with merge directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#restoring-merge-directives">Restoring merge directives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#eval-expressions">Eval expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#expression-syntax">Expression Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#function-syntax">Function Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#semantics">Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#special-keys">Special keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">Configuration Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#files">Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#manifest-yaml">manifest.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id1">manifest.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changelog-yaml">changelog.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id2">changelog.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#unfurl-yaml">unfurl.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id3">unfurl.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#sections">Sections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#instance">Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#status">Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#job-record">Job Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#task-record">Task Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#implementation-definition">implementation definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#state">state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#changeid">changeId</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#timestamp">Timestamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#generic-version-identifier">Generic Version Identifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#reusable-helper-definitions">Reusable helper definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#instances">instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#attributes">attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#atomic">atomic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#schema">schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Python API</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.manifest">Manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.configurator">Configurators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.runtime">Runtime</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.job">Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.plan">Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.localenv">Localenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-unfurl.init">Init</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#module-unfurl.util">Util</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">JSON Schema</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#manifest">Manifest</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id1">manifest</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changelog">Changelog</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id2">changelog</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance-and-status-components">instance and status components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance">Instance</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html##/definitions/instance">Instance</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#status">status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changes">changes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#the-operational-state-of-the-instance">the operational state of the instance</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#generic-helper-types">Generic Helper Types</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -278,11 +348,8 @@
             
           
   <h4>Previous topic</h4>
-  <p class="topless"><a href="guide.html"
-                        title="previous chapter">Introduction</a></p>
-  <h4>Next topic</h4>
   <p class="topless"><a href="jsonschema.html"
-                        title="next chapter">JSON Schema</a></p>
+                        title="previous chapter">Configuration Files</a></p>
 <div id="searchbox" style="display: none">
     <form class="form search" action="search.html" method="get">
       <input type="text" name="q" class="form-control" placeholder="Search..." />
@@ -304,38 +371,29 @@
         <div class="bodywrapper">
           <div class="body">
             
-  <div class="section" id="merge-directive">
-<h1>Merge directive<a class="headerlink" href="#merge-directive" title="Permalink to this headline">¶</a></h1>
-<pre>
-<strong id="grammar-token-key">key          </strong> ::=  &quot;+&quot;[&quot;?&quot;][&quot;include&quot;][anchor][relative_path][absolute_path]
-<strong id="grammar-token-anchor">anchor       </strong> ::=  &quot;*&quot;[PCHAR]*[PCHAR except &quot;.&quot;]
-<strong id="grammar-token-relative-path">relative_path</strong> ::=  &quot;.&quot;+
-<strong id="grammar-token-absolute-path">absolute_path</strong> ::=  [&quot;/&quot; PCHAR*]+
-<strong id="grammar-token-pchar">PCHAR        </strong> ::=  any printable character except &quot;/&quot;
-</pre>
+  <div class="section" id="python-api">
+<h1><a class="toc-backref" href="#id1">Python API</a><a class="headerlink" href="#python-api" title="Permalink to this headline">¶</a></h1>
+<div class="contents topic" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#python-api" id="id1">Python API</a></p>
+<ul>
+<li><p><a class="reference internal" href="#module-unfurl.manifest" id="id2">Manifest</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.configurator" id="id3">Configurators</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.runtime" id="id4">Runtime</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.eval" id="id5">Eval</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.support" id="id6">Support</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.job" id="id7">Job</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.plan" id="id8">Plan</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.localenv" id="id9">Localenv</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.init" id="id10">Init</a></p></li>
+<li><p><a class="reference internal" href="#module-unfurl.util" id="id11">Util</a></p></li>
+</ul>
+</li>
+</ul>
 </div>
-<div class="section" id="expression-syntax">
-<h1>Expression syntax<a class="headerlink" href="#expression-syntax" title="Permalink to this headline">¶</a></h1>
-<pre>
-<strong id="grammar-token-expr">expr   </strong> ::=  segment? (&quot;::&quot; segment)*
-<strong id="grammar-token-segment">segment</strong> ::=  [key] (&quot;[&quot; filter &quot;]&quot;)* [&quot;?&quot;]
-<strong id="id1">key    </strong> ::=  name | integer | var | &quot;*&quot;
-<strong id="grammar-token-filter">filter </strong> ::=  ['!'] [expr] [(&quot;!=&quot; | &quot;=&quot;) test]
-<strong id="grammar-token-test">test   </strong> ::=  var | ([^$[]:?])+
-<strong id="grammar-token-var">var    </strong> ::=  &quot;$&quot; name
-</pre>
-</div>
-<div class="section" id="module-unfurl">
-<span id="python-api"></span><h1>Python API<a class="headerlink" href="#module-unfurl" title="Permalink to this headline">¶</a></h1>
-<p>The basic operation of Unfurl is to apply the specified configuration to a resource
-and record the results.</p>
-<p>A manifest can contain a reproducible history of changes to a resource.
-This history is stored in the resource definition so it doesn’t
-rely on git history for this. In fact a git repository isn’t required at all.
-But the intent is for commits in a git repo to correspond to reproducible configuration state of the system.
-The git repo is also used to record or archive exact versions of each configurators applied.</p>
 <div class="section" id="module-unfurl.manifest">
-<span id="manifest"></span><h2>Manifest<a class="headerlink" href="#module-unfurl.manifest" title="Permalink to this headline">¶</a></h2>
+<span id="manifest"></span><h2><a class="toc-backref" href="#id2">Manifest</a><a class="headerlink" href="#module-unfurl.manifest" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="unfurl.manifest.Manifest">
 <em class="property">class </em><code class="sig-prename descclassname">unfurl.manifest.</code><code class="sig-name descname">Manifest</code><span class="sig-paren">(</span><em class="sig-param">spec</em>, <em class="sig-param">path</em>, <em class="sig-param">localEnv=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.manifest.Manifest" title="Permalink to this definition">¶</a></dt>
@@ -373,151 +431,7 @@ Returns (url or fullpath, parsed yaml)</p>
 <em class="property">class </em><code class="sig-prename descclassname">unfurl.manifest.</code><code class="sig-name descname">SnapShotManifest</code><span class="sig-paren">(</span><em class="sig-param">manifest</em>, <em class="sig-param">commitId</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.manifest.SnapShotManifest" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<span class="target" id="module-unfurl.yamlmanifest"></span><p>Loads and saves a Unfurl manifest with the following format:</p>
-<div class="highlight-YAML notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">VERSION</span>
-<span class="nt">kind</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">Manifest</span>
-<span class="nt">imports</span><span class="p">:</span>
-  <span class="nt">name</span><span class="p">:</span> <span class="c1"># manifest to represent as a resource</span>
-    <span class="nt">file</span><span class="p">:</span> <span class="c1"># if is missing, manifest must declared in local config</span>
-    <span class="nt">repository</span><span class="p">:</span>
-    <span class="nt">resource</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">name</span> <span class="c1"># default is root</span>
-    <span class="nt">attributes</span><span class="p">:</span> <span class="c1"># queries into manifest</span>
-    <span class="nt">properties</span><span class="p">:</span> <span class="c1"># expected JSON schema for attributes</span>
-  <span class="c1"># local and secret are special cases that must be defined in the local config</span>
-  <span class="nt">local</span><span class="p">:</span>
-   <span class="nt">properties</span><span class="p">:</span>
-     <span class="nt">name1</span><span class="p">:</span>
-       <span class="nt">type</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">string</span>
-       <span class="l l-Scalar l-Scalar-Plain">default</span>
-   <span class="nt">required</span><span class="p">:</span>
-  <span class="nt">secret</span><span class="p">:</span>
-   <span class="nt">properties</span><span class="p">:</span>
-     <span class="nt">name1</span><span class="p">:</span>
-       <span class="nt">type</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">string</span>
-       <span class="l l-Scalar l-Scalar-Plain">default</span>
-     <span class="c1"># save-digest: true</span>
-     <span class="c1"># prompt: true</span>
-     <span class="c1"># readonly: true</span>
-   <span class="nt">required</span><span class="p">:</span>
-
-<span class="nt">spec</span><span class="p">:</span>
-  <span class="nt">service_template</span><span class="p">:</span>
-    <span class="c1"># &lt;tosca service template&gt;</span>
-  <span class="nt">inputs</span><span class="p">:</span>
-  <span class="nt">instances</span><span class="p">:</span>
-    <span class="nt">name</span><span class="p">:</span>
-      <span class="nt">template</span><span class="p">:</span>
-      <span class="nt">implementations</span><span class="p">:</span>
-        <span class="nt">action</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">implementationName</span>
-  <span class="nt">implementations</span><span class="p">:</span>
-    <span class="nt">name1</span><span class="p">:</span>
-      <span class="l l-Scalar l-Scalar-Plain">className</span>
-      <span class="l l-Scalar l-Scalar-Plain">version</span>
-      <span class="l l-Scalar l-Scalar-Plain">operation</span>
-      <span class="l l-Scalar l-Scalar-Plain">inputs</span><span class="p p-Indicator">:</span>
-<span class="nt">status</span><span class="p">:</span>
-  <span class="nt">topology</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">repo:topology_template:revision</span>
-  <span class="nt">inputs</span><span class="p">:</span>
-  <span class="nt">outputs</span><span class="p">:</span>
-  <span class="nt">readyState</span><span class="p">:</span> <span class="c1">#, etc.</span>
-  <span class="nt">instances</span><span class="p">:</span>
-    <span class="nt">name</span><span class="p">:</span> <span class="c1"># root resource is always named &quot;root&quot;</span>
-      <span class="nt">template</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">repo:templateName:revision</span>
-      <span class="nt">attributes</span><span class="p">:</span>
-        <span class="nt">.interfaces</span><span class="p">:</span>
-          <span class="nt">interfaceName</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">foo.bar.ClassName</span>
-      <span class="nt">capabilities</span><span class="p">:</span>
-        <span class="p p-Indicator">-</span> <span class="nt">name</span><span class="p">:</span>
-          <span class="nt">attributes</span><span class="p">:</span>
-          <span class="l l-Scalar l-Scalar-Plain">operatingStatus</span>
-          <span class="nt">lastChange</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">changeId</span>
-      <span class="nt">requirements</span><span class="p">:</span>
-       <span class="p p-Indicator">-</span> <span class="nt">name</span><span class="p">:</span>
-         <span class="l l-Scalar l-Scalar-Plain">operatingStatus</span>
-         <span class="l l-Scalar l-Scalar-Plain">lastChange</span>
-      <span class="nt">readyState</span><span class="p">:</span>
-        <span class="nt">effective</span><span class="p">:</span>
-        <span class="nt">local</span><span class="p">:</span>
-        <span class="nt">lastConfigChange</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">changeId</span>
-        <span class="nt">lastStateChange</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">changeId</span>
-      <span class="l l-Scalar l-Scalar-Plain">priority</span>
-    <span class="nt">resources</span><span class="p">:</span>
-      <span class="nt">child1</span><span class="p">:</span>
-        <span class="c1"># ...</span>
-<span class="l l-Scalar l-Scalar-Plain">repositories</span>
-<span class="nt">changeLog</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">changes.yaml</span>
-<span class="nt">latestChanges</span><span class="p">:</span>
-  <span class="nt">jobId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">1</span>
-  <span class="nt">startCommit</span><span class="p">:</span> <span class="s">&#39;&#39;</span>
-  <span class="nt">startTime</span><span class="p">:</span>
-  <span class="nt">specDigest</span><span class="p">:</span>
-  <span class="nt">lastChangeId</span><span class="p">:</span>
-  <span class="nt">readyState</span><span class="p">:</span>
-    <span class="nt">effective</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">error</span>
-    <span class="nt">local</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">ok</span>
-
-<span class="c1"># in changes.yaml:</span>
-<span class="nt">changes</span><span class="p">:</span>
-  <span class="p p-Indicator">-</span> <span class="nt">jobId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">1</span>
-    <span class="nt">startCommit</span><span class="p">:</span>
-    <span class="nt">endCommit</span><span class="p">:</span> <span class="s">&#39;&#39;</span>
-    <span class="nt">startTime</span><span class="p">:</span>
-    <span class="nt">specDigest</span><span class="p">:</span>
-    <span class="nt">tasksRun</span><span class="p">:</span>
-    <span class="nt">readyState</span><span class="p">:</span>
-      <span class="nt">effective</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">error</span>
-      <span class="nt">local</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">ok</span>
-  <span class="p p-Indicator">-</span> <span class="nt">changeId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">2</span>
-    <span class="l l-Scalar l-Scalar-Plain">startTime</span>
-    <span class="nt">parentId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">1</span> <span class="c1"># allows execution plan order to be reconstructed</span>
-    <span class="l l-Scalar l-Scalar-Plain">previousId</span> <span class="c1"># XXX last time this configuration ran</span>
-    <span class="l l-Scalar l-Scalar-Plain">target</span>
-    <span class="l l-Scalar l-Scalar-Plain">readyState</span>
-    <span class="l l-Scalar l-Scalar-Plain">priority</span>
-    <span class="l l-Scalar l-Scalar-Plain">resource</span>
-    <span class="l l-Scalar l-Scalar-Plain">config</span>
-    <span class="l l-Scalar l-Scalar-Plain">action</span>
-    <span class="nt">implementation</span><span class="p">:</span>
-      <span class="nt">type</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">resource | artifact | class</span>
-      <span class="nt">key</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">repo:key#commitid | className:version</span>
-    <span class="l l-Scalar l-Scalar-Plain">inputs</span>
-    <span class="nt">dependencies</span><span class="p">:</span>
-      <span class="p p-Indicator">-</span> <span class="nt">ref</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">::resource1::key[~$val]</span>
-        <span class="nt">expected</span><span class="p">:</span> <span class="s">&quot;value&quot;</span>
-      <span class="p p-Indicator">-</span> <span class="nt">name</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">named1</span>
-        <span class="nt">ref</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">.configurations::foo[.operational]</span>
-        <span class="nt">required</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">true</span>
-        <span class="nt">schema</span><span class="p">:</span>
-          <span class="nt">type</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">array</span>
-    <span class="nt">changes</span><span class="p">:</span>
-      <span class="nt">resource1</span><span class="p">:</span>
-        <span class="nt">.added</span><span class="p">:</span> <span class="c1"># set if added resource</span>
-        <span class="nt">.status</span><span class="p">:</span> <span class="c1"># set when adding or removing</span>
-        <span class="nt">foo</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">bar</span>
-      <span class="nt">resource2</span><span class="p">:</span>
-        <span class="nt">.spec</span><span class="p">:</span>
-        <span class="nt">.status</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">notpresent</span>
-      <span class="nt">resource3/child1</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">+%delete</span>
-    <span class="nt">messages</span><span class="p">:</span> <span class="p p-Indicator">[]</span>
-</pre></div>
-</div>
-<dl class="class">
-<dt id="unfurl.yamlmanifest.Import">
-<em class="property">class </em><code class="sig-prename descclassname">unfurl.yamlmanifest.</code><code class="sig-name descname">Import</code><span class="sig-paren">(</span><em class="sig-param">resource</em>, <em class="sig-param">spec</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.yamlmanifest.Import" title="Permalink to this definition">¶</a></dt>
-<dd><dl class="method">
-<dt id="unfurl.yamlmanifest.Import.resource">
-<em class="property">property </em><code class="sig-name descname">resource</code><a class="headerlink" href="#unfurl.yamlmanifest.Import.resource" title="Permalink to this definition">¶</a></dt>
-<dd><p>Alias for field number 0</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="unfurl.yamlmanifest.Import.spec">
-<em class="property">property </em><code class="sig-name descname">spec</code><a class="headerlink" href="#unfurl.yamlmanifest.Import.spec" title="Permalink to this definition">¶</a></dt>
-<dd><p>Alias for field number 1</p>
-</dd></dl>
-
-</dd></dl>
-
+<span class="target" id="module-unfurl.yamlmanifest"></span><p>Loads and saves a Unfurl manifest with the following format</p>
 <dl class="class">
 <dt id="unfurl.yamlmanifest.YamlManifest">
 <em class="property">class </em><code class="sig-prename descclassname">unfurl.yamlmanifest.</code><code class="sig-name descname">YamlManifest</code><span class="sig-paren">(</span><em class="sig-param">manifest=None</em>, <em class="sig-param">path=None</em>, <em class="sig-param">validate=True</em>, <em class="sig-param">localEnv=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.yamlmanifest.YamlManifest" title="Permalink to this definition">¶</a></dt>
@@ -549,16 +463,17 @@ changes:</p>
 <dl class="method">
 <dt id="unfurl.yamlmanifest.YamlManifest.saveJobRecord">
 <code class="sig-name descname">saveJobRecord</code><span class="sig-paren">(</span><em class="sig-param">job</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.yamlmanifest.YamlManifest.saveJobRecord" title="Permalink to this definition">¶</a></dt>
-<dd><p>jobId: 1 # should be last that ran, instead of first?
-startCommit: ‘’ #commitId when job began
-startTime:
-specDigest:
-lastChangeId:
-readyState:</p>
-<blockquote>
-<div><p>effective: error
-local: ok</p>
-</div></blockquote>
+<dd><div class="highlight-YAML notranslate"><div class="highlight"><pre><span></span><span class="nt">jobId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">startCommit</span><span class="p">:</span> <span class="c1"># commit when job began</span>
+<span class="nt">startTime</span><span class="p">:</span>
+<span class="nt">workflow</span><span class="p">:</span>
+<span class="nt">options</span><span class="p">:</span> <span class="c1"># job options set by the user</span>
+<span class="nt">summary</span><span class="p">:</span>
+<span class="nt">specDigest</span><span class="p">:</span>
+<span class="nt">lastChangeId</span><span class="p">:</span> <span class="c1"># the changeid of the job&#39;s last task</span>
+<span class="nt">endCommit</span><span class="p">:</span>   <span class="c1"># commit updating status (only appears in changelog file)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </dd></dl>
@@ -566,13 +481,26 @@ local: ok</p>
 <dl class="function">
 <dt id="unfurl.yamlmanifest.saveTask">
 <code class="sig-prename descclassname">unfurl.yamlmanifest.</code><code class="sig-name descname">saveTask</code><span class="sig-paren">(</span><em class="sig-param">task</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.yamlmanifest.saveTask" title="Permalink to this definition">¶</a></dt>
-<dd><p>convert dictionary suitable for serializing as yaml
-or creating a Changeset.</p>
+<dd><dl class="simple">
+<dt>Convert dictionary suitable for serializing as yaml</dt><dd><p>or creating a Changeset.</p>
+</dd>
+</dl>
+<div class="highlight-YAML notranslate"><div class="highlight"><pre><span></span><span class="nt">changeId</span><span class="p">:</span>
+<span class="nt">parentId</span><span class="p">:</span>
+<span class="nt">target</span><span class="p">:</span>
+<span class="nt">implementation</span><span class="p">:</span>
+<span class="nt">inputs</span><span class="p">:</span>
+<span class="nt">changes</span><span class="p">:</span>
+<span class="nt">dependencies</span><span class="p">:</span>
+<span class="nt">messages</span><span class="p">:</span>
+<span class="nt">result</span><span class="p">:</span>  <span class="c1"># an object or &quot;skipped&quot;</span>
+</pre></div>
+</div>
 </dd></dl>
 
 </div>
 <div class="section" id="module-unfurl.configurator">
-<span id="configurators"></span><h2>Configurators<a class="headerlink" href="#module-unfurl.configurator" title="Permalink to this headline">¶</a></h2>
+<span id="configurators"></span><h2><a class="toc-backref" href="#id3">Configurators</a><a class="headerlink" href="#module-unfurl.configurator" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="unfurl.configurator.ConfiguratorResult">
 <em class="property">class </em><code class="sig-prename descclassname">unfurl.configurator.</code><code class="sig-name descname">ConfiguratorResult</code><span class="sig-paren">(</span><em class="sig-param">success</em>, <em class="sig-param">modified</em>, <em class="sig-param">status=None</em>, <em class="sig-param">configChanged=None</em>, <em class="sig-param">result=None</em>, <em class="sig-param">outputs=None</em>, <em class="sig-param">exception=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.configurator.ConfiguratorResult" title="Permalink to this definition">¶</a></dt>
@@ -609,7 +537,7 @@ invokes these apis: <cite>createSubTask</cite>, <cite>updateResources</cite>, <c
 <dl class="class">
 <dt id="unfurl.configurator.TaskRequest">
 <em class="property">class </em><code class="sig-prename descclassname">unfurl.configurator.</code><code class="sig-name descname">TaskRequest</code><span class="sig-paren">(</span><em class="sig-param">configSpec</em>, <em class="sig-param">resource</em>, <em class="sig-param">reason</em>, <em class="sig-param">persist=False</em>, <em class="sig-param">required=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.configurator.TaskRequest" title="Permalink to this definition">¶</a></dt>
-<dd><p>Yield this to run a child task. (see <span class="xref std std-ref">unfurl.configurator.TaskView.createSubTask</span>)</p>
+<dd><p>Yield this to run a child task. (see <a class="reference internal" href="#unfurl.configurator.TaskView.createSubTask" title="unfurl.configurator.TaskView.createSubTask"><code class="xref py py-meth docutils literal notranslate"><span class="pre">unfurl.configurator.TaskView.createSubTask()</span></code></a>)</p>
 </dd></dl>
 
 <dl class="class">
@@ -706,7 +634,7 @@ This will queue a new child job if needed.</p>
 
 </div>
 <div class="section" id="module-unfurl.runtime">
-<span id="runtime"></span><h2>Runtime<a class="headerlink" href="#module-unfurl.runtime" title="Permalink to this headline">¶</a></h2>
+<span id="runtime"></span><h2><a class="toc-backref" href="#id4">Runtime</a><a class="headerlink" href="#module-unfurl.runtime" title="Permalink to this headline">¶</a></h2>
 <p>This module defines the core model and implements the runtime operations of the model.</p>
 <p>The state of the system is represented as a collection of Resources.
 Each resource have a status; attributes that describe its state; and a TOSCA template
@@ -814,7 +742,7 @@ and worser value is choosen.</p>
 
 </div>
 <div class="section" id="module-unfurl.eval">
-<span id="eval"></span><h2>Eval<a class="headerlink" href="#module-unfurl.eval" title="Permalink to this headline">¶</a></h2>
+<span id="eval"></span><h2><a class="toc-backref" href="#id5">Eval</a><a class="headerlink" href="#module-unfurl.eval" title="Permalink to this headline">¶</a></h2>
 <p>Public Api:</p>
 <p>mapValue - returns a copy of the given value resolving any embedded queries or template strings
 Ref.resolve given an expression, returns a ResultList
@@ -828,72 +756,6 @@ Results._mapValue same as mapValue but with lazily evaluation</p>
 <dt id="unfurl.eval.Ref">
 <em class="property">class </em><code class="sig-prename descclassname">unfurl.eval.</code><code class="sig-name descname">Ref</code><span class="sig-paren">(</span><em class="sig-param">exp</em>, <em class="sig-param">vars=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.eval.Ref" title="Permalink to this definition">¶</a></dt>
 <dd><p>A Ref objects describes a path to metadata associated with a resource.</p>
-<p>The syntax for a Ref path expression is:</p>
-<p>expr:  segment? (‘::’ segment)*</p>
-<p>segment: key? (‘[‘ filter ‘]’)* ‘?’?</p>
-<p>key: name | integer | var | ‘*’</p>
-<p>filter: ‘!’? expr? ((‘!=’ | ‘=’) test)?</p>
-<p>test: var | (^[$[]:?])*</p>
-<p>var: ‘$’ name</p>
-<p>Semantics</p>
-<p>Each segment specifies a key in a resource or JSON/YAML object.
-“::” is used as the segment deliminated to allow for keys that contain “.” and “/”</p>
-<p>Path expressions evaluations always start with a list of one or more Resources.
-and each segment selects the value associated with that key.
-If segment has one or more filters
-each filter is applied to that value – each is treated as a predicate
-that decides whether value is included or not in the results.
-If the filter doesn’t include a test the filter tests the existence or non-existence of the expression,
-depending on whether the expression is prefixed with a “!”.
-If the filter includes a test the left side of the test needs to match the right side.
-If the right side is not a variable, that string will be coerced to left side’s type before comparing it.
-If the left-side expression is omitted, the value of the segment’s key is used and if that is missing, the current value is used.</p>
-<p>If the current value is a list and the key looks like an integer
-it will be treated like a zero-based index into the list.
-Otherwise the segment is evaluated again all values in the list and resulting value is a list.
-If the current value is a dictionary and the key is “*”, all values will be selected.</p>
-<p>If a segment ends in “?”, it will only include the first match.
-In other words, “a?::b::c” is a shorthand for “a[b::c]::0::b::c”.
-This is useful to guarantee the result of evaluating expression is always a single result.</p>
-<p>The first segment:
-If the first segment is a variable reference the current value is set to that variable’s value.
-If the key in the first segment is empty (e.g. the expression starts with ‘::’) the current value will be set to the evaluation of ‘.all’.
-If the key in the first segment starts with ‘.’ it is evaluated against the initial “current resource”.
-Otherwise, the current value is set to the evaluation of “.ancestors?”. In other words,
-the expression will be the result of evaluating it against the first ancestor of the current resource that it matches.</p>
-<p>If key or test needs to be a non-string type or contains a unallowed character use a var reference instead.</p>
-<p>When multiple steps resolve to lists the resultant lists are flattened.
-However if the final set of matches contain values that are lists those values are not flattened.</p>
-<p>For example, given:</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nx">x</span><span class="o">:</span> <span class="p">[</span> <span class="p">{</span>
-        <span class="nx">a</span><span class="o">:</span> <span class="p">[{</span><span class="nx">c</span><span class="o">:</span><span class="mi">1</span><span class="p">},</span> <span class="p">{</span><span class="nx">c</span><span class="o">:</span><span class="mi">2</span><span class="p">}]</span>
-      <span class="p">},</span>
-      <span class="p">{</span>
-        <span class="nx">a</span><span class="o">:</span> <span class="p">[{</span><span class="nx">c</span><span class="o">:</span><span class="mi">3</span><span class="p">},</span> <span class="p">{</span><span class="nx">c</span><span class="o">:</span><span class="mi">4</span><span class="p">}]</span>
-      <span class="p">}</span>
-    <span class="p">]</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<dl class="simple">
-<dt><cite>x:a:c</cite> resolves to:</dt><dd><p><cite>[1,2,3,4]</cite></p>
-</dd>
-<dt>not</dt><dd><p><cite>[[1,2], [3,4]])</cite></p>
-</dd>
-</dl>
-<p>(Justification: It is inconvenient and fragile to tie data structures to the particular form of a query.
-If you want preserve structure (e.g. to know which values are part
-of which parent value or resource) use a less deep path and iterate over results.)</p>
-<p>Resources have a special set of keys:</p>
-<p>.            self
-..           parent
-.parents     list of parents
-.ancestors   self and parents
-.root        root ancestor
-.children    child resources
-.descendents (including self)
-.all       dictionary of child resources with their names as keys
-.configurations</p>
 <dl class="method">
 <dt id="unfurl.eval.Ref.resolve">
 <code class="sig-name descname">resolve</code><span class="sig-paren">(</span><em class="sig-param">ctx</em>, <em class="sig-param">wantList=True</em>, <em class="sig-param">strict=False</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.eval.Ref.resolve" title="Permalink to this definition">¶</a></dt>
@@ -977,8 +839,289 @@ yields Results</p>
 </dd></dl>
 
 </div>
+<div class="section" id="module-unfurl.support">
+<span id="support"></span><h2><a class="toc-backref" href="#id6">Support</a><a class="headerlink" href="#module-unfurl.support" title="Permalink to this headline">¶</a></h2>
+<p>Internal classes supporting the runtime.</p>
+<dl class="class">
+<dt id="unfurl.support.TempFile">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.support.</code><code class="sig-name descname">TempFile</code><span class="sig-paren">(</span><em class="sig-param">obj</em>, <em class="sig-param">suffix=''</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.support.TempFile" title="Permalink to this definition">¶</a></dt>
+<dd><p>Represents a local file.
+get() returns the given file path (usually relative)</p>
+<dl class="method">
+<dt id="unfurl.support.TempFile.resolveKey">
+<code class="sig-name descname">resolveKey</code><span class="sig-paren">(</span><em class="sig-param">name=None</em>, <em class="sig-param">currentResource=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.support.TempFile.resolveKey" title="Permalink to this definition">¶</a></dt>
+<dd><p>path # absolute path
+contents # file contents (None if it doesn’t exist)</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-unfurl.job">
+<span id="job"></span><h2><a class="toc-backref" href="#id7">Job</a><a class="headerlink" href="#module-unfurl.job" title="Permalink to this headline">¶</a></h2>
+<p>A Job is generated by comparing a list of specs with the last known state of the system.
+Job runs tasks, each of which has a configuration spec that is executed on the running system
+Each task tracks and records its modifications to the system’s state</p>
+<dl class="class">
+<dt id="unfurl.job.ConfigChange">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.job.</code><code class="sig-name descname">ConfigChange</code><span class="sig-paren">(</span><em class="sig-param">status=None</em>, <em class="sig-param">**kw</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.ConfigChange" title="Permalink to this definition">¶</a></dt>
+<dd><p>Represents a configuration change made to the system.
+It has a operating status and a list of dependencies that contribute to its status.
+There are two kinds of dependencies:</p>
+<ol class="arabic simple">
+<li><p>Live resource attributes that the configuration’s inputs depend on.</p></li>
+<li><p>Other configurations and resources it relies on to function properly.</p></li>
+</ol>
+</dd></dl>
+
+<dl class="class">
+<dt id="unfurl.job.ConfigTask">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.job.</code><code class="sig-name descname">ConfigTask</code><span class="sig-paren">(</span><em class="sig-param">job</em>, <em class="sig-param">configSpec</em>, <em class="sig-param">target</em>, <em class="sig-param">parentId=None</em>, <em class="sig-param">reason=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.ConfigTask" title="Permalink to this definition">¶</a></dt>
+<dd><p>receives a configSpec and a target node instance
+instantiates and runs Configurator
+updates Configurator’s target’s status and lastConfigChange</p>
+<dl class="method">
+<dt id="unfurl.job.ConfigTask.commitChanges">
+<code class="sig-name descname">commitChanges</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.ConfigTask.commitChanges" title="Permalink to this definition">¶</a></dt>
+<dd><p>This can be called multiple times if the configurator yields multiple times.
+Save the changes made each time.</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="unfurl.job.ConfigTask.hasInputsChanged">
+<code class="sig-name descname">hasInputsChanged</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.ConfigTask.hasInputsChanged" title="Permalink to this definition">¶</a></dt>
+<dd><p>Evaluate configuration spec’s inputs and compare with the current inputs’ values</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="unfurl.job.ConfigTask.priority">
+<em class="property">property </em><code class="sig-name descname">priority</code><a class="headerlink" href="#unfurl.job.ConfigTask.priority" title="Permalink to this definition">¶</a></dt>
+<dd><p>The priority property.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="unfurl.job.Job">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.job.</code><code class="sig-name descname">Job</code><span class="sig-paren">(</span><em class="sig-param">runner</em>, <em class="sig-param">rootResource</em>, <em class="sig-param">plan</em>, <em class="sig-param">jobOptions</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.Job" title="Permalink to this definition">¶</a></dt>
+<dd><p>runs ConfigTasks and Jobs</p>
+<dl class="method">
+<dt id="unfurl.job.Job.cantRunTask">
+<code class="sig-name descname">cantRunTask</code><span class="sig-paren">(</span><em class="sig-param">task</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.Job.cantRunTask" title="Permalink to this definition">¶</a></dt>
+<dd><p>Checked at runtime right before each task is run</p>
+<ul class="simple">
+<li><p>validate inputs</p></li>
+<li><p>check pre-conditions to see if it can be run</p></li>
+<li><p>check task if it can be run</p></li>
+</ul>
+</dd></dl>
+
+<dl class="method">
+<dt id="unfurl.job.Job.runTask">
+<code class="sig-name descname">runTask</code><span class="sig-paren">(</span><em class="sig-param">task</em>, <em class="sig-param">depth=0</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.Job.runTask" title="Permalink to this definition">¶</a></dt>
+<dd><p>During each task run:
+* Notification of metadata changes that reflect changes made to resources
+* Notification of add or removing dependency on a resource or properties of a resource
+* Notification of creation or deletion of a resource
+* Requests a resource with requested metadata, if it doesn’t exist, a task is run to make it so
+(e.g. add a dns entry, install a package).</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="unfurl.job.Job.shouldRunTask">
+<code class="sig-name descname">shouldRunTask</code><span class="sig-paren">(</span><em class="sig-param">task</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.Job.shouldRunTask" title="Permalink to this definition">¶</a></dt>
+<dd><p>Checked at runtime right before each task is run</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="unfurl.job.JobOptions">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.job.</code><code class="sig-name descname">JobOptions</code><span class="sig-paren">(</span><em class="sig-param">**kw</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.job.JobOptions" title="Permalink to this definition">¶</a></dt>
+<dd><p>Options available to select which tasks are run, e.g. read-only</p>
+<p>does the config apply to the action?
+is it out of date?
+is it in a ok state?</p>
+</dd></dl>
+
+</div>
+<div class="section" id="module-unfurl.plan">
+<span id="plan"></span><h2><a class="toc-backref" href="#id8">Plan</a><a class="headerlink" href="#module-unfurl.plan" title="Permalink to this headline">¶</a></h2>
+<dl class="class">
+<dt id="unfurl.plan.DeployPlan">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.plan.</code><code class="sig-name descname">DeployPlan</code><span class="sig-paren">(</span><em class="sig-param">root</em>, <em class="sig-param">toscaSpec</em>, <em class="sig-param">jobOptions</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.DeployPlan" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="method">
+<dt id="unfurl.plan.DeployPlan.executePlan">
+<code class="sig-name descname">executePlan</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.DeployPlan.executePlan" title="Permalink to this definition">¶</a></dt>
+<dd><p>Find candidate tasks</p>
+<p>Given declared spec, current status, and job options, generate selector</p>
+<p>does the config apply to the action?
+is it out of date?
+is it in a ok state?
+has its configuration changed?
+has its dependencies changed?
+are the resources it modifies in need of repair?
+manual override (include / skip)</p>
+<p>yields configSpec, target, reason</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="unfurl.plan.DeployPlan.includeTask">
+<code class="sig-name descname">includeTask</code><span class="sig-paren">(</span><em class="sig-param">template</em>, <em class="sig-param">resource</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.DeployPlan.includeTask" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns whether or not the config should be included in the current job.</p>
+<p>Reasons include: “all”, “add”, “upgrade”, “update”, “re-add”, ‘prune’,
+‘missing’, “config changed”, “failed to apply”, “degraded”, “error”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<em>ConfigurationSpec</em>) – The <code class="xref py py-class docutils literal notranslate"><span class="pre">ConfigurationSpec</span></code> candidate</p></li>
+<li><p><strong>lastChange</strong> (<em>Configuration</em>) – The <code class="xref py py-class docutils literal notranslate"><span class="pre">Configuration</span></code> representing the that last time
+the given <code class="xref py py-class docutils literal notranslate"><span class="pre">ConfigurationSpec</span></code> was applied or <cite>None</cite></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>Returns a pair with reason why the task was included</dt><dd><p>and the <code class="xref py py-class docutils literal notranslate"><span class="pre">ConfigurationSpec</span></code> to run or <cite>None</cite> if it shound’t be included.</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">Return type</dt>
+<dd class="field-odd"><p>(str, ConfigurationSpec)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="unfurl.plan.Plan">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.plan.</code><code class="sig-name descname">Plan</code><span class="sig-paren">(</span><em class="sig-param">root</em>, <em class="sig-param">toscaSpec</em>, <em class="sig-param">jobOptions</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.Plan" title="Permalink to this definition">¶</a></dt>
+<dd><p>add:  template or unapplied resource
+update: resource
+remove:  resource
+check:   resource
+discover: resource</p>
+<dl class="method">
+<dt id="unfurl.plan.Plan.generateConfiguration">
+<code class="sig-name descname">generateConfiguration</code><span class="sig-paren">(</span><em class="sig-param">operation</em>, <em class="sig-param">resource</em>, <em class="sig-param">reason=None</em>, <em class="sig-param">inputs=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.Plan.generateConfiguration" title="Permalink to this definition">¶</a></dt>
+<dd><p>implementation can either be a named artifact (including a python configurator class),
+or a file path</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="unfurl.plan.RunNowPlan">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.plan.</code><code class="sig-name descname">RunNowPlan</code><span class="sig-paren">(</span><em class="sig-param">root</em>, <em class="sig-param">toscaSpec</em>, <em class="sig-param">jobOptions</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.RunNowPlan" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="class">
+<dt id="unfurl.plan.UndeployPlan">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.plan.</code><code class="sig-name descname">UndeployPlan</code><span class="sig-paren">(</span><em class="sig-param">root</em>, <em class="sig-param">toscaSpec</em>, <em class="sig-param">jobOptions</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.UndeployPlan" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="method">
+<dt id="unfurl.plan.UndeployPlan.executePlan">
+<code class="sig-name descname">executePlan</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.UndeployPlan.executePlan" title="Permalink to this definition">¶</a></dt>
+<dd><p>yields configSpec, target, reason</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="unfurl.plan.WorkflowPlan">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.plan.</code><code class="sig-name descname">WorkflowPlan</code><span class="sig-paren">(</span><em class="sig-param">root</em>, <em class="sig-param">toscaSpec</em>, <em class="sig-param">jobOptions</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.WorkflowPlan" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="method">
+<dt id="unfurl.plan.WorkflowPlan.executePlan">
+<code class="sig-name descname">executePlan</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.plan.WorkflowPlan.executePlan" title="Permalink to this definition">¶</a></dt>
+<dd><p>yields configSpec, target, reason</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="module-unfurl.localenv">
+<span id="localenv"></span><h2><a class="toc-backref" href="#id9">Localenv</a><a class="headerlink" href="#module-unfurl.localenv" title="Permalink to this headline">¶</a></h2>
+<p>Classes for managing the local environment.</p>
+<p>Repositories can optionally be organized into projects that have a local configuration.</p>
+<p>There is always a “home” project that contains the localhost instance.</p>
+<dl class="class">
+<dt id="unfurl.localenv.LocalConfig">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.localenv.</code><code class="sig-name descname">LocalConfig</code><span class="sig-paren">(</span><em class="sig-param">path=None</em>, <em class="sig-param">parentConfig=None</em>, <em class="sig-param">validate=True</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.localenv.LocalConfig" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="simple">
+<dt>Represents the local configuration file, which provides the environment that manifests run in, including:</dt><dd><p>instances imported from other ensembles, inputs, environment variables, secrets and local configuration.</p>
+</dd>
+</dl>
+<p>It consists of:
+* a list of instance manifests with their local configuration
+* the default local and secret instances</p>
+<dl class="method">
+<dt id="unfurl.localenv.LocalConfig.adjustPath">
+<code class="sig-name descname">adjustPath</code><span class="sig-paren">(</span><em class="sig-param">path</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.localenv.LocalConfig.adjustPath" title="Permalink to this definition">¶</a></dt>
+<dd><p>Makes sure relative paths are relative to the location of this local config</p>
+</dd></dl>
+
+<dl class="method">
+<dt id="unfurl.localenv.LocalConfig.getLocalResource">
+<code class="sig-name descname">getLocalResource</code><span class="sig-paren">(</span><em class="sig-param">manifestPath</em>, <em class="sig-param">localName</em>, <em class="sig-param">importSpec</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.localenv.LocalConfig.getLocalResource" title="Permalink to this definition">¶</a></dt>
+<dd><p>manifestPath (str): The currently loading manifest
+localName (str): Local name for the imported resource; either ‘localhost’, ‘local’ or ‘secret’
+importSpec (dict): Metadata about the imported manifest; will be updated if necessary.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="unfurl.localenv.LocalEnv">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.localenv.</code><code class="sig-name descname">LocalEnv</code><span class="sig-paren">(</span><em class="sig-param">manifestPath=None</em>, <em class="sig-param">homePath=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.localenv.LocalEnv" title="Permalink to this definition">¶</a></dt>
+<dd><p>The class represents the local environment that a instance manifest runs in.</p>
+<p>The instance manifest and/or the current project
+The local configuration</p>
+<dl class="method">
+<dt id="unfurl.localenv.LocalEnv.findProject">
+<code class="sig-name descname">findProject</code><span class="sig-paren">(</span><em class="sig-param">testPath</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.localenv.LocalEnv.findProject" title="Permalink to this definition">¶</a></dt>
+<dd><p>Walk parents looking for unfurl.yaml</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="class">
+<dt id="unfurl.localenv.Project">
+<em class="property">class </em><code class="sig-prename descclassname">unfurl.localenv.</code><code class="sig-name descname">Project</code><span class="sig-paren">(</span><em class="sig-param">path</em>, <em class="sig-param">localEnv</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.localenv.Project" title="Permalink to this definition">¶</a></dt>
+<dd><p>A Unfurl project is a folder that contains at least a local configuration file (unfurl.yaml),
+one or more manifest.yaml files which maybe optionally organized into one or more git repositories.</p>
+</dd></dl>
+
+</div>
+<div class="section" id="module-unfurl.init">
+<span id="init"></span><h2><a class="toc-backref" href="#id10">Init</a><a class="headerlink" href="#module-unfurl.init" title="Permalink to this headline">¶</a></h2>
+<dl class="function">
+<dt id="unfurl.init.createHome">
+<code class="sig-prename descclassname">unfurl.init.</code><code class="sig-name descname">createHome</code><span class="sig-paren">(</span><em class="sig-param">path=None</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.init.createHome" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write ~/.unfurl_home/unfurl.yaml if missing</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="unfurl.init.createMonoRepoProject">
+<code class="sig-prename descclassname">unfurl.init.</code><code class="sig-name descname">createMonoRepoProject</code><span class="sig-paren">(</span><em class="sig-param">projectdir</em>, <em class="sig-param">repo</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.init.createMonoRepoProject" title="Permalink to this definition">¶</a></dt>
+<dd><p>Creates a folder named <cite>projectdir</cite> with a git repository with the following files:</p>
+<p>unfurl.yaml
+unfurl.local.example.yaml
+.gitignore
+manifest.yaml</p>
+<p>Returns the absolute path to unfurl.yaml</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="unfurl.init.createMultiRepoProject">
+<code class="sig-prename descclassname">unfurl.init.</code><code class="sig-name descname">createMultiRepoProject</code><span class="sig-paren">(</span><em class="sig-param">projectdir</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.init.createMultiRepoProject" title="Permalink to this definition">¶</a></dt>
+<dd><p>Creates a project folder with two git repositories:
+a specification repository that contains “service-template.yaml” and “manifest-template.yaml” in a “spec” folder.
+and an instance repository containing a “manifest.yaml” in a “instances/current” folder.</p>
+</dd></dl>
+
+</div>
 <div class="section" id="module-unfurl.util">
-<span id="util"></span><h2>Util<a class="headerlink" href="#module-unfurl.util" title="Permalink to this headline">¶</a></h2>
+<span id="util"></span><h2><a class="toc-backref" href="#id11">Util</a><a class="headerlink" href="#module-unfurl.util" title="Permalink to this headline">¶</a></h2>
 <dl class="class">
 <dt id="unfurl.util.ChainMap">
 <em class="property">class </em><code class="sig-prename descclassname">unfurl.util.</code><code class="sig-name descname">ChainMap</code><span class="sig-paren">(</span><em class="sig-param">*maps</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.util.ChainMap" title="Permalink to this definition">¶</a></dt>
@@ -990,9 +1133,11 @@ yields Results</p>
 <em class="property">class </em><code class="sig-prename descclassname">unfurl.util.</code><code class="sig-name descname">Generate</code><span class="sig-paren">(</span><em class="sig-param">generator</em><span class="sig-paren">)</span><a class="headerlink" href="#unfurl.util.Generate" title="Permalink to this definition">¶</a></dt>
 <dd><p>Roughly equivalent to “yield from” but works in Python &lt; 3.3</p>
 <p>Usage:</p>
-<p>&gt;&gt;  gen = Generate(generator())
-&gt;&gt;  while gen():
-&gt;&gt;    gen.result = yield gen.next</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span> <span class="n">gen</span> <span class="o">=</span> <span class="n">Generate</span><span class="p">(</span><span class="n">generator</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span> <span class="k">while</span> <span class="n">gen</span><span class="p">():</span>
+<span class="gp">&gt;&gt;&gt; </span>   <span class="n">gen</span><span class="o">.</span><span class="n">result</span> <span class="o">=</span> <span class="k">yield</span> <span class="n">gen</span><span class="o">.</span><span class="n">next</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="exception">
@@ -1046,7 +1191,7 @@ assert obj == {‘foo’: ‘bar’}</p>
 <footer class="footer d-flex justify-content-between flex-wrap">
     <div class="copyright">
         <div>&copy; Copyright 2019, Adam Souzis.</div>
-      <div>Generated by <a href="http://sphinx.pocoo.org/">Sphinx</a> 2.3.1 using <a href="https://github.com/myyasuda/sphinxbootstrap4theme">sphinxbootstrap4theme</a> 0.6.0.</div>
+      <div>Generated by <a href="http://sphinx.pocoo.org/">Sphinx</a> 2.4.0 using <a href="https://github.com/myyasuda/sphinxbootstrap4theme">sphinxbootstrap4theme</a> 0.6.0.</div>
     </div>
     <div>
         <a href="#" class="btn btn-primary btn-sm" role="botton">Back to top</a>

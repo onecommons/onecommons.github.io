@@ -15,9 +15,13 @@ Welcome to Unfurl's documentation!
 
    guide.md
 
-   api.rst
+   processing.rst
+
+   tosca.rst
 
    jsonschema.rst
+
+   api.rst
 
 
 Indices and tables

@@ -14,16 +14,16 @@
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <link rel="stylesheet" href="_static/bootstrap-4.3.1-dist/css/bootstrap.min.css" type="text/css" />
     <link rel="stylesheet" href="_static/sphinxbootstrap4.css" type="text/css" />
-    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
-    <script type="text/javascript" src="_static/jquery.js"></script>
-    <script type="text/javascript" src="_static/underscore.js"></script>
-    <script type="text/javascript" src="_static/doctools.js"></script>
-    <script type="text/javascript" src="_static/language_data.js"></script>
-    <script type="text/javascript" src="_static/bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="_static/sphinxbootstrap4.js"></script>
+    <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="_static/bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
+    <script src="_static/sphinxbootstrap4.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Merge directive" href="api.html" />
+    <link rel="next" title="Processing" href="processing.html" />
     <link rel="prev" title="Command line usage" href="cli.html" /> 
   </head><body>
   <nav class="navbar navbar-expand-md  fixed-top navbar-dark bg-dark flex-wrap">
@@ -87,42 +87,85 @@
 <li class="toctree-l2"><a class="reference internal" href="#operations-and-tasks">Operations and tasks</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">Merge directive</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html#expression-syntax">Expression syntax</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html#module-unfurl">Python API</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="#imports">Imports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#yaml-pre-processing-with-merge-directives">YAML pre-processing with merge directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#restoring-merge-directives">Restoring merge directives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#eval-expressions">Eval expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#expression-syntax">Expression Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#function-syntax">Function Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#semantics">Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#special-keys">Special keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tosca.html">TOSCA support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tosca.html#extensions">Extensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tosca.html#not-yet-implemented-and-non-conformance-with-the-tosca-1-3-specification">Not yet implemented and non-conformance with the TOSCA 1.3 specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tosca.html#extensions-to-built-in-definitions">Extensions to built-in definitions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">Configuration Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#files">Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#manifest-yaml">manifest.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id1">manifest.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changelog-yaml">changelog.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id2">changelog.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#unfurl-yaml">unfurl.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id3">unfurl.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#sections">Sections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#instance">Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#status">Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#job-record">Job Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#task-record">Task Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#implementation-definition">implementation definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#state">state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#changeid">changeId</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#timestamp">Timestamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#generic-version-identifier">Generic Version Identifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#reusable-helper-definitions">Reusable helper definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#instances">instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#attributes">attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#atomic">atomic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#schema">schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.manifest">Manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.configurator">Configurators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.runtime">Runtime</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.job">Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.plan">Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.localenv">Localenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.init">Init</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.util">Util</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">JSON Schema</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#manifest">Manifest</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id1">manifest</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changelog">Changelog</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id2">changelog</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance-and-status-components">instance and status components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance">Instance</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html##/definitions/instance">Instance</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#status">status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changes">changes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#the-operational-state-of-the-instance">the operational state of the instance</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#generic-helper-types">Generic Helper Types</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -171,8 +214,8 @@
                <a href="cli.html" title="Previous Chapter: Command line usage" class="btn btn-primary" role="botton" accesskey="P">
                    &laquo; Command line usage
                </a>
-               <a href="api.html" title="Next Chapter: Merge directive" class="btn btn-primary" role="botton" accesskey="N">
-                   Merge directive &raquo;
+               <a href="processing.html" title="Next Chapter: Processing" class="btn btn-primary" role="botton" accesskey="N">
+                   Processing &raquo;
                </a>
            </div>
        </div>
@@ -234,42 +277,85 @@
 <li class="toctree-l2"><a class="reference internal" href="#operations-and-tasks">Operations and tasks</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">Merge directive</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html#expression-syntax">Expression syntax</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html#module-unfurl">Python API</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="#imports">Imports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#yaml-pre-processing-with-merge-directives">YAML pre-processing with merge directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#restoring-merge-directives">Restoring merge directives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#eval-expressions">Eval expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#expression-syntax">Expression Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#function-syntax">Function Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#semantics">Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#special-keys">Special keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tosca.html">TOSCA support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tosca.html#extensions">Extensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tosca.html#not-yet-implemented-and-non-conformance-with-the-tosca-1-3-specification">Not yet implemented and non-conformance with the TOSCA 1.3 specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tosca.html#extensions-to-built-in-definitions">Extensions to built-in definitions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">Configuration Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#files">Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#manifest-yaml">manifest.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id1">manifest.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changelog-yaml">changelog.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id2">changelog.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#unfurl-yaml">unfurl.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id3">unfurl.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#sections">Sections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#instance">Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#status">Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#job-record">Job Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#task-record">Task Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#implementation-definition">implementation definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#state">state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#changeid">changeId</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#timestamp">Timestamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#generic-version-identifier">Generic Version Identifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#reusable-helper-definitions">Reusable helper definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#instances">instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#attributes">attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#atomic">atomic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#schema">schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.manifest">Manifest</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.configurator">Configurators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.runtime">Runtime</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.job">Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.plan">Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.localenv">Localenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.init">Init</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.util">Util</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">JSON Schema</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#manifest">Manifest</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id1">manifest</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changelog">Changelog</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#id2">changelog</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance-and-status-components">instance and status components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#instance">Instance</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html##/definitions/instance">Instance</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#status">status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#changes">changes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#the-operational-state-of-the-instance">the operational state of the instance</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#generic-helper-types">Generic Helper Types</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -281,8 +367,8 @@
   <p class="topless"><a href="cli.html"
                         title="previous chapter">Command line usage</a></p>
   <h4>Next topic</h4>
-  <p class="topless"><a href="api.html"
-                        title="next chapter">Merge directive</a></p>
+  <p class="topless"><a href="processing.html"
+                        title="next chapter">Processing</a></p>
 <div id="searchbox" style="display: none">
     <form class="form search" action="search.html" method="get">
       <input type="text" name="q" class="form-control" placeholder="Search..." />
@@ -308,8 +394,9 @@
 <h1>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline">¶</a></h1>
 <p>Unfurl coordinates the deployment of disparate configuration management and build tools and records the results in a git repository.</p>
 <p>Unfurl lets you mix and match both declarative and imperative approaches in the same project, and both carefully designed, fine-grained type system or course-grained objects can live alongside ad-hoc metadata and dynamically generated configuration.</p>
-<p>The core of an Unfurl project is a YAML manifest file that includes both a specification of the intended outcome and the status of the current live instances. The specification is defined using the TOSCA 1.2 OASIS standard (“Topology and Orchestration Specification for Cloud Applications”) and the status is presented as an hierarchy of the operational status and attributes of live resources created, modified or observed by deploying and managing the project.</p>
-<p>Unfurl maintains change log recording a history of the operations and changes that were applied to them.</p>
+<p>The core of an Unfurl project is a YAML manifest file that includes both a specification of the intended outcome and the status of the current live instances. The specification is defined using OASIS’s <a class="reference internal" href="tosca.html"><span class="doc">TOSCA</span></a> 1.3 (“Topology and Orchestration Specification for Cloud Applications”) standard and the status is presented as an hierarchy of the operational status and attributes of live resources created, modified or observed by deploying and managing the project.</p>
+<p>As illustrated in the figure below, the fundamental operation of Unfurl is to apply the specified configuration to a set of resources and record the results.</p>
+<p>Unfurl maintains a change log recording what operations were applied to which resources and how those resources where changed. The changes can also be committed to git automatically so that each commit represents an update to the state of the system.</p>
 <p><img alt="diagram" src="_images/diagram1.svg" /></p>
 </div>
 <div class="section" id="unfurl-vs">
@@ -414,6 +501,15 @@ can be found in its <code class="docutils literal notranslate"><span class="pre"
 </div>
 </div>
 </div>
+<div class="section" id="imports">
+<h1>Imports<a class="headerlink" href="#imports" title="Permalink to this headline">¶</a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">imports</span></code> section of the manifest lets you declare instances that are imported from external manifests. Instances listed here can be accessed in two ways: One, they will be implicitly used if they match a node template that is declared abstract using the “select” directive (see “3.4.3 Directives”). Two, they can be explicitly referenced using the <code class="docutils literal notranslate"><span class="pre">external</span></code> expression function.</p>
+<p>There are 3 instances that are always implicitly imported even if they are not declared:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">localhost</span></code> instance that represents the machine Unfurl is currently executing on. This instance is accessed through the <code class="docutils literal notranslate"><span class="pre">ORCHESTRATOR</span></code> keyword in TOSCA and is defined in the home manifest that resides in your Unfurl home folder.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">local</span></code> and <code class="docutils literal notranslate"><span class="pre">secret</span></code> instances are for representing properties that may be specific to the local environment that the manifest is running in and are declared in the local configuration file. All <code class="docutils literal notranslate"><span class="pre">secret</span></code> attribute values are treated as <code class="docutils literal notranslate"><span class="pre">sensitive</span></code> and redacted when necessary. These instances can be accessed through the <code class="docutils literal notranslate"><span class="pre">local</span></code> and <code class="docutils literal notranslate"><span class="pre">secret</span></code> expression functions (which are just shorthands for the <code class="docutils literal notranslate"><span class="pre">external</span></code> function).</p></li>
+</ul>
+</div>
 
 
           </div>
@@ -426,7 +522,7 @@ can be found in its <code class="docutils literal notranslate"><span class="pre"
 <footer class="footer d-flex justify-content-between flex-wrap">
     <div class="copyright">
         <div>&copy; Copyright 2019, Adam Souzis.</div>
-      <div>Generated by <a href="http://sphinx.pocoo.org/">Sphinx</a> 2.3.1 using <a href="https://github.com/myyasuda/sphinxbootstrap4theme">sphinxbootstrap4theme</a> 0.6.0.</div>
+      <div>Generated by <a href="http://sphinx.pocoo.org/">Sphinx</a> 2.4.0 using <a href="https://github.com/myyasuda/sphinxbootstrap4theme">sphinxbootstrap4theme</a> 0.6.0.</div>
     </div>
     <div>
         <a href="#" class="btn btn-primary btn-sm" role="botton">Back to top</a>
