@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
+    <title>Overview &#8212; Unfurl 0.0.1 documentation</title>
+
+    <link rel="stylesheet" href="_static/basic.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="_static/bootstrap-4.3.1-dist/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="_static/sphinxbootstrap4.css" type="text/css" />
+    <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="_static/bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
+    <script src="_static/sphinxbootstrap4.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Command line usage" href="cli.html" />
+    <link rel="prev" title="Welcome to Unfurl’s documentation!" href="index.html" /> 
+  </head><body>
+  <nav class="navbar navbar-expand-md  fixed-top navbar-dark bg-dark flex-wrap">
+    <button class="navbar-toggler ml-auto py-2" type="button" data-toggle="collapse" data-target="#exCollapsingNavbar2">
+      &#9776;
+    </button>
+      <div class="navbar-collapse collapse" id="exCollapsingNavbar2">
+           <a class="navbar-brand py-1" href="index.html">
+              <img class="logo" src="_static/unfurl_logo_light.svg" alt="Unfurl"/>
+          </a>
+          <ul class="navbar-nav mr-auto">
+          
+              <li class="nav-item dropdown d-none d-sm-block" id="navbar-pages">
+                  <a class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                  <ul class="dropdown-menu">
+                  <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#goals">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#features">Features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#installation">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#developing">Developing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#running-unit-tests">Running unit tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#learn-more">Learn more</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#unfurl">unfurl</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-clone">clone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-deploy">deploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-git">git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-help">help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-init">init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-newinstance">newinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-plan">plan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-run">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-undeploy">undeploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-version">version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-vs">Unfurl vs. …</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#ansible">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#terraform">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#tosca-orchestrators-e-g-cloudify-ystia-orchestrator">TOSCA Orchestrators (e.g. Cloudify, Ystia Orchestrator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-concepts">Unfurl Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#from-the-tosca-specification">From the TOSCA Specification:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#unfurl-specific">Unfurl specific</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#processing-model">Processing Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#operations-and-tasks">Operations and tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#imports">Imports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#yaml-pre-processing-with-merge-directives">YAML pre-processing with merge directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#restoring-merge-directives">Restoring merge directives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#eval-expressions">Eval expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#expression-syntax">Expression Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#function-syntax">Function Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#semantics">Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#special-keys">Special keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">Configuration Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#files">Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#manifest-yaml">manifest.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id1">manifest.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changelog-yaml">changelog.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id2">changelog.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#unfurl-yaml">unfurl.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id3">unfurl.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#sections">Sections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#instance">Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#status">Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#job-record">Job Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#task-record">Task Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#implementation-definition">implementation definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#state">state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#changeid">changeId</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#timestamp">Timestamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#generic-version-identifier">Generic Version Identifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#reusable-helper-definitions">Reusable helper definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#instances">instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#attributes">attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#atomic">atomic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#schema">schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.manifest">Manifest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.configurator">Configurators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.runtime">Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.job">Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.plan">Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.localenv">Localenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.init">Init</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.util">Util</a></li>
+</ul>
+</li>
+</ul>
+
+                  </ul>
+              </li>
+          </ul>
+          <div class="dropdown-divider d-block d-sm-none mb-4"></div>
+             
+<form class="form-inline" action="search.html" method="get">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+      </div>
+
+      <!--<div class="row hidden-sm-up">
+          <div class="collapse navbar-toggleable-xs container" id="exCollapsingNavbar2">
+              <div class="container">
+             　　 <a class="navbar-brand" href="index.html">
+                      <img class="logo" src="_static/unfurl_logo_light.svg" alt="Unfurl"/>
+                  </a>
+              </div>
+              <ul class="nav navbar-nav">
+              </ul>
+              <div class="dropdown-divider"></div>
+              <div class="navbar-text">search<div>
+              
+<form class="form-inline" action="search.html" method="get">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+          </div>
+      </div>-->
+    </nav>
+  </div>
+
+    <div class="related d-flex justify-content-between bg-light flex-wrap" role="navigation" aria-label="related navigation">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Unfurl 0.0.1 documentation</a></li>
+            <li class="breadcrumb-item active">Overview</li>
+        </ol>
+       <div>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+               <a href="index.html" title="Previous Chapter: Welcome to Unfurl’s documentation!" class="btn btn-primary" role="botton" accesskey="P">
+                   &laquo; Welcome to Un...
+               </a>
+               <a href="cli.html" title="Next Chapter: Command line usage" class="btn btn-primary" role="botton" accesskey="N">
+                   Command line usage &raquo;
+               </a>
+           </div>
+       </div>
+    </div>
+
+  <div class="main container-fluid">
+    <div class="row"> 
+      <div class="sphinxsidebar d-none d-md-block">
+        <div class="sphinxsidebarwrapper">          
+            <h4>Table Of Contents</h4>
+            
+            
+              <div class="sidebartoctree">
+                <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#goals">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#features">Features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#installation">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#developing">Developing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#running-unit-tests">Running unit tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#learn-more">Learn more</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#unfurl">unfurl</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-clone">clone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-deploy">deploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-git">git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-help">help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-init">init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-newinstance">newinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-plan">plan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-run">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-undeploy">undeploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-version">version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-vs">Unfurl vs. …</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#ansible">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#terraform">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#tosca-orchestrators-e-g-cloudify-ystia-orchestrator">TOSCA Orchestrators (e.g. Cloudify, Ystia Orchestrator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-concepts">Unfurl Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#from-the-tosca-specification">From the TOSCA Specification:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#unfurl-specific">Unfurl specific</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#processing-model">Processing Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#operations-and-tasks">Operations and tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#imports">Imports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#yaml-pre-processing-with-merge-directives">YAML pre-processing with merge directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#restoring-merge-directives">Restoring merge directives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#eval-expressions">Eval expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#expression-syntax">Expression Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#function-syntax">Function Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#semantics">Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#special-keys">Special keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jsonschema.html">Configuration Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#files">Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#manifest-yaml">manifest.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id1">manifest.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changelog-yaml">changelog.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id2">changelog.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#unfurl-yaml">unfurl.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#id3">unfurl.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#sections">Sections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#instance">Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#status">Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#job-record">Job Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#task-record">Task Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#implementation-definition">implementation definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="jsonschema.html#definitions">Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#readystate">readyState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#state">state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#changeid">changeId</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#timestamp">Timestamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#generic-version-identifier">Generic Version Identifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="jsonschema.html#reusable-helper-definitions">Reusable helper definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#instances">instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#attributes">attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#atomic">atomic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#namedobject">namedObject</a></li>
+<li class="toctree-l4"><a class="reference internal" href="jsonschema.html#schema">schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.manifest">Manifest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.configurator">Configurators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.runtime">Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.job">Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.plan">Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.localenv">Localenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.init">Init</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.util">Util</a></li>
+</ul>
+</li>
+</ul>
+
+              </div>
+            
+          
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="index.html"
+                        title="previous chapter">Welcome to Unfurl’s documentation!</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="cli.html"
+                        title="next chapter">Command line usage</a></p>
+<div id="searchbox" style="display: none">
+    <form class="form search" action="search.html" method="get">
+      <input type="text" name="q" class="form-control" placeholder="Search..." />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+
+<script type="text/javascript">$('#searchbox').show(0);</script>
+  <ul class="this-page-menu list-unstyled text-right">
+    <li><a href="_sources/README.md.txt"
+           rel="nofollow">Show Source</a></li>
+  </ul>
+        </div>
+      </div> 
+
+      <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="overview">
+<h1>Overview<a class="headerlink" href="#overview" title="Permalink to this headline">¶</a></h1>
+<p>Unfurl is a tool that works with Git to record and deploy changes to your DevOps infrastructure.
+It tracks configuration changes, keeping a history of exactly how you did it and what the results are, so you can easily repair or recreate what you did later.</p>
+<p>Unfurl integrates with the deployment tools you are already using, like Ansible, Terraform and Helm, organizing their usage into shareable abstractions that ease migrations to new environments as well as share and reuse your work.</p>
+<div class="section" id="goals">
+<h2>Goals<a class="headerlink" href="#goals" title="Permalink to this headline">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Next-level GitOps</strong>: both configuration and operational status stored in git</p></li>
+<li><p><strong>Hermetic</strong>: tracks exact version of environment and deployment artifacts</p></li>
+<li><p><strong>Reproducible</strong>: hermetic builds + git + locked-down, immutable infrastructure = full reproducibility</p></li>
+<li><p><strong>Incremental</strong>: only applies necessary changes</p></li>
+<li><p><strong>Fast</strong>: the above three features combined enable lightening-fast updates</p></li>
+<li><p><strong>Configuration tool agnostic</strong> and includes built-in support for Ansible and Terraform</p></li>
+<li><p><strong>Secrets</strong>: key manager integration; keeps secrets out of git so repos can be safely made public</p></li>
+<li><p><strong>No server, no agent</strong>: simple, stand-alone CLI that can be used both as development tool on client or for automated production deployment on a server</p></li>
+<li><p><strong>Dependency management</strong>: Easily track dependencies and changes across infrastructure layers and boundaries.</p></li>
+<li><p><strong>Zero installation</strong>: Uses client-side container support to bootstrap and automate installation requirements.</p></li>
+</ul>
+</div>
+<div class="section" id="features">
+<h2>Features<a class="headerlink" href="#features" title="Permalink to this headline">¶</a></h2>
+<ul class="simple">
+<li><p>Specifications, instance status, and change history authored and recorded in a simple YAML vocabulary.</p></li>
+<li><p>Or use <a class="reference external" href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=tosca">TOSCA’s</a> (Topology and Orchestration Specification for Cloud Applications) YAML vocabulary for more carefully typed specifications.</p></li>
+<li><p>Editor friendly config files:</p>
+<ul>
+<li><p>Comments, order, and whitespace are preserved.</p></li>
+<li><p>Syntactic macros for YAML provide generic facility for re-use and avoiding verbose, boiler-plate</p></li>
+</ul>
+</li>
+<li><p>Path-based query DSL to express dynamic relationships between resources and configurations</p></li>
+<li><p>Ansible-compatible Jinja2 templates</p></li>
+<li><p>Records history of changes and commits them to a Git repository.</p></li>
+<li><p>API for dynamic configuration allows scripted specifications to be recorded alongside declarative ones.</p></li>
+</ul>
+</div>
+</div>
+<div class="section" id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Permalink to this headline">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">unfurl</span></code></p>
+<div class="section" id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Permalink to this headline">¶</a></h2>
+<p>Python (2.7, 3.5, or 3.7); git</p>
+</div>
+</div>
+<div class="section" id="developing">
+<h1>Developing<a class="headerlink" href="#developing" title="Permalink to this headline">¶</a></h1>
+<p>Clone https://github.com/onecommons/unfurl</p>
+<p>To build documentation: Run <code class="docutils literal notranslate"><span class="pre">tox</span> <span class="pre">-e</span> <span class="pre">docs</span></code>.</p>
+<p>To build a distribution package run:</p>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">setup.py</span> <span class="pre">sdist</span> <span class="pre">bdist_wheel</span></code></p>
+<p>You can now install this package with pip, for example:</p>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">../dist/unfurl-0.0.1.dev183-py2.py3-none-any.whl</span></code></p>
+<div class="section" id="running-unit-tests">
+<h2>Running unit tests<a class="headerlink" href="#running-unit-tests" title="Permalink to this headline">¶</a></h2>
+<p>You can use <code class="docutils literal notranslate"><span class="pre">tox</span></code> to run the unit tests inside the supported python environments with the latest source installed.
+Install tox <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">tox</span></code> and then run <code class="docutils literal notranslate"><span class="pre">tox</span></code> in source root. To install the dependencies you may need header files installed by the following OS packages: <code class="docutils literal notranslate"><span class="pre">python-dev</span></code>, <code class="docutils literal notranslate"><span class="pre">libcrypt-dev</span></code>, <code class="docutils literal notranslate"><span class="pre">openssl-dev</span></code>. (Note: if installation of a dependency fails, reinvoke <code class="docutils literal notranslate"><span class="pre">tox</span></code> with <code class="docutils literal notranslate"><span class="pre">-r</span></code> to recreate the test environment.)</p>
+<p>Arguments after <code class="docutils literal notranslate"><span class="pre">--</span></code> are passed to the test runner, e.g. to run an individual test: <code class="docutils literal notranslate"><span class="pre">tox</span> <span class="pre">--</span> <span class="pre">-p</span> <span class="pre">test_runtime.py</span></code>.</p>
+</div>
+<div class="section" id="learn-more">
+<h2>Learn more<a class="headerlink" href="#learn-more" title="Permalink to this headline">¶</a></h2>
+<p>Check out the rest of Unfurl’s documentation <a class="reference external" href="https://www.onecommons.org/unfurl/guide.html">here</a></p>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="clearer"></div>
+      </div>
+    </div>
+<footer class="footer d-flex justify-content-between flex-wrap">
+    <div class="copyright">
+        <div>&copy; Copyright 2019, Adam Souzis.</div>
+      <div>Generated by <a href="http://sphinx.pocoo.org/">Sphinx</a> 2.4.0 using <a href="https://github.com/myyasuda/sphinxbootstrap4theme">sphinxbootstrap4theme</a> 0.6.0.</div>
+    </div>
+    <div>
+        <a href="#" class="btn btn-primary btn-sm" role="botton">Back to top</a>
+    </div>
+</footer>
+  </body>
+</html>

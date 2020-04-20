@@ -25,5 +25,6 @@ footer:
   has_social: true
 
 include:
-  - _sources
-  - _static
+- _sources
+- _static
+- _images

@@ -34,13 +34,13 @@ Applications and services need to use the [DataCommons](datacommons) to store pe
 
 OneCommons is committed to developing and running its infrastructure in an open and transparent way. A key challenge is how to do that in a manner that provides security and privacy guarantees.
 
-The solution is to disallow direct access to production systems and ensure that any changes to them is reproducible and auditable. A key component of this process is a tool developed by OneCommons called GitErOp.
+The solution is to disallow direct access to production systems and ensure that any changes to them is reproducible and auditable. A key component of this process is a tool developed by OneCommons called Unfurl.
 
-#### GitErOp
+#### Unfurl
 
-GitErOp is tool that helps you use Git to record and deploy changes to your DevOps infrastructure. By using Git and GitErOp to deploy cloud infrastructure as reproducible building blocks we can use open source development techniques to manage and run live services.
+Unfurl is tool that helps you use Git to record and deploy changes to your DevOps infrastructure. By using Git and Unfurl to deploy cloud infrastructure as reproducible building blocks we can use open source development techniques to manage and run live services.
 
-All infrastructure is both developed and managed through GitErOp repos so the provenance of all first-class resources are known. GitErOp commits are signed by the committer and optional approvers, including by automated CI/CD processes.
+All infrastructure is both developed and managed through Unfurl repos so the provenance of all first-class resources are known. Unfurl commits are signed by the committer and optional approvers, including by automated CI/CD processes.
 All significant persistent state is archived via [DataCommons Archive](./datacommons#archive) service to enable full reproducibility and give developers easy access to sandboxed replicas of the live environment.
 
 Access to each infrastructure layer is restricted to the roles that is responsible for it (e.g. service operators, Infrastructure operators, and cloud providers).

@@ -9,3 +9,5 @@ https://shopify.github.io/liquid/
 https://kramdown.gettalong.org/quickref.html (see also https://gist.github.com/asabaylus/3071099#gistcomment-1593627)
 
 This site is built using the Bulma CSS framwork (https://bulma.io/).
+
+The `unfurl` docs directory is updated with: cp -R .tox/docs/html/\* unfurl

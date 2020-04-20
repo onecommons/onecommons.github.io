@@ -1,0 +1,1601 @@
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    
+    <title>Configuration Files &#8212; Unfurl 0.0.1 documentation</title>
+
+    <link rel="stylesheet" href="_static/basic.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="_static/bootstrap-4.3.1-dist/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="_static/sphinxbootstrap4.css" type="text/css" />
+    <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="_static/bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
+    <script src="_static/sphinxbootstrap4.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Python API" href="api.html" />
+    <link rel="prev" title="Processing" href="processing.html" /> 
+  </head><body>
+  <nav class="navbar navbar-expand-md  fixed-top navbar-dark bg-dark flex-wrap">
+    <button class="navbar-toggler ml-auto py-2" type="button" data-toggle="collapse" data-target="#exCollapsingNavbar2">
+      &#9776;
+    </button>
+      <div class="navbar-collapse collapse" id="exCollapsingNavbar2">
+           <a class="navbar-brand py-1" href="index.html">
+              <img class="logo" src="_static/unfurl_logo_light.svg" alt="Unfurl"/>
+          </a>
+          <ul class="navbar-nav mr-auto">
+          
+              <li class="nav-item dropdown d-none d-sm-block" id="navbar-pages">
+                  <a class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                  <ul class="dropdown-menu">
+                  <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#goals">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#features">Features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#installation">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#requirements">Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#developing">Developing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#running-unit-tests">Running unit tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#learn-more">Learn more</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#unfurl">unfurl</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-clone">clone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-deploy">deploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-git">git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-help">help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-init">init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-newinstance">newinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-plan">plan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-run">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-undeploy">undeploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-version">version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-vs">Unfurl vs. …</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#ansible">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#terraform">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#tosca-orchestrators-e-g-cloudify-ystia-orchestrator">TOSCA Orchestrators (e.g. Cloudify, Ystia Orchestrator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-concepts">Unfurl Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#from-the-tosca-specification">From the TOSCA Specification:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#unfurl-specific">Unfurl specific</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#processing-model">Processing Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#operations-and-tasks">Operations and tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#imports">Imports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#yaml-pre-processing-with-merge-directives">YAML pre-processing with merge directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#restoring-merge-directives">Restoring merge directives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#eval-expressions">Eval expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#expression-syntax">Expression Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#function-syntax">Function Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#semantics">Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#special-keys">Special keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#files">Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#manifest-yaml">manifest.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">manifest.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#changelog-yaml">changelog.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">changelog.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-yaml">unfurl.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">unfurl.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sections">Sections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#instance">Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#status">Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#job-record">Job Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#task-record">Task Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#implementation-definition">implementation definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#definitions">Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#readystate">readyState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#state">state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#changeid">changeId</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#timestamp">Timestamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generic-version-identifier">Generic Version Identifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#reusable-helper-definitions">Reusable helper definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#instances">instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#attributes">attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#atomic">atomic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#namedobject">namedObject</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#schema">schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.manifest">Manifest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.configurator">Configurators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.runtime">Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.job">Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.plan">Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.localenv">Localenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.init">Init</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.util">Util</a></li>
+</ul>
+</li>
+</ul>
+
+                  </ul>
+              </li>
+          </ul>
+          <div class="dropdown-divider d-block d-sm-none mb-4"></div>
+             
+<form class="form-inline" action="search.html" method="get">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+      </div>
+
+      <!--<div class="row hidden-sm-up">
+          <div class="collapse navbar-toggleable-xs container" id="exCollapsingNavbar2">
+              <div class="container">
+             　　 <a class="navbar-brand" href="index.html">
+                      <img class="logo" src="_static/unfurl_logo_light.svg" alt="Unfurl"/>
+                  </a>
+              </div>
+              <ul class="nav navbar-nav">
+              </ul>
+              <div class="dropdown-divider"></div>
+              <div class="navbar-text">search<div>
+              
+<form class="form-inline" action="search.html" method="get">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+          </div>
+      </div>-->
+    </nav>
+  </div>
+
+    <div class="related d-flex justify-content-between bg-light flex-wrap" role="navigation" aria-label="related navigation">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Unfurl 0.0.1 documentation</a></li>
+            <li class="breadcrumb-item active">Configuration Files</li>
+        </ol>
+       <div>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+               <a href="processing.html" title="Previous Chapter: Processing" class="btn btn-primary" role="botton" accesskey="P">
+                   &laquo; Processing
+               </a>
+               <a href="api.html" title="Next Chapter: Python API" class="btn btn-primary" role="botton" accesskey="N">
+                   Python API &raquo;
+               </a>
+           </div>
+       </div>
+    </div>
+
+  <div class="main container-fluid">
+    <div class="row"> 
+      <div class="sphinxsidebar d-none d-md-block">
+        <div class="sphinxsidebarwrapper">          
+            <h4>Table Of Contents</h4>
+            
+            
+              <div class="sidebartoctree">
+                <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#goals">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#features">Features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#installation">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#requirements">Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="README.html#developing">Developing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="README.html#running-unit-tests">Running unit tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="README.html#learn-more">Learn more</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#unfurl">unfurl</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-clone">clone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-deploy">deploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-git">git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-help">help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-init">init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-newinstance">newinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-plan">plan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-run">run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-undeploy">undeploy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#unfurl-version">version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-vs">Unfurl vs. …</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#ansible">Ansible</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#terraform">Terraform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#tosca-orchestrators-e-g-cloudify-ystia-orchestrator">TOSCA Orchestrators (e.g. Cloudify, Ystia Orchestrator)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#unfurl-concepts">Unfurl Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#from-the-tosca-specification">From the TOSCA Specification:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#unfurl-specific">Unfurl specific</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#processing-model">Processing Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#operations-and-tasks">Operations and tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html#imports">Imports</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processing.html">Processing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#yaml-pre-processing-with-merge-directives">YAML pre-processing with merge directives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#restoring-merge-directives">Restoring merge directives</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="processing.html#eval-expressions">Eval expressions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#expression-syntax">Expression Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#function-syntax">Function Syntax</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#semantics">Semantics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="processing.html#special-keys">Special keys</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration Files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#files">Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#manifest-yaml">manifest.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">manifest.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#changelog-yaml">changelog.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">changelog.yaml</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#unfurl-yaml">unfurl.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">unfurl.yaml</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sections">Sections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#instance">Instance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#import">Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#status">Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#job-record">Job Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#task-record">Task Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#implementation-definition">implementation definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changes">Changes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#definitions">Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#enums-and-simple-types">Enums and Simple Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#readystate">readyState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#state">state</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#changeid">changeId</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#timestamp">Timestamp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generic-version-identifier">Generic Version Identifier</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#reusable-helper-definitions">Reusable helper definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#instances">instances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#attributes">attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#atomic">atomic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#namedobject">namedObject</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#schema">schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.manifest">Manifest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.configurator">Configurators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.runtime">Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.eval">Eval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.support">Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.job">Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.plan">Plan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.localenv">Localenv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.init">Init</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-unfurl.util">Util</a></li>
+</ul>
+</li>
+</ul>
+
+              </div>
+            
+          
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="processing.html"
+                        title="previous chapter">Processing</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="api.html"
+                        title="next chapter">Python API</a></p>
+<div id="searchbox" style="display: none">
+    <form class="form search" action="search.html" method="get">
+      <input type="text" name="q" class="form-control" placeholder="Search..." />
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+</div>
+
+<script type="text/javascript">$('#searchbox').show(0);</script>
+  <ul class="this-page-menu list-unstyled text-right">
+    <li><a href="_sources/jsonschema.rst.txt"
+           rel="nofollow">Show Source</a></li>
+  </ul>
+        </div>
+      </div> 
+
+      <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body">
+            
+  <div class="section" id="configuration-files">
+<h1>Configuration Files<a class="headerlink" href="#configuration-files" title="Permalink to this headline">¶</a></h1>
+<p>Unfurl’s configuration files are validated according to the JSON schemas described below.
+(Note: Required properties are in <strong>bold</strong>.)</p>
+<div class="section" id="files">
+<h2>Files<a class="headerlink" href="#files" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="manifest-yaml">
+<h3>manifest.yaml<a class="headerlink" href="#manifest-yaml" title="Permalink to this headline">¶</a></h3>
+<div class="highlight-YAML notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">VERSION</span>
+<span class="nt">kind</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">Manifest</span>
+<span class="nt">imports</span><span class="p">:</span>
+  <span class="nt">name</span><span class="p">:</span> <span class="c1"># manifest to represent as a resource</span>
+    <span class="nt">file</span><span class="p">:</span> <span class="c1"># if is missing, manifest must declared in local config</span>
+    <span class="nt">repository</span><span class="p">:</span>
+    <span class="nt">resource</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">name</span> <span class="c1"># default is root</span>
+    <span class="nt">attributes</span><span class="p">:</span> <span class="c1"># queries into manifest</span>
+    <span class="nt">properties</span><span class="p">:</span> <span class="c1"># expected JSON schema for attributes</span>
+  <span class="c1"># local and secret are special cases that must be defined in the local config</span>
+  <span class="nt">local</span><span class="p">:</span>
+   <span class="nt">properties</span><span class="p">:</span>
+     <span class="nt">name1</span><span class="p">:</span>
+       <span class="nt">type</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">string</span>
+       <span class="l l-Scalar l-Scalar-Plain">default</span>
+   <span class="nt">required</span><span class="p">:</span>
+  <span class="nt">secret</span><span class="p">:</span>
+   <span class="nt">properties</span><span class="p">:</span>
+     <span class="nt">name1</span><span class="p">:</span>
+       <span class="nt">type</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">string</span>
+       <span class="l l-Scalar l-Scalar-Plain">default</span>
+     <span class="c1"># save-digest: true</span>
+     <span class="c1"># prompt: true</span>
+     <span class="c1"># readonly: true</span>
+   <span class="nt">required</span><span class="p">:</span>
+
+<span class="nt">spec</span><span class="p">:</span>
+  <span class="nt">service_template</span><span class="p">:</span>
+    <span class="c1"># &lt;tosca service template&gt;</span>
+  <span class="nt">inputs</span><span class="p">:</span>
+  <span class="nt">instances</span><span class="p">:</span>
+    <span class="nt">name</span><span class="p">:</span>
+      <span class="nt">template</span><span class="p">:</span>
+      <span class="nt">implementations</span><span class="p">:</span>
+        <span class="nt">action</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">implementationName</span>
+  <span class="nt">implementations</span><span class="p">:</span>
+    <span class="nt">name1</span><span class="p">:</span>
+      <span class="l l-Scalar l-Scalar-Plain">className</span>
+      <span class="l l-Scalar l-Scalar-Plain">version</span>
+      <span class="l l-Scalar l-Scalar-Plain">operation</span>
+      <span class="l l-Scalar l-Scalar-Plain">inputs</span><span class="p p-Indicator">:</span>
+<span class="nt">status</span><span class="p">:</span>
+  <span class="nt">topology</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">repo:topology_template:revision</span>
+  <span class="nt">inputs</span><span class="p">:</span>
+  <span class="nt">outputs</span><span class="p">:</span>
+  <span class="nt">readyState</span><span class="p">:</span> <span class="c1">#, etc.</span>
+  <span class="nt">instances</span><span class="p">:</span>
+    <span class="nt">name</span><span class="p">:</span> <span class="c1"># root resource is always named &quot;root&quot;</span>
+      <span class="nt">template</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">repo:templateName:revision</span>
+      <span class="nt">attributes</span><span class="p">:</span>
+        <span class="nt">.interfaces</span><span class="p">:</span>
+          <span class="nt">interfaceName</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">foo.bar.ClassName</span>
+      <span class="nt">capabilities</span><span class="p">:</span>
+        <span class="p p-Indicator">-</span> <span class="nt">name</span><span class="p">:</span>
+          <span class="nt">attributes</span><span class="p">:</span>
+          <span class="l l-Scalar l-Scalar-Plain">operatingStatus</span>
+          <span class="nt">lastChange</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">changeId</span>
+      <span class="nt">requirements</span><span class="p">:</span>
+       <span class="p p-Indicator">-</span> <span class="nt">name</span><span class="p">:</span>
+         <span class="l l-Scalar l-Scalar-Plain">operatingStatus</span>
+         <span class="l l-Scalar l-Scalar-Plain">lastChange</span>
+      <span class="nt">readyState</span><span class="p">:</span>
+        <span class="nt">effective</span><span class="p">:</span>
+        <span class="nt">local</span><span class="p">:</span>
+        <span class="nt">lastConfigChange</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">changeId</span>
+        <span class="nt">lastStateChange</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">changeId</span>
+      <span class="l l-Scalar l-Scalar-Plain">priority</span>
+    <span class="nt">resources</span><span class="p">:</span>
+      <span class="nt">child1</span><span class="p">:</span>
+        <span class="c1"># ...</span>
+<span class="l l-Scalar l-Scalar-Plain">repositories</span>
+<span class="nt">changeLog</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">changes.yaml</span>
+<span class="nt">latestChange</span><span class="p">:</span>
+  <span class="nt">jobId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">1</span>
+  <span class="nt">startCommit</span><span class="p">:</span> <span class="s">&#39;&#39;</span>
+  <span class="nt">startTime</span><span class="p">:</span>
+  <span class="nt">specDigest</span><span class="p">:</span>
+  <span class="nt">lastChangeId</span><span class="p">:</span>
+  <span class="nt">readyState</span><span class="p">:</span>
+    <span class="nt">effective</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">error</span>
+    <span class="nt">local</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">ok</span>
+</pre></div>
+</div>
+<div class="section" id="id1">
+<h4>manifest.yaml<a class="headerlink" href="#id1" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td colspan="7"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="8"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p><strong>apiVersion</strong></p></li>
+</ul>
+</td>
+<td><p>enum</p></td>
+<td colspan="6"><p>unfurl/v1alpha1</p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p><strong>kind</strong></p></li>
+</ul>
+</td>
+<td><p>enum</p></td>
+<td colspan="6"><p>Manifest</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="3"><ul class="simple">
+<li><p>imports</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="6"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>allOf</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="5"><p><a class="reference internal" href="##/definitions/namedobjects"><span class="std std-ref">namedObject</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>additionalProperties</p></td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/import"><span class="std std-ref">Import</span></a></p></td>
+</tr>
+<tr class="row-even"><td rowspan="10"><ul class="simple">
+<li><p><strong>spec</strong></p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="6"><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="9"><p>anyOf</p></td>
+<td rowspan="6"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td rowspan="6"><p>oneOf</p></td>
+<td rowspan="3"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><ul class="simple">
+<li><p>service_template</p></li>
+</ul>
+</td>
+<td colspan="2"><p>a TOSCA service template</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td rowspan="3"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><ul class="simple">
+<li><p>node_templates</p></li>
+</ul>
+</td>
+<td colspan="2"><p>TOSCA nodes templates</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="3"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="5"><p>properties</p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>inputs</p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/attributes"><span class="std std-ref">attributes</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>instances</p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/namedobjects"><span class="std std-ref">namedObject</span></a></p></td>
+</tr>
+<tr class="row-even"><td rowspan="8"><ul class="simple">
+<li><p>status</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="6"><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>default</p></td>
+<td colspan="6"><p>{}</p></td>
+</tr>
+<tr class="row-even"><td rowspan="6"><p>allOf</p></td>
+<td rowspan="5"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="5"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>topology</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="3"><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>inputs</p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/attributes"><span class="std std-ref">attributes</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>outputs</p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/attributes"><span class="std std-ref">attributes</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>instances</p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/instances"><span class="std std-ref">instances</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="5"><p><a class="reference internal" href="##/definitions/status"><span class="std std-ref">Status</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>latestChange</p></li>
+</ul>
+</td>
+<td colspan="7"><p><a class="reference internal" href="##/definitions/job"><span class="std std-ref">Job Record</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>changeLog</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="6"><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>changes</p></li>
+</ul>
+</td>
+<td colspan="7"><p><a class="reference internal" href="##/definitions/changes"><span class="std std-ref">Changes</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="changelog-yaml">
+<h3>changelog.yaml<a class="headerlink" href="#changelog-yaml" title="Permalink to this headline">¶</a></h3>
+<div class="highlight-YAML notranslate"><div class="highlight"><pre><span></span><span class="nt">manifest</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">manifest.yaml</span>
+<span class="nt">changes</span><span class="p">:</span>
+  <span class="p p-Indicator">-</span> <span class="nt">jobId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">1</span>
+    <span class="nt">startCommit</span><span class="p">:</span>
+    <span class="nt">endCommit</span><span class="p">:</span> <span class="s">&#39;&#39;</span>
+    <span class="nt">startTime</span><span class="p">:</span>
+    <span class="nt">specDigest</span><span class="p">:</span>
+    <span class="nt">tasksRun</span><span class="p">:</span>
+    <span class="nt">readyState</span><span class="p">:</span>
+      <span class="nt">effective</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">error</span>
+      <span class="nt">local</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">ok</span>
+  <span class="p p-Indicator">-</span> <span class="nt">changeId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">2</span>
+    <span class="l l-Scalar l-Scalar-Plain">startTime</span>
+    <span class="nt">parentId</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">1</span> <span class="c1"># allows execution plan order to be reconstructed</span>
+    <span class="l l-Scalar l-Scalar-Plain">previousId</span> <span class="c1"># XXX last time this configuration ran</span>
+    <span class="l l-Scalar l-Scalar-Plain">target</span>
+    <span class="l l-Scalar l-Scalar-Plain">readyState</span>
+    <span class="l l-Scalar l-Scalar-Plain">priority</span>
+    <span class="l l-Scalar l-Scalar-Plain">resource</span>
+    <span class="l l-Scalar l-Scalar-Plain">config</span>
+    <span class="l l-Scalar l-Scalar-Plain">action</span>
+    <span class="nt">implementation</span><span class="p">:</span>
+      <span class="nt">type</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">resource | artifact | class</span>
+      <span class="nt">key</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">repo:key#commitid | className:version</span>
+    <span class="l l-Scalar l-Scalar-Plain">inputs</span>
+    <span class="nt">dependencies</span><span class="p">:</span>
+      <span class="p p-Indicator">-</span> <span class="nt">ref</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">::resource1::key[~$val]</span>
+        <span class="nt">expected</span><span class="p">:</span> <span class="s">&quot;value&quot;</span>
+      <span class="p p-Indicator">-</span> <span class="nt">name</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">named1</span>
+        <span class="nt">ref</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">.configurations::foo[.operational]</span>
+        <span class="nt">required</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">true</span>
+        <span class="nt">schema</span><span class="p">:</span>
+          <span class="nt">type</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">array</span>
+    <span class="nt">changes</span><span class="p">:</span>
+      <span class="nt">resource1</span><span class="p">:</span>
+        <span class="nt">.added</span><span class="p">:</span> <span class="c1"># set if added resource</span>
+        <span class="nt">.status</span><span class="p">:</span> <span class="c1"># set when adding or removing</span>
+        <span class="nt">foo</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">bar</span>
+      <span class="nt">resource2</span><span class="p">:</span>
+        <span class="nt">.spec</span><span class="p">:</span>
+        <span class="nt">.status</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">notpresent</span>
+      <span class="nt">resource3/child1</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">+%delete</span>
+    <span class="nt">messages</span><span class="p">:</span> <span class="p p-Indicator">[]</span>
+</pre></div>
+</div>
+<div class="section" id="id2">
+<h4>changelog.yaml<a class="headerlink" href="#id2" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="3"><p>List of jobs ran with changes applied</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>manifest</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>changes</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/changes"><span class="std std-ref">Changes</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="unfurl-yaml">
+<h3>unfurl.yaml<a class="headerlink" href="#unfurl-yaml" title="Permalink to this headline">¶</a></h3>
+<div class="highlight-YAML notranslate"><div class="highlight"><pre><span></span><span class="nt">unfurl</span><span class="p">:</span>
+  <span class="nt">version</span><span class="p">:</span>
+
+<span class="nt">manifests</span><span class="p">:</span>
+  <span class="p p-Indicator">-</span> <span class="nt">file</span><span class="p">:</span>
+    <span class="nt">repository</span><span class="p">:</span>
+    <span class="c1"># default instance if there are multiple instances in that project</span>
+    <span class="c1"># (only applicable when config is local to a project)</span>
+    <span class="nt">default</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">True</span>
+    <span class="nt">environment</span><span class="p">:</span>
+    <span class="nt">local</span><span class="p">:</span>
+      <span class="nt">file</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">path</span>
+      <span class="nt">repository</span><span class="p">:</span>
+      <span class="nt">instance</span><span class="p">:</span> <span class="l l-Scalar l-Scalar-Plain">root</span>
+      <span class="c1"># or:</span>
+      <span class="nt">attributes</span><span class="p">:</span>
+        <span class="nt">inheritFrom</span><span class="p">:</span>
+    <span class="nt">secret</span><span class="p">:</span>
+
+<span class="nt">defaults</span><span class="p">:</span> <span class="c1"># used if the manifest isn&#39;t defined above</span>
+ <span class="nt">local</span><span class="p">:</span>
+ <span class="nt">secret</span><span class="p">:</span>
+</pre></div>
+</div>
+<div class="section" id="id3">
+<h4>unfurl.yaml<a class="headerlink" href="#id3" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="5"><p>Unfurl configuration file</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td colspan="4"><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td colspan="5"><p>properties</p></td>
+</tr>
+<tr class="row-even"><td rowspan="3"><ul class="simple">
+<li><p><strong>unfurl</strong></p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="3"><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td colspan="4"><p>properties</p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p><strong>version</strong></p></li>
+</ul>
+</td>
+<td colspan="3"><p><a class="reference internal" href="##/definitions/version"><span class="std std-ref">Generic Version Identifier</span></a></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="8"><ul class="simple">
+<li><p>manifests</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="3"><p><em>array</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="4"><p>items</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="6"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p><strong>file</strong></p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>default</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>boolean</em></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>local</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/import"><span class="std std-ref">Import</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>secret</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/import"><span class="std std-ref">Import</span></a></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="4"><ul class="simple">
+<li><p>defaults</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="3"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="4"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>local</p></li>
+</ul>
+</td>
+<td colspan="3"><p><a class="reference internal" href="##/definitions/import"><span class="std std-ref">Import</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>secret</p></li>
+</ul>
+</td>
+<td colspan="3"><p><a class="reference internal" href="##/definitions/import"><span class="std std-ref">Import</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="section" id="sections">
+<h2>Sections<a class="headerlink" href="#sections" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="instance">
+<span id="#/definitions/instance"></span><h3>Instance<a class="headerlink" href="#instance" title="Permalink to this headline">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td colspan="4"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td rowspan="9"><p>allOf</p></td>
+<td rowspan="8"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>template</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><ul class="simple">
+<li><p>attributes</p></li>
+</ul>
+</td>
+<td><p>default</p></td>
+<td><p>{}</p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p><a class="reference internal" href="##/definitions/attributes"><span class="std std-ref">attributes</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>instances</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/instances"><span class="std std-ref">instances</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>capabilities</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/instances"><span class="std std-ref">instances</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>requirements</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/instances"><span class="std std-ref">instances</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>imported</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="3"><p><a class="reference internal" href="##/definitions/status"><span class="std std-ref">Status</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="import">
+<span id="#/definitions/import"></span><span id="./manifest-schema.json#/definitions/import"></span><h3>Import<a class="headerlink" href="#import" title="Permalink to this headline">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="3"><p>Declare an instance imported from another manifest.</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>file</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>repository</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>instance</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>properties</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/attributes"><span class="std std-ref">attributes</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>attributes</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/attributes"><span class="std std-ref">attributes</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="status">
+<span id="#/definitions/status"></span><h3>Status<a class="headerlink" href="#status" title="Permalink to this headline">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="5"><ul class="simple">
+<li><p>readyState</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>effective</p></li>
+</ul>
+</td>
+<td><p><a class="reference internal" href="##/definitions/readystate"><span class="std std-ref">readyState</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>local</p></li>
+</ul>
+</td>
+<td><p><a class="reference internal" href="##/definitions/readystate"><span class="std std-ref">readyState</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>state</p></li>
+</ul>
+</td>
+<td><p><a class="reference internal" href="##/definitions/state"><span class="std std-ref">state</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>priority</p></li>
+</ul>
+</td>
+<td><p>enum</p></td>
+<td><p>ignore, optional, required</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>lastStateChange</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/changeid"><span class="std std-ref">changeId</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>lastConfigChange</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/changeid"><span class="std std-ref">changeId</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>additionalProperties</p></td>
+<td colspan="2"><p>True</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="job-record">
+<span id="#/definitions/job"></span><h3>Job Record<a class="headerlink" href="#job-record" title="Permalink to this headline">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td colspan="4"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td rowspan="11"><p>allOf</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="3"><p><a class="reference internal" href="##/definitions/status"><span class="std std-ref">Status</span></a></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="10"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>jobId</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/changeid"><span class="std std-ref">changeId</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>startCommit</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>startTime</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/timestamp"><span class="std std-ref">Timestamp</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>workflow</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>options</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>summary</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>specDigest</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>lastChangeId</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/changeid"><span class="std std-ref">changeId</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>endCommit</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="task-record">
+<span id="#/definitions/task"></span><h3>Task Record<a class="headerlink" href="#task-record" title="Permalink to this headline">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td colspan="6"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td rowspan="22"><p>allOf</p></td>
+<td rowspan="21"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="5"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p><strong>changeId</strong></p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/changeid"><span class="std std-ref">changeId</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>parentId</p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/changeid"><span class="std std-ref">changeId</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>target</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="3"><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>implementation</p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/configurationspec"><span class="std std-ref">implementation definition</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>inputs</p></li>
+</ul>
+</td>
+<td colspan="4"><p><a class="reference internal" href="##/definitions/attributes"><span class="std std-ref">attributes</span></a></p></td>
+</tr>
+<tr class="row-even"><td rowspan="3"><ul class="simple">
+<li><p>changes</p></li>
+</ul>
+</td>
+<td><p>default</p></td>
+<td colspan="3"><p>{}</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>allOf</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/namedobjects"><span class="std std-ref">namedObject</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>additionalProperties</p></td>
+<td><p><a class="reference internal" href="##/definitions/namedobjects"><span class="std std-ref">namedObject</span></a></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="9"><ul class="simple">
+<li><p>dependencies</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="3"><p><em>array</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="4"><p>items</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="7"><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>name</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>ref</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><ul class="simple">
+<li><p>expected</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>schema</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/schema"><span class="std std-ref">schema</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>required</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>boolean</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>messages</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td colspan="3"><p><em>array</em></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><ul class="simple">
+<li><p>result</p></li>
+</ul>
+</td>
+<td rowspan="2"><p>oneOf</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>enum</p></td>
+<td><p>skipped</p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="5"><p><a class="reference internal" href="##/definitions/status"><span class="std std-ref">Status</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="implementation-definition">
+<span id="#/definitions/configurationspec"></span><h3>implementation definition<a class="headerlink" href="#implementation-definition" title="Permalink to this headline">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>operation</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p><strong>className</strong></p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-odd"><td><ul class="simple">
+<li><p>majorVersion</p></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/version"><span class="std std-ref">Generic Version Identifier</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li><p>minorVersion</p></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="changes">
+<span id="#/definitions/changes"></span><span id="./manifest-schema.json#/definitions/changes"></span><h3>Changes<a class="headerlink" href="#changes" title="Permalink to this headline">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="4"><p>change log entry</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td colspan="3"><p><em>array</em></p></td>
+</tr>
+<tr class="row-odd"><td rowspan="2"><p>additionalItems</p></td>
+<td rowspan="2"><p>oneOf</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><a class="reference internal" href="##/definitions/job"><span class="std std-ref">Job Record</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><a class="reference internal" href="##/definitions/task"><span class="std std-ref">Task Record</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="definitions">
+<h2>Definitions<a class="headerlink" href="#definitions" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="enums-and-simple-types">
+<h3>Enums and Simple Types<a class="headerlink" href="#enums-and-simple-types" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="readystate">
+<span id="#/definitions/readystate"></span><h4>readyState<a class="headerlink" href="#readystate" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="2"><p>The operational status of the instance</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p>unknown, ok, degraded, error, pending, notpresent</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="state">
+<span id="#/definitions/state"></span><h4>state<a class="headerlink" href="#state" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="2"><p>the operational state of the instance</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p>initial, creating, created, configuring, configured, starting, started, stopping, deleting, error</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="changeid">
+<span id="#/definitions/changeid"></span><h4>changeId<a class="headerlink" href="#changeid" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p><em>number</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="timestamp">
+<span id="#/definitions/timestamp"></span><h4>Timestamp<a class="headerlink" href="#timestamp" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><p>format</p></td>
+<td><p>date-time</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="generic-version-identifier">
+<span id="#/definitions/version"></span><span id="./manifest-schema.json#/definitions/version"></span><h4>Generic Version Identifier<a class="headerlink" href="#generic-version-identifier" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td rowspan="2"><p>anyOf</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>string</em></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>type</p></td>
+<td><p><em>number</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="reusable-helper-definitions">
+<h3>Reusable helper definitions<a class="headerlink" href="#reusable-helper-definitions" title="Permalink to this headline">¶</a></h3>
+<div class="section" id="instances">
+<span id="#/definitions/instances"></span><h4>instances<a class="headerlink" href="#instances" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td rowspan="2"><p>allOf</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td colspan="2"><p><a class="reference internal" href="##/definitions/namedobjects"><span class="std std-ref">namedObject</span></a></p></td>
+</tr>
+<tr class="row-even"><td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>additionalProperties</p></td>
+<td><p><a class="reference internal" href="##/definitions/instance"><span class="std std-ref">Instance</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="attributes">
+<span id="#/definitions/attributes"></span><h4>attributes<a class="headerlink" href="#attributes" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>default</p></td>
+<td><p>{}</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p><a class="reference internal" href="##/definitions/namedobjects"><span class="std std-ref">namedObject</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="atomic">
+<span id="#/definitions/atomic"></span><h4>atomic<a class="headerlink" href="#atomic" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="2"><p>indicates these properties must be set all at once or replaced</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td><p><em>object</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="namedobject">
+<span id="#/definitions/namedobjects"></span><h4>namedObject<a class="headerlink" href="#namedobject" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="3"><p>constrains how properties are named</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>propertyNames</p></td>
+<td><p>pattern</p></td>
+<td><p>^[A-Za-z_][A-Za-z0-9_-]*$</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="schema">
+<span id="#/definitions/schema"></span><h4>schema<a class="headerlink" href="#schema" title="Permalink to this headline">¶</a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td colspan="2"><p>a JSON Schema definition</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td><p><em>object</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="clearer"></div>
+      </div>
+    </div>
+<footer class="footer d-flex justify-content-between flex-wrap">
+    <div class="copyright">
+        <div>&copy; Copyright 2019, Adam Souzis.</div>
+      <div>Generated by <a href="http://sphinx.pocoo.org/">Sphinx</a> 2.4.0 using <a href="https://github.com/myyasuda/sphinxbootstrap4theme">sphinxbootstrap4theme</a> 0.6.0.</div>
+    </div>
+    <div>
+        <a href="#" class="btn btn-primary btn-sm" role="botton">Back to top</a>
+    </div>
+</footer>
+  </body>
+</html>
