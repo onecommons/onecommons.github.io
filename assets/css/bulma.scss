@@ -31,6 +31,40 @@ $navbar-background-color: $tan;
 
 @import "bulma";
 @import "rouge-github";
+// from Scriptor theme https://github.com/JustGoodThemes/Scriptor-Jekyll-Theme
+// Font.
+$font: (
+  primary: ("Lato","Helvetica Neue",Helvetica,sans-serif),
+  secondary: ("Noto Serif",Georgia,serif)
+);
+
+// Palette.
+{% assign accent = site.accent_color | default: '#2d72d9' %}
+$palette: (
+  accent:    {{ accent }},
+  primary:   #6b747a,
+  secondary: #2c343c,
+  meta:      #9ba6ad,
+  border:    #d7d7d7,
+  bg:        #fbfbfb
+);
+@import "functions";
+@import "icons";
+@import "content";
+@import "site-footer";
+// from 'general':
+/* Text meant only for screen readers */
+.screen-reader-text {
+  border: 0 none;
+  clip: rect(1px, 1px, 1px, 1px);
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute !important;
+  width: 1px;
+}
+
+
 
 .project {
   background-color: $darktan;

@@ -11,6 +11,19 @@ collections:
 description: A cloud for the people, by the people, and of the people.
 theme: jekyll-theme-tactile
 google_analytics: UA-139138613-1
+plugins:
+  - jekyll-paginate
+
+# http://jekyllrb.com/docs/pagination/
+paginate: 3
+paginate_path: '/blog/page:num/'
+
+permalink: /:title
+
+footer:
+  content: "&copy; Adam Souzis all rights reserved."
+  has_social: true
+
 include:
-- _sources
-- _static
+  - _sources
+  - _static
