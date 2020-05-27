@@ -3,14 +3,17 @@ layout: cw
 title: Offices available at OneCommons
 ---
 
-We have a few dedicated desks available in our shared office. 
-We’re an informal and relaxed space with a mix of filmmakers, coders, contractors, and non-profits. 
+We have a two private offices available in our shared office. 
 
-The desk space is available for $350 per month. Month-to-month, with one month deposit.
+The smaller office is ideal for one or two individuals and the larger office can fit 4 desks with ample space between them.
 
-Skylights provide tons of natural light. We can provide desk, chair and monitor but you can bring your own if you like.
+We’re a small, shared office with a mix of filmmakers, consultants, and non-profits. 
 
-The office is conveniently located two blocks from the 24th Street Bart station, and the neighborhood is filled with cafes and a wide variety of restaurants for lunch. Local, real community!
+As San Francisco re-opens we have revamped our space to provide a safe, relaxing environment. 
+
+Skylights and high ceilings provide fresh air and tons of natural light. 
+
+The office is conveniently located on Mission Street, just two blocks from the 24th Street Bart station.
 
 ## Amenities
 
@@ -18,7 +21,7 @@ The office is conveniently located two blocks from the 24th Street Bart station,
 
 📶 WiFi
 
-🍴 Shared kitchen and communal dining area
+🍴 Kitchen and dining area
 
 🛋️ Reception/Lounge area
 
@@ -26,7 +29,7 @@ The office is conveniently located two blocks from the 24th Street Bart station,
 
 🚿 ADA compliant bathrooms with shower
 
-📞 Free use of shared conference rooms
+📞 Free use of conference rooms
 
 🧹 Cleaning twice a week
 
