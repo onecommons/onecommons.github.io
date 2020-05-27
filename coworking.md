@@ -1,6 +1,6 @@
 ---
 layout: cw
-title: Coworking at OneCommons
+title: Offices available at OneCommons
 ---
 
 We have a few dedicated desks available in our shared office. 
@@ -54,13 +54,19 @@ San Francisco, CA 94110</a>
   <div class="column"><img src='images/cw/front.jpeg'/></div>
 </div>
 <div class="columns">
-  <div class="column"><img src='images/cw/desk.jpeg'/></div>
+  <div class="column"><img src='images/cw/front-office.jpg'/></div>
   <div class="column"><img src='images/cw/room.jpeg'/></div>
 </div>
 <div class="columns">
-  <div class="column"><img src='images/cw/dining.jpeg'/></div>
-  <div class="column"><img src='images/cw/conf.jpeg'/></div>
+  <div class="column"><img src='images/cw/conf1.jpg'/></div>
+  <div class="column"><img src='images/cw/conf2.jpg'/></div>
 </div>
+
+<div class="columns">
+  <div class="column"><img src='images/cw/ari.jpg'/></div>
+  <div class="column"><img src='images/cw/dining.jpeg'/></div>
+</div>
+
 <div class="columns">
   <div class="column"><img src='images/cw/hall.jpeg'/></div>
   <div class="column"><img src='images/cw/kitchen.jpeg'/></div>
