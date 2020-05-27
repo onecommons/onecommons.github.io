@@ -3,7 +3,7 @@ layout: cw
 title: Offices available at OneCommons
 ---
 
-We have a two private offices available in our shared office. 
+We have two private offices available in our shared office. 
 
 The smaller office is ideal for one or two individuals and the larger office can fit 4 desks with ample space between them.
 
