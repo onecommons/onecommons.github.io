@@ -9,7 +9,7 @@ The smaller office is ideal for one or two individuals and the larger office can
 
 We’re a small, shared office with a mix of filmmakers, consultants, and non-profits. 
 
-As San Francisco re-opens we have revamped our space to provide a safe, relaxing environment. 
+As San Francisco re-opens we have revamped our space to help provide a safe, relaxing environment.
 
 Skylights and high ceilings provide fresh air and tons of natural light. 
 
