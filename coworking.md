@@ -3,9 +3,9 @@ layout: cw
 title: Offices available at OneCommons
 ---
 
-We have two private offices available in our shared office. 
+We have a private offices available in our shared office. 
 
-The smaller office is ideal for one or two individuals and the larger office can fit 4 desks with ample space between them.
+This 11' x 7.5' office is ideal for one or two individuals.
 
 We’re a small, shared office with a mix of filmmakers, consultants, and non-profits. 
 
@@ -53,12 +53,12 @@ San Francisco, CA 94110</a>
 ## Pics <span style="color: grey; font-size: small">(click to enlarge)</span>
 
 <div class="columns">
-  <div class="column"><img src='images/cw/lobby.jpeg'/></div>
-  <div class="column"><img src='images/cw/front.jpeg'/></div>
+  <div class="column"><img src='images/cw/art.jpg'/></div>
+  <div class="column"><img src='images/cw/facing-mission.jpg'/></div>
 </div>
 <div class="columns">
   <div class="column"><img src='images/cw/front-office.jpg'/></div>
-  <div class="column"><img src='images/cw/room.jpeg'/></div>
+  <div class="column"><img src='images/cw/deskview.jpg'/></div>
 </div>
 <div class="columns">
   <div class="column"><img src='images/cw/conf1.jpg'/></div>
