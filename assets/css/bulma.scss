@@ -10,13 +10,16 @@ Logo Dark Grey: #383838
 (Background) Light Green: #E8FDE3
 (Background) Tan: #FFF6E3
 */
+$beige: #FFFBF5;
+$blue: #91DDFF;
+$lightblue: #F1F9FF;
 
 $gray: #454C52;
 $red: #DB0000;
 $green: #E8FDE3;
 $purple: #403D58;
 $yellow: #FFD45E;
-$lightblue: #DEFDFF;
+/* $lightblue: #DEFDFF; */
 $tan: #FFF6E3;
 $darktan: #D1B379;
 $primary: $red;
@@ -26,8 +29,8 @@ $family-sans-serif: Muli, BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto
 $family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier, monospace;
 // $family-primary: Bitter, serif;
 $navbar-breakpoint: 800px;
-$body-background-color: $tan;
-$navbar-background-color: $tan;
+$body-background-color: $beige;
+$navbar-background-color: $beige;
 $navbar-box-shadow-size: 0;
 
 @import "bulma";
@@ -68,7 +71,6 @@ $palette: (
 
 
 .project {
-  background-color: $darktan;
   .htitle {
     color: $red;
     font-weight: bold;
@@ -78,19 +80,14 @@ $palette: (
   }
 }
 
-.concept > section, .redborder {
-  border-top: 1px solid $red;
-}
-
 .projects {
-  border-bottom: 1px solid $red;
   .older-projects {
     margin-bottom: 2rem;
   }
 }
 
 .gridpattern {
-  background-color: $tan;
+  background-color: $body-background-color;
   background-image: url(/images/gridpattern.svg);
   height: 10rem;
   width: 100%;
@@ -177,13 +174,19 @@ h1, h2, strong {
   border-radius: 16px;;
   align-self:flex-end;
   padding: 8px;
-  background-color: $red;
+  border-color: $red;
 }
 
 .feature-button a {
   @extend .button, .is-link;
   width: 100%;
-  background-color: $red;
+  border-color: $red;
+  background-color: inherit;
+  color: $red;
+}
+
+.feature-button a:hover {
+  color: $white;
 }
 
 .feature-image {
@@ -221,7 +224,7 @@ h1, h2, strong {
 }
 
 .washed {
-  background-color: $tan;
+  background-color: $beige;
 }
 
 .darktan {
