@@ -4,61 +4,6 @@
 
 
 @import "bulma";
-
-.top {
-  height: 75vh;
-  background-image: url(/images/oc_hero.svg);
-  background-attachment: fixed;
-  background-position: cover;
-  background-repeat: no-repeat;
-  .container {
-    left: 10vw;
-  }
-}
-
-.top-cta {
-  color: $white;
-  padding: .2rem 2rem;
-  background: linear-gradient(to right, $blue, $white 75%);
-  font-style: italic;
-  font-weight: bold;
-  font-size: max(3vw, 1rem);
-  text-shadow: 0px .5px $blue;
-}
-
-@include mobile {
-   .top-cta {
-     background: $blue;
-   }
-
-   .top {
-     background-image: url(/images/oc_hero_mobile.svg);
-     .container {
-     }
-  }
-}
-
-#navbar {
-  padding: 0px 1rem;
-  text-transform: uppercase;
-}
-
-/* t/b r/l */
-.defboxes {
-  margin: 3rem 2rem;
-}
-
-.defbox {
-  border: 2px solid black;
-  width: 200px;
-  height: 230px;
-  overflow: hidden;
-}
-
-.plus {
-  font-size: 48pt;
-}
-
 @import "rouge-github";
 // from Scriptor theme https://github.com/JustGoodThemes/Scriptor-Jekyll-Theme
 // Font.
@@ -81,6 +26,7 @@ $palette: (
 @import "icons";
 @import "content";
 @import "site-footer";
+
 // from 'general':
 /* Text meant only for screen readers */
 .screen-reader-text {
@@ -136,3 +82,68 @@ h1, h2, strong {
 .site-footer {
   text-align: center;
 }
+
+.top {
+  height: 75vh;
+  background-image: url(/images/oc_hero.svg);
+  background-attachment: fixed;
+  background-position: cover;
+  background-repeat: no-repeat;
+  @include until($tablet) {
+    background-image: url(/images/oc_hero_mobile.svg);
+  }
+  .container {
+    left: 10vw;
+  }
+}
+
+.top-cta {
+  color: $white;
+  padding: .2rem 2rem;
+  background: linear-gradient(to right, $blue, $white 75%);
+  font-style: italic;
+  font-weight: bold;
+  font-size: max(3vw, 1rem);
+  text-shadow: 0px .5px $blue;
+  @include until($tablet) {
+      background: $blue; 
+  }
+}
+
+#navbar {
+  padding: 0px 1rem;
+  text-transform: uppercase;
+}
+
+/* t/b r/l */
+.defboxes {
+  margin: 3rem 2rem;
+}
+
+.defbox {
+  // border: 2px solid black;
+  max-width: 50%;
+  background-color: $white;
+  // height: 230px;
+  // overflow: hidden;
+  box-shadow: 0px 3px 6px #00000029;
+  .defbox-title {
+    font: normal normal bold 40px/30px Open Sans;
+    border-bottom: 1px solid black;
+  }
+  .defbox-sub {
+    font-size: 15px;
+    span {
+      font-style: italic;
+      font-size: 30px;
+    }
+  }
+  p {
+
+  }
+}
+
+.plus {
+  font-size: 48pt;
+}
+
