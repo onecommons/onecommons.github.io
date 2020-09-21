@@ -1,0 +1,41 @@
+$black: #31394D;  /* was #656F6C; */
+$blue: #3CB8EF;
+
+$white: #F7FFFE;
+$beige: #FAFDFC;
+$unfurlbeige: #EDFCFA;
+$unfurlblue:  #00D2D9;
+$lightblue: #DDF7FA;
+$unfurllightblue: #A4F7F8;
+
+$textblue: $blue;
+/* $darkblue: #91DDFF;
+$textblue: #167394;
+$dark: $textblue;
+*/
+
+$gray: #454C52;
+$red: #DB0000;
+$green: #E8FDE3;
+$purple: #403D58;
+$yellow: #FFD45E;
+/* $lightblue: #DEFDFF; */
+$tan: #FFF6E3;
+$darktan: #D1B379;
+$link: $textblue;
+$text: $black;
+$border: $textblue;
+
+$family-sans-serif: "Open Sans", BlinkMacSystemFont, -apple-system, "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+$navbar-breakpoint: 600px;
+$scheme-main: $beige;
+$button-color: $white;
+$button-background-color: $blue;
+
+/* old */
+$family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier, monospace;
+// $family-primary: Bitter, serif;
+$navbar-breakpoint: 800px;
+$body-background-color: $beige;
+$navbar-background-color: $beige;
+$navbar-box-shadow-size: 0;

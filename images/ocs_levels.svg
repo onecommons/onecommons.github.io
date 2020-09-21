@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.3.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 976.9 548.1" style="enable-background:new 0 0 976.9 548.1;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#31394D;}
+	.st1{opacity:0.99;enable-background:new    ;}
+	.st2{fill:#3CB8EF;}
+	.st3{fill:#FFFFFF;}
+	.st4{font-family:'OpenSans-ExtraBold';}
+	.st5{font-size:30px;}
+	.st6{fill:#D9D9D9;}
+</style>
+<path id="Path_1461" class="st0" d="M396.1,281.6h-27.2V262h27.2v-26.9h19.7V262H443v19.6h-27.2V308h-19.7V281.6z"/>
+<path id="Path_1459" class="st0" d="M392.1,450.6h-27.2V431h27.2v-26.9h19.7V431H439v19.6h-27.2V477h-19.7V450.6z"/>
+<path id="Path_1460" class="st0" d="M695.1,450.6h-27.2V431h27.2v-26.9h19.7V431H742v19.6h-27.2V477h-19.7V450.6z"/>
+<g id="L1_L2_L3">
+	<g class="st1">
+	</g>
+</g>
+<g id="Group_1526">
+	<rect id="Rectangle_1231-4" x="156.5" y="46.1" class="st2" width="193" height="113"/>
+	<g id="CODE">
+		<text transform="matrix(1 0 0 1 210.61 116.72)" class="st3 st4 st5">CODE</text>
+	</g>
+</g>
+<g id="Group_1532">
+	<rect id="Rectangle_1231-5" x="156.5" y="215.1" class="st6" width="193" height="113"/>
+	<g id="CODE-2">
+		<text transform="matrix(1 0 0 1 211.61 285.72)" class="st3 st4 st5">CODE</text>
+	</g>
+</g>
+<g id="Group_1533">
+	<rect id="Rectangle_1231-6" x="156.5" y="384.1" class="st6" width="193" height="113"/>
+	<g id="CODE-3">
+		<text transform="matrix(1 0 0 1 210.61 450.71)" class="st3 st4 st5">CODE</text>
+	</g>
+</g>
+<g id="Group_1527">
+	<rect id="Rectangle_1234-3" x="456.5" y="215.1" class="st2" width="193" height="113"/>
+	<g id="DATA">
+		<text transform="matrix(1 0 0 1 509.43 285.86)" class="st3 st4 st5">DATA</text>
+	</g>
+</g>
+<g id="Group_1534">
+	<rect id="Rectangle_1234-4" x="456.5" y="384.1" class="st6" width="193" height="113"/>
+	<g id="DATA-2">
+		<text transform="matrix(1 0 0 1 510.43 452.85)" class="st3 st4 st5">DATA</text>
+	</g>
+</g>
+<g id="Group_1528">
+	<rect id="Rectangle_1233-2" x="755.5" y="384.1" class="st2" width="193" height="114"/>
+	<g id="HOSTING">
+		<text transform="matrix(1 0 0 1 780.48 454.13)" class="st3 st4 st5">HOSTING</text>
+	</g>
+</g>
+</svg>
