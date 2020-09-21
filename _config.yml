@@ -21,7 +21,7 @@ paginate_path: '/blog/page:num/'
 permalink: /:title
 
 footer:
-  content: "&copy; Adam Souzis all rights reserved."
+  content: "&copy; 2020 onecommons.org"
   has_social: true
 
 include:

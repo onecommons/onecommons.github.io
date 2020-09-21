@@ -30,7 +30,7 @@ $family-sans-serif: "Open Sans", BlinkMacSystemFont, -apple-system, "Ubuntu", "C
 $navbar-breakpoint: 600px;
 $scheme-main: $beige;
 $button-color: $white;
-$button-background-color: $blue;
+$button-background-color: $black;
 
 /* old */
 $family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier, monospace;
@@ -39,3 +39,10 @@ $navbar-breakpoint: 800px;
 $body-background-color: $beige;
 $navbar-background-color: $beige;
 $navbar-box-shadow-size: 0;
+
+a {
+  font-weight: bold;
+}
+.button {
+  text-transform: uppercase;
+}

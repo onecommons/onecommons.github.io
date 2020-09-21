@@ -10,7 +10,6 @@
   background-image: url(/images/oc_hero.svg);
   background-attachment: fixed;
   background-position: cover;
-  background-repeat: no-repeat;
   .container {
     left: 10vw;
   }
@@ -30,12 +29,6 @@
    .top-cta {
      background: $blue;
    }
-
-   .top {
-     background-image: url(/images/oc_hero_mobile.svg);
-     .container {
-     }
-  }
 }
 
 #navbar {
