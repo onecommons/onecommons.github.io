@@ -49,8 +49,16 @@ $palette: (
 .content {
   line-height: 1.6;
   color: #222;
-  padding: 2rem;
+  // padding: 2rem;
   margin: auto;
+  h1 {
+    font: normal normal bold 44px/60px Open Sans;
+    padding: 10px 10px 10px 20%;
+    height: 80px;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    background-color: #000000;
+  }
 }
 
 pre.citation {
@@ -60,7 +68,7 @@ pre.citation {
 }
 
 .markup {
-  max-width: 40rem;
+  // max-width: 40rem;
 }
 
 img {
@@ -154,10 +162,10 @@ h1, h2, strong {
   }
   .defbox-sub {
     margin-top: 12px;
-    font-size: 15px;
+    font-size: 16px;
     span {
       font-style: italic;
-      font-size: 30px;
+      font-size: 28px;
     }
   }
   p {
