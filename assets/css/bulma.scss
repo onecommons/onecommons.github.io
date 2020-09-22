@@ -24,6 +24,15 @@ $palette: (
 @import "content";
 @import "site-footer";
 
+@import "unfurlhero";
+.unfurl-hero .button {
+  background-color: $unfurlblue;
+  border-color: $unfurlblue;
+}
+.unfurl-hero-title {
+  padding: 1rem 1.5rem;
+}
+
 // from 'general':
 /* Text meant only for screen readers */
 .screen-reader-text {
@@ -173,6 +182,9 @@ h1, h2, strong {
 
 .button {
   text-transform: uppercase;
+  &:hover {
+    color: $white;
+  }
   a {
     color: inherit;
   }
