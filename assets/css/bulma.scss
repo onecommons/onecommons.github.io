@@ -120,6 +120,7 @@ h1, h2, strong {
   }
 }
 
+
 .top-cta {
   color: $white;
   padding: .2rem 2rem;
@@ -183,4 +184,13 @@ h1, h2, strong {
     padding: 20px;
     min-height: 300px;
   }
+}
+
+.checked-item {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: $textblue;
+}
+.checked-item::first-letter {
+  color: $black;
 }
