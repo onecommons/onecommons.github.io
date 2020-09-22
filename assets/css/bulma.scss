@@ -47,21 +47,22 @@ $palette: (
 
 .content {
   line-height: 1.6;
-  color: #222;
+  color: $black;
   margin: auto;
-  h1, h3 {
+
+  h1, h3.callout {
     margin-top: 40px;
     font: normal normal bold 44px/60px Open Sans;
     padding: 10px;
     height: 80px;
-    color: #FFFFFF;
+    color: white;
     &:after {
       content:'';
       position: absolute;
       left: 0;
       height: 80px;
       width: 100%;
-      background-color: #000000;
+      background-color: $black;
       z-index: -1;
       margin-top: -10px;
     }
@@ -70,11 +71,18 @@ $palette: (
     margin-top: 20px;
     font: normal normal bold 24px/34px Open Sans;
     height: 40px;
-    color: #FFFFFF;
-    &:after {
+    color: white;
+    background-color: $black;
+    &.callout {
+      margin-top: 20px;
+      font: normal normal bold 24px/34px Open Sans;
       height: 40px;
-      width: 40%;
-      margin-top: -5px;
+      background-color: inherit;
+      &:after {
+        height: 40px;
+        margin-top: -5px;
+        width: 40%;
+      }
     }
   }
   h2,h4,h5 {
@@ -87,7 +95,7 @@ $palette: (
   h5 {
     font: normal normal bold 20px/34px Open Sans
   }
-  
+
   table {
     border: 1px solid $blue;
     thead {
@@ -97,7 +105,7 @@ $palette: (
       }
     }
     td {
-      border: 1px solid $blue; 
+      border: 1px solid $blue;
     }
   }
 }
