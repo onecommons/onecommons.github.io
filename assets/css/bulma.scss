@@ -84,17 +84,33 @@ h1, h2, strong {
 }
 
 .top {
-  height: 75vh;
   background-image: url(/images/oc_hero.svg);
-  background-attachment: fixed;
-  background-position: cover;
   background-repeat: no-repeat;
+  background-size: cover;
+  background-color: $lightblue;
+  .has-logo {
+    left: 10vw;
+    img {
+      width: 300px;
+    }
+  }
   @include until($tablet) {
     background-image: url(/images/oc_hero_mobile.svg);
+    background-size: contain;
+    .has-logo {
+      img {
+        width: 360px;
+      }
+    }
   }
-  .container {
-    left: 10vw;
+  .button {
+    margin: 30vh auto 0;
+    border-radius: 5px;
+    box-shadow: 0px 6px 6px #0000006E;  
+    white-space: normal;
+    line-height: 1;
   }
+  
 }
 
 .top-cta {
@@ -103,9 +119,9 @@ h1, h2, strong {
   background: linear-gradient(to right, $blue, $white 75%);
   font-style: italic;
   font-weight: bold;
-  font-size: max(3vw, 1rem);
+  font-size: max(2.5vw, 1.2rem);
   text-shadow: 0px .5px $blue;
-  @include until($desktop) {
+  @include until($tablet) {
       background: $blue;
   }
 }
@@ -115,22 +131,19 @@ h1, h2, strong {
   text-transform: uppercase;
 }
 
-/* t/b r/l */
 .defboxes {
-  margin: 3rem 2rem;
+  margin-top: 100px;
+  min-height: 300px;
 }
-
 .defbox {
   @include clearfix;
   @include from($tablet) {
     float: left;
-    max-width: 44%;
+    max-width: 40%;
     min-height: 250px;
   }
   padding: 20px;
-  background-color: $white;
-  // height: 230px;
-  // overflow: hidden;
+  background-color: #fff;
   box-shadow: 0px 3px 6px #00000029;
   .defbox-title {
     span {
@@ -156,9 +169,11 @@ h1, h2, strong {
   background: none;
   box-shadow:none;
   text-align: center;
-  font-size: 48pt;
-  min-height: 40px;
+  font-size: 100px;
+  font-weight: 800;
+  padding: 0px 20px;
   @include from($tablet) {
+    padding: 20px;
     min-height: 300px;
   }
 }
