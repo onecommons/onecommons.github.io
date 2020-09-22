@@ -1,8 +1,6 @@
 ---
 ---
 @import "themevars";
-
-
 @import "bulma";
 @import "rouge-github";
 // from Scriptor theme https://github.com/JustGoodThemes/Scriptor-Jekyll-Theme
@@ -11,7 +9,6 @@ $font: (
   primary: ("Lato","Helvetica Neue",Helvetica,sans-serif),
   secondary: ("Noto Serif",Georgia,serif)
 );
-
 // Palette.
 {% assign accent = site.accent_color | default: '#2d72d9' %}
 $palette: (
@@ -39,18 +36,52 @@ $palette: (
   width: 1px;
 }
 
-
 .washed {
   background-color: $lightblue;
 }
 
-
 /* https://blog.koley.in/2019/339-bytes-of-responsive-css */
+
 .content {
   line-height: 1.6;
   color: #222;
-  padding: 2rem;
   margin: auto;
+  h1 {
+    margin-top: 40px;
+    font: normal normal bold 44px/60px Open Sans;
+    padding: 10px;
+    height: 80px;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    &:after {
+      content:'';
+      position: absolute;
+      left: 0;
+      height: 80px;
+      width: 100%;
+      background-color: #000000;
+      z-index: -1;
+      margin-top: -10px;
+    }
+  }
+  h3 {
+    margin-top: 40px;
+    font: normal normal bold 44px/60px Open Sans;
+    padding: 10px;
+    height: 80px;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    &:after {
+      content:'';
+      position: absolute;
+      left: 0;
+      height: 80px;
+      width: 50%;
+      background-color: #000000;
+      z-index: -1;
+      margin-top: -10px;
+    }
+  }
 }
 
 pre.citation {
@@ -60,7 +91,7 @@ pre.citation {
 }
 
 .markup {
-  max-width: 40rem;
+    max-width: 40rem;
 }
 
 img {
