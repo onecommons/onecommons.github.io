@@ -28,7 +28,7 @@ Small Body text example Lorem ipsum dolor sit amet, consectetuer adipiscing elit
 
 Small Body text with Italic lorem ipsum and an example of a link dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim
 
- More body text with *Italics*  and `monospace text` and words in *Bold* and here's a [link](https://docs.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax) and some code:
+ More body text with *Italics*  and `monospace text` and words in **Bold** and here's a [link](https://docs.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax) and some code:
 
 
  ```python

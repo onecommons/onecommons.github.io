@@ -36,6 +36,9 @@ $palette: (
   width: 1px;
 }
 
+.highlighter-rouge {
+  margin-bottom: 1rem;
+}
 .washed {
   background-color: $lightblue;
 }
@@ -83,6 +86,19 @@ $palette: (
   }
   h5 {
     font: normal normal bold 20px/34px Open Sans
+  }
+  
+  table {
+    border: 1px solid $blue;
+    thead {
+      th {
+        background-color: #000000;
+        color: $white;
+      }
+    }
+    td {
+      border: 1px solid $blue; 
+    }
   }
 }
 
@@ -137,6 +153,7 @@ h1, h2, strong {
     }
   }
   .button {
+    cursor: default;
     margin: 30vh auto 0;
     border-radius: 5px;
     box-shadow: 0px 6px 6px #0000006E;
