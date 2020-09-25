@@ -8,10 +8,17 @@
     href="{{ '/feed.xml' | absolute_url }}">
   <meta name="theme-color" content="#FAFDFC">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&family=Open+Sans+Condensed:wght@700&family=IBM+Plex+Mono&display=swap">
-
   <link rel="stylesheet" href="{{ '/assets/css/bulma.css?v=' | append: site.github.build_revision | relative_url }}">
   {% if page.permalink != "/index" and page.layout != "content" %}
   <link rel="stylesheet" href="{{ '/assets/css/old.css?v=' | append: site.github.build_revision | relative_url }}">
   {% endif %}
-  <link rel="shortcut icon" type="image/png" href="/favicon.png">
+  {% feed_meta %}
+  {% seo %}
+  <link rel="icon" href="/images/favicon_32px.png" sizes="32x32">
+  <link rel="icon" href="/images/favicon_128px.png" sizes="128x128">
+  <link rel="icon" href="/images/favicon_192px.png" sizes="192x192">
+  <link rel="icon" href="/images/favicon_228px.png" sizes="228x228">
+  <link rel="shortcut icon" sizes="196x196" href=“/images/favicon_196px.png">
+  <link rel="apple-touch-icon" href="/images/favicon_152px.png" sizes="152x152">
+  <link rel="apple-touch-icon" href="/images/favicon_180px.png" sizes="180x180">
 </head>
