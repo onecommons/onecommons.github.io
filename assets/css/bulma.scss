@@ -25,6 +25,7 @@ $palette: (
 @import "site-footer";
 
 @import "unfurlhero";
+
 .unfurl-hero .button {
   background-color: $unfurlblue;
   border-color: $unfurlblue;
@@ -58,6 +59,12 @@ $palette: (
 
 h2, h3 {
   font-weight: 600;
+}
+
+.content.markup {
+  @include until($tablet) {
+    padding: 0 20px;
+  } 
 }
 
 .content {
@@ -258,17 +265,46 @@ h1, h2, strong {
 
 .top .defboxes {
   margin-top: 100px;
+  .defbox {
+    @include from($tablet) {
+      float: left;
+      max-width: 42%;
+      min-height: 250px;
+    }  
+  }
 }
+
 .defboxes {
   min-height: 300px;
 }
-.defbox {
-  @include clearfix;
-  @include from($tablet) {
+.markup .defboxes {
+  max-width: 40rem;
+  .defbox {
+    max-width: 40rem;
     float: left;
     max-width: 42%;
-    min-height: 250px;
+    min-height: 18rem;
+    @include mobile {
+      float: none;
+      max-width: none;
+      min-height: auto;
+      margin-bottom: 20px;
+      &.plus {
+        padding:0;
+        min-height: auto;
+        line-height: 60px;
+        font-size: 60px;
+      }
+    }
+    .defbox-title {
+      span {
+        font: normal normal bold 30px/30px Open Sans;
+      }
+    }
   }
+}
+.defbox {
+  @include clearfix;
   padding: 20px;
   background-color: #fff;
   box-shadow: 0px 3px 6px #00000029;
