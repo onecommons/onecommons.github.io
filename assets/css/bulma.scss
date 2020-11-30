@@ -66,23 +66,27 @@ h2, h3 {
   margin: auto;
   color: $black;
 
-  h1, h3.callout {
-    margin-top: 40px;
+  h1, h3 {
     font: normal normal bold 44px/60px Open Sans;
-    padding: 10px;
-    height: 80px;
     color: white;
-    &:after {
-      content:'';
-      position: absolute;
-      left: 0;
+    background-color: $black;
+    padding: 10px;
+    &.callout {
+      margin-top: 40px;
       height: 80px;
-      width: 100%;
-      background-color: $black;
-      z-index: -1;
-      margin-top: -10px;
+      &:after {
+        content:'';
+        position: absolute;
+        left: 0;
+        height: 80px;
+        width: 100%;
+        background-color: $black;
+        z-index: -1;
+        margin-top: -10px;
+      }
     }
   }
+
   h3 {
     margin-top: 20px;
     font: normal normal bold 24px/34px Open Sans;
@@ -112,6 +116,10 @@ h2, h3 {
   }
   h5 {
     font: normal normal bold 20px/34px Open Sans
+  }
+
+  h1 + h1 {
+    margin-top: -1em !important;
   }
 
   table {
@@ -213,6 +221,13 @@ h1, h2, strong {
   @include until($tablet) {
       background: $blue;
   }
+  button {
+    @include from($tablet) {
+        background: $blue;
+    }
+    font-size: 70%;
+    height: 100%
+  }
 }
 
 #navbar {
@@ -220,15 +235,38 @@ h1, h2, strong {
   text-transform: uppercase;
 }
 
-.defboxes {
+.howitworks {
+  .column {
+    border: dotted;
+  }
+  @include from($tablet) {
+    .column + .column {
+      border-left: none;
+    }
+  }
+  @include mobile {
+    .column + .column {
+      border-top: none;
+    }
+  }
+
+  .column::first-letter {
+    font-size: 200%;
+    color: $blue;
+  }
+}
+
+.top .defboxes {
   margin-top: 100px;
+}
+.defboxes {
   min-height: 300px;
 }
 .defbox {
   @include clearfix;
   @include from($tablet) {
     float: left;
-    max-width: 40%;
+    max-width: 42%;
     min-height: 250px;
   }
   padding: 20px;
@@ -254,6 +292,10 @@ h1, h2, strong {
   }
 }
 
+.content .defbox .is-pulled-right {
+  display: none;
+}
+
 .plus {
   background: none;
   box-shadow:none;
@@ -274,4 +316,27 @@ h1, h2, strong {
 }
 .checked-item::first-letter {
   color: $black;
+}
+
+/* moved from old.scss, used on preview.html */
+
+.feature-title {
+  @extend .is-primary, .is-size-5, .has-text-weight-semibold;
+}
+
+.feature-button {
+  align-self:flex-end;
+  border-radius: 16px;
+  padding: 8px;
+  background-color: $black;
+}
+
+.feature-button a {
+  @extend .button, .is-link;
+  width: 100%;
+  background-color: inherit;
+}
+
+.feature-button a:hover {
+  color: $white;
 }

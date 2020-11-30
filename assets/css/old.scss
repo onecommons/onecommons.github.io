@@ -1,7 +1,8 @@
 ---
 ---
 @import "themevars";
-@import "bulma";
+@import "sass/utilities/_all";
+@import "sass/base/helpers";
 
 .navbar-item img.logo {
   max-height: inherit;
@@ -16,9 +17,7 @@
     color: $red;
    font-weight: bold;
   }
-  .hero {
-    padding: 2rem;
-  }
+  padding: 2rem;
 }
 
 .section, section {
@@ -54,27 +53,6 @@
   height: 30rem;
   margin-bottom: .5rem;
   font-size: 1.2rem;
-}
-
-.feature-title {
-  @extend .is-primary, .is-size-5, .has-text-weight-semibold;
-}
-
-.feature-button {
-  align-self:flex-end;
-  border-radius: 16px;
-  padding: 8px;
-  background-color: $black;
-}
-
-.feature-button a {
-  @extend .button, .is-link;
-  width: 100%;
-  background-color: inherit;
-}
-
-.feature-button a:hover {
-  color: $white;
 }
 
 .feature-image {
@@ -149,16 +127,6 @@
     color: white;
     background-color: rgba(white, 0.15);
     border: 1px solid rgba(white, 0.65);
-  }
-}
-
-.project {
-  .htitle {
-    color: $red;
-    font-weight: bold;
-  }
-  .hero {
-    padding: 2rem;
   }
 }
 
