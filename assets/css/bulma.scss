@@ -1,73 +1,146 @@
 ---
 ---
-
-/*
-Logo Red: #DB0000
-Logo Dark Grey: #383838
-(Button or Section) Dark Blue: #214862
-
-(Background) Light Blue: #DEFDFF
-(Background) Light Green: #E8FDE3
-(Background) Tan: #FFF6E3
-*/
-
-$gray: #454C52;
-$red: #DB0000;
-$green: #E8FDE3;
-$purple: #403D58;
-$yellow: #FFD45E;
-$lightblue: #DEFDFF;
-$tan: #FFF6E3;
-$darktan: #D1B379;
-$primary: $red;
-$link: $red;
-
-$family-sans-serif: Muli, BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
-$family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier, monospace;
-// $family-primary: Bitter, serif;
-$navbar-breakpoint: 800px;
-$body-background-color: $tan;
-$navbar-background-color: $tan;
-$navbar-box-shadow-size: 0;
-
+@import "themevars";
 @import "bulma";
 @import "rouge-github";
+// from Scriptor theme https://github.com/JustGoodThemes/Scriptor-Jekyll-Theme
+// Font.
+$font: (
+  primary: ("Lato","Helvetica Neue",Helvetica,sans-serif),
+  secondary: ("Noto Serif",Georgia,serif)
+);
+// Palette.
+{% assign accent = site.accent_color | default: '#2d72d9' %}
+$palette: (
+  accent:    {{ accent }},
+  primary:   #6b747a,
+  secondary: #2c343c,
+  meta:      #9ba6ad,
+  border:    #d7d7d7,
+  bg:        #fbfbfb
+);
+@import "functions";
+@import "icons";
+@import "content";
+@import "site-footer";
 
-.project {
-  background-color: $darktan;
-  .htitle {
-    color: $red;
-    font-weight: bold;
-  }
-  .hero {
-    padding: 2rem;
-  }
+@import "unfurlhero";
+
+.unfurl-hero .button {
+  background-color: $unfurlblue;
+  border-color: $unfurlblue;
+}
+.unfurl-hero-title {
+  padding: 4rem 1.5rem 3rem 1.5rem;
 }
 
-.concept > section, .redborder {
-  border-top: 1px solid $red;
+.unfurl-hero-footer {
+  padding: 0rem 1.5rem 2rem 1.5rem;
 }
 
-.projects {
-  border-bottom: 1px solid $red;
-  .older-projects {
-    margin-bottom: 2rem;
-  }
+// from 'general':
+/* Text meant only for screen readers */
+.screen-reader-text {
+  border: 0 none;
+  clip: rect(1px, 1px, 1px, 1px);
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute !important;
+  width: 1px;
 }
 
-.gridpattern {
-  background-color: $tan;
-  background-image: url(/images/gridpattern.svg);
-  height: 10rem;
-  width: 100%;
+.highlighter-rouge {
+  margin-bottom: 1rem;
+}
+.washed {
+  background-color: $lightblue;
 }
 
-/* https://blog.koley.in/2019/339-bytes-of-responsive-css */
+h2, h3 {
+  font-weight: 600;
+}
+
+.content.markup {
+  @include until($tablet) {
+    padding: 0 20px;
+  } 
+}
+
 .content {
+  /* next 2 lines inspired by https://blog.koley.in/2019/339-bytes-of-responsive-css */
   line-height: 1.6;
-  color: #222;
-  padding: 2rem;
   margin: auto;
+  color: $black;
+
+  h1, h3 {
+    font: normal normal bold 44px/60px Open Sans;
+    color: white;
+    background-color: $black;
+    padding: 10px;
+    &.callout {
+      margin-top: 40px;
+      height: 80px;
+      &:after {
+        content:'';
+        position: absolute;
+        left: 0;
+        height: 80px;
+        width: 100%;
+        background-color: $black;
+        z-index: -1;
+        margin-top: -10px;
+      }
+    }
+  }
+
+  h3 {
+    margin-top: 20px;
+    font: normal normal bold 24px/34px Open Sans;
+    height: 40px;
+    color: white;
+    background-color: $black;
+    padding: 0.3rem 0.6rem 2.4rem;
+    margin: 0 -0.6rem 0.6rem;
+    &.callout {
+      margin-top: 20px;
+      font: normal normal bold 24px/34px Open Sans;
+      height: 40px;
+      background-color: inherit;
+      &:after {
+        height: 40px;
+        margin-top: -5px;
+        width: 40%;
+      }
+    }
+  }
+  h2,h4,h5 {
+    font: normal normal bold 36px/46px Open Sans;
+    color: $blue;
+  }
+  h4 {
+    font: normal normal bold 24px/34px Open Sans;
+  }
+  h5 {
+    font: normal normal bold 20px/34px Open Sans
+  }
+
+  h1 + h1 {
+    margin-top: -1em !important;
+  }
+
+  table {
+    border: 1px solid $blue;
+    thead {
+      th {
+        background-color: #000000;
+        color: $white;
+      }
+    }
+    td {
+      border: 1px solid $blue;
+    }
+  }
 }
 
 pre.citation {
@@ -77,7 +150,7 @@ pre.citation {
 }
 
 .markup {
-  max-width: 40rem;
+    max-width: 40rem;
 }
 
 img {
@@ -85,148 +158,221 @@ img {
 }
 
 h1, h2, strong {
-  color: #111;
+  color: $black;
 }
 
 .navbar-item img.logo {
- max-height: inherit;
-}
-
-.biglogo {
-  height: 10rem;
+ max-height: 3rem;
 }
 
 .logo {
   width: 10rem;
 }
 
-.section, section {
-  padding: 1rem 1rem 1rem 1rem;
-  margin: 0rem 1rem 0rem 1rem;
+.site-footer {
+  text-align: center;
 }
 
-.header .highlight {
-  background-color: $yellow;
+.top {
+  background-image: url(/images/oc_hero.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: $lightblue;
+  .has-logo {
+    left: 10vw;
+    img {
+      width: 300px;
+    }
+  }
+  @include until($tablet) {
+    background-image: url(/images/oc_hero_mobile.svg);
+    background-size: contain;
+    .has-logo {
+      left: 0;
+      img {
+        width: 360px;
+      }
+    }
+  }
+  .button {
+    cursor: default;
+    margin: 30vh auto 0;
+    border-radius: 5px;
+    box-shadow: 0px 6px 6px #808080;
+    white-space: normal;
+    height: auto;
+    line-height: 1;
+  }
+
 }
 
-.principles {
-  h3 {
-   font-size: 1.2rem;
-   font-weight: bold;
+.button {
+  text-transform: uppercase;
+  &:hover {
+    color: $white;
+  }
+  a {
+    color: inherit;
   }
 }
 
-.under-clouds {
-  margin-top: -5rem;
-  margin-bottom: 2rem;
-}
-@include mobile {
-  .under-clouds {
-    margin-top: -2rem;
+
+.top-cta {
+  color: $white;
+  padding: .2rem 2rem;
+  background: linear-gradient(to right, $blue, $white 75%);
+  font-style: italic;
+  font-weight: bold;
+  font-size: max(2.5vw, 1.2rem);
+  text-shadow: 0px .5px $blue;
+  @include until($tablet) {
+      background: $blue;
+  }
+  button {
+    @include from($tablet) {
+        background: $blue;
+    }
+    font-size: 70%;
+    height: 100%
   }
 }
 
-.feature {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 30rem;
-  margin-bottom: .5rem;
-  font-size: 1.2rem;
+#navbar {
+  padding: 0px 1rem;
+  text-transform: uppercase;
 }
+
+.howitworks {
+  .column {
+    border: dotted;
+  }
+  @include from($tablet) {
+    .column + .column {
+      border-left: none;
+    }
+  }
+  @include mobile {
+    .column + .column {
+      border-top: none;
+    }
+  }
+
+  .column::first-letter {
+    font-size: 200%;
+    color: $blue;
+  }
+}
+
+.top .defboxes {
+  margin-top: 100px;
+  .defbox {
+    @include from($tablet) {
+      float: left;
+      max-width: 42%;
+      min-height: 250px;
+    }  
+  }
+}
+
+.defboxes {
+  min-height: 300px;
+}
+.markup .defboxes {
+  max-width: 40rem;
+  .defbox {
+    max-width: 40rem;
+    float: left;
+    max-width: 42%;
+    min-height: 18rem;
+    @include mobile {
+      float: none;
+      max-width: none;
+      min-height: auto;
+      margin-bottom: 20px;
+      &.plus {
+        padding:0;
+        min-height: auto;
+        line-height: 60px;
+        font-size: 60px;
+      }
+    }
+    .defbox-title {
+      span {
+        font: normal normal bold 30px/30px Open Sans;
+      }
+    }
+  }
+}
+.defbox {
+  @include clearfix;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0px 3px 6px #00000029;
+  .defbox-title {
+    span {
+      font: normal normal bold 36px/30px Open Sans;
+      padding-bottom: 5px;
+      border-bottom: 1px solid $black;
+    }
+  }
+  .defbox-sub {
+    margin-top: 12px;
+    font-size: 15px;
+    span {
+      font-style: italic;
+      font-size: 30px;
+    }
+  }
+  p {
+    margin-top: 6px;
+  }
+}
+
+.content .defbox .is-pulled-right {
+  display: none;
+}
+
+.plus {
+  background: none;
+  box-shadow:none;
+  text-align: center;
+  font-size: 100px;
+  font-weight: 800;
+  padding: 0px 20px;
+  @include from($tablet) {
+    padding: 20px;
+    min-height: 300px;
+  }
+}
+
+.checked-item {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: $textblue;
+}
+.checked-item::first-letter {
+  color: $black;
+}
+
+/* moved from old.scss, used on preview.html */
 
 .feature-title {
   @extend .is-primary, .is-size-5, .has-text-weight-semibold;
 }
 
 .feature-button {
-  border-radius: 16px;;
   align-self:flex-end;
+  border-radius: 16px;
   padding: 8px;
-  background-color: $red;
+  background-color: $black;
 }
 
 .feature-button a {
   @extend .button, .is-link;
   width: 100%;
-  background-color: $red;
+  background-color: inherit;
 }
 
-.feature-image {
-  min-width: 4rem;
-  align-self: flex-start;
-  img {
-    width: 96px;
-    height: 96px;
-  }
-}
-
-@include mobile {
-  .feature-image {
-    height: 10rem;
-    width: 10rem;
-    img {
-      width: 128px;
-      height: 128px;
-    }
-  }
-  .feature {
-    height: 17rem;
-    flex-direction: row;
-    align-items: normal;
-  }
-}
-
-@media screen and (max-width: 360px) {
-  .feature-image {
-    height: 13rem;
-  }
-  .feature {
-    height: 15rem;
-  }
-}
-
-.washed {
-  background-color: $tan;
-}
-
-.darktan {
-  background-color: $darktan;
-}
-
-.lightblue {
-  background-color: $lightblue;
-}
-
-.purple {
-  background-color: $purple;
-  color: white;
-  .highlight {
-    background-color: $red;
-  }
-  a {
-    color: white;
-    text-decoration: underline;
-  }
-  code {
-    color: white;
-    background-color: rgba(white, 0.15);
-    border: 1px solid rgba(white, 0.65);
-  }
-}
-
-.green {
-  background-color: $green;
-  .highlight {
-    background-color: $purple;
-  }
-  code {
-    color: white;
-    background-color: rgba(white, 0.15);
-    border: 1px solid rgba(white, 0.65);
-  }
-}
-
-.site-footer {
-  text-align: center;
+.feature-button a:hover {
+  color: $white;
 }

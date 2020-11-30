@@ -1,0 +1,144 @@
+---
+---
+@import "themevars";
+@import "sass/utilities/_all";
+@import "sass/base/helpers";
+
+.navbar-item img.logo {
+  max-height: inherit;
+}
+
+.biglogo {
+  height: 10rem;
+}
+
+.project {
+  .htitle {
+    color: $red;
+   font-weight: bold;
+  }
+  padding: 2rem;
+}
+
+.section, section {
+  padding: 1rem 1rem 1rem 1rem;
+  margin: 0rem 1rem 0rem 1rem;
+}
+
+.header .highlight {
+  background-color: $yellow;
+}
+
+.principles {
+  h3 {
+   font-size: 1.2rem;
+   font-weight: bold;
+  }
+}
+
+.under-clouds {
+  margin-top: -5rem;
+  margin-bottom: 2rem;
+}
+@include mobile {
+  .under-clouds {
+    margin-top: -2rem;
+  }
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 30rem;
+  margin-bottom: .5rem;
+  font-size: 1.2rem;
+}
+
+.feature-image {
+  min-width: 4rem;
+  align-self: flex-start;
+  img {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@include mobile {
+  .feature-image {
+    height: 10rem;
+    width: 10rem;
+    img {
+      width: 128px;
+      height: 128px;
+    }
+  }
+  .feature {
+    height: 17rem;
+    flex-direction: row;
+    align-items: normal;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .feature-image {
+    height: 13rem;
+  }
+  .feature {
+    height: 15rem;
+  }
+}
+
+.washed {
+  background-color: $beige;
+}
+
+.darktan {
+  background-color: $darktan;
+}
+
+.lightblue {
+  background-color: $lightblue;
+}
+
+.purple {
+  background-color: $purple;
+  color: white;
+  .highlight {
+    background-color: $red;
+  }
+  a {
+    color: white;
+    text-decoration: underline;
+  }
+  code {
+    color: white;
+    background-color: rgba(white, 0.15);
+    border: 1px solid rgba(white, 0.65);
+  }
+}
+
+.green {
+  background-color: $green;
+  .highlight {
+    background-color: $purple;
+  }
+  code {
+    color: white;
+    background-color: rgba(white, 0.15);
+    border: 1px solid rgba(white, 0.65);
+  }
+}
+
+.projects {
+  .older-projects {
+    margin-bottom: 2rem;
+  }
+}
+
+.gridpattern {
+  background-color: $body-background-color;
+  background-image: url(/images/gridpattern.svg);
+  height: 10rem;
+  width: 100%;
+}

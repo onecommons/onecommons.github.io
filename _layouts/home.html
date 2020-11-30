@@ -1,19 +1,14 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
-  {% include head.html %}
+{% include head.html %}
   <body>
-    <section class="section washed">
-    <div class=container>
-    <div class="columns is-mobile">
-    <div class="column is-three-quarters">
-      <a href="/index">
-        <img class="biglogo" alt="OneCommons Home" src="./images/onecommons_logo.svg" />
-      </a>
-    </div>
-    <div class="column">
-    <nav id="navbar" class="navbar has-shadow is-pulled-right is-spaced" role="navigation" aria-label="main navigation">
-    <div class="container">
+    <nav id="navbar" class="navbar has-shadow has-text-weight-bold" role="navigation" aria-label="main navigation">
+      <div class="container">
       <div class="navbar-brand">
+        <a class="navbar-item" href="/">
+          <img class='logo' alt="OneCommons Home" width=110  height=54 src="/images/onecommons_logo.svg" />
+        </a>
+
         <div role="button" aria-label="menu" aria-expanded="false" id="navbarBurger" class="navbar-burger burger" data-target="navMenuIndex">
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
@@ -21,28 +16,23 @@
         </div>
       </div>
 
+
       <div id="navMenuIndex" class="navbar-menu">
-        <div class="navbar-start">
-          <a class="navbar-item" href='preview'>
-            The Concept
+        <div class="navbar-end">
+          <a class="navbar-item" href='/blog'>
+            Blog
           </a>
-          <a class="navbar-item" href='about'>
+          <a class="navbar-item" href='/about'>
             About
           </a>
         </div>
       </div>
     </div>
     </nav>
-    </div>
-  </div>
-  </section>
+
   {{ content }}
 
-      <footer class="site-footer">
-        {% if site.github.is_project_page %}
-          <span class="site-footer-owner"><a href="{{ site.github.repository_url }}">{{ site.github.repository_name }}</a> is maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a>.</span>
-        {% endif %}
-      </footer>
+      {% include footer.html %}
 
     {% if site.google_analytics %}
       <script type="text/javascript">

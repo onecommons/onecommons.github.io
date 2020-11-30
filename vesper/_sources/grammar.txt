@@ -63,8 +63,8 @@ This grammar file is machine generated.
                     : |`expression` "not" "in" `expression`
                     : |`expression` "not" "in" "(" `exprlist` ")"
                     : |"not" `expression`
-                    : |"-" `expression` 
-                    : |"+" `expression` 
+                    : |"-" `expression`
+                    : |"+" `expression`
      sortexplist    : `sortexplist` "," `sortexp`
                     : |`sortexp`
                     : |`empty`
@@ -80,7 +80,7 @@ This grammar file is machine generated.
      listconstructitem : `expression`
      exprlist       : `exprlist` "," `expression`
                     : |`expression`
-     keywordarg     : `name` "=" `expression`  
+     keywordarg     : `name` "=" `expression`
      sortexp        : `expression`
                     : |`expression` "asc"
                     : |`expression` "desc"
@@ -150,4 +150,3 @@ This grammar file is machine generated.
 
 
 ..  colophon: this doc was generated with "python doc/source/gengrammardoc.py > doc/source/grammar.rst"
-

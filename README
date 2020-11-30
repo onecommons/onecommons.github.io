@@ -10,4 +10,10 @@ https://kramdown.gettalong.org/quickref.html (see also https://gist.github.com/a
 
 This site is built using the Bulma CSS framwork (https://bulma.io/).
 
-The `unfurl` docs directory is updated with: cp -R .tox/docs/html/\* unfurl
+Layout:
+
+* "base" and derived "default" have the "onecommons experiment" nav
+
+* "home" (and derived "content", "post", "tags") have the latest nav
+
+* "cw" and "comingsoon" (unused) are stand-along
