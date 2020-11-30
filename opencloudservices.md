@@ -114,6 +114,18 @@ Level 2: [Wikipedia](https://wikipedia.org) releases both its source code and it
 
 Level 3: [Mastodon](https://joinmastodon.org/) micro-blogging; [Matrix](https://matrix.org/) chat; [git](https://git-scm.com/) is as a stand-alone service (but not [gitlab.com](https://www.gitlab.com), which is a proprietary service despite depending on git and the open source gitlab software).
 
+### Building a Free and Open Cloud
+
+The Internet as we know it exists today because network providers have agreed to freely exchange the data packets between them and these peering arrangements form the backbone of the Internet. We can envision Open Cloud Services having something like these peering arrangements between them, forming a network from which an open cloud emerges.
+
+The ability of cloud infrastructure and SaaS services to easily interconnect through APIs built on standard protocols is already one of the key reasons cloud technology has come to dominate but with open cloud services these abilities are turbocharged. Open Cloud Services can integrate much more deeply and with greater agility. Its open source code provides transparency; open data means their data can be shared and integrated; open hosting enables them to be remixed and relocated.
+
+The guarantees provides by open cloud services already enable an implicit sharing of code and data but the adoption of standard peering arrangements or protocols between open cloud services that automated establishing connections and data sharing will accelerate the emergence of an open cloud.  As these networks of services form, with the connections and operational data themselves open, these aggregations will function as open cloud services themselves, enabling higher-level (and likely more end-user focused) services to build on top of them. 
+
+For example, a service that aggregates and processes data might rely on variety of other services for database servers, data processing and machine learning. Another service want to leverage both the data and the data processing infrastructure for some other purpose. With proprietary services, the business that developed this infrastructure has to make the business decision that they want to make this available then invest in building a commercial offering. Anyone using that platform is now the dependent on the whims of that company. A network of Open Cloud services eliminate these frictions and business risks. Any participating service is free to discover, connect to, adapt and build on any other service.
+
+This example also illustrates how the more services that are available and interconnected, the more data that is pooled together, the more the open cloud can achieve the same economics of scale and network effects (the more people use it, the more useful it becomes) that has driven the consolidation of Internet around a few big players.
+
 ### Why?
 
 As we can see, building an open cloud service that is fully free is quite an ambition undertaking. Why should we bother? 
@@ -133,84 +145,52 @@ As an individual choice this is well and good but as a long term strategy for op
 
 If we don't want user-facing open source software to go the way of sewing -- an interesting hobby a few of us occasionally enjoy but basically no one personally relies on when we wake up in the morning -- then we need to figure how to move it to the cloud in a way that is sustainable without compromising the freedoms it affords.
 
-* provide a funding model open source development
+__And of course__: provide a way for open source development to [make money](cloudfunding).
 
 #### Why the World Needs Open Cloud Services
 
-* enable same [kind](./networkeffects) of openness and collaboration that enabled the Internet and Linux to replace proprietary alternatives.
+Open Cloud Services expand the reach and accessibility of open source software and make it available to more people and in more areas of their life and work. It will empowers users with more control over their data and provide a platform where the technologies and practices of open collaboration can reach new domains and markets.
 
-__Bring the Benefits of Open Source Home__ 
-* empower the user's control of their data
-* technology and practices for collaboration
+Finally, the introduction bears repeating: 
 
-* And perhaps most important of all: help to enable the creation of an Internet driven by peer production and shared values and goals instead of commercial interests.
-
+If we build an open cloud then not only can we create an alternative to the big tech monopolies but we can provide a foundation for more sustainable, equitable, and meaningful economy. A bold claim for sure, but "the cloud" is everywhere: as the [IoT (Internet of things)](https://en.wikipedia.org/wiki/Internet_of_things), behind machines learning and AI, as [XaaS ("Everything as a Service")](https://ieeexplore.ieee.org/document/7214098). Broadly speaking, "the cloud" is about the virtualization and automation of services and know-how -- and as it develops hand-in-hand with technologies such as robotics, 3D printing, and lights out manufacturing, the cloud will encroach more and more on the "real-world" economy. 
+This is a future with tremendous risks but also tremendous rewards if we build a cloud that rewards openness, collaboration and individual autonomy.
 
 ### How?
 
+How can we go from this sketch of an idea to a vibrant cloud of open services? Here are some of the things that need to be build for this to happen.
+
 #### Licenses and Guidelines
 
-* Open Data
-"Viral"/share-and-share-alike licenses. Date is transformed or aggregated. 
+Having a consistent set of licenses and policies for open cloud services is important for interoperability, sharing, and trust. The latter is worth highlighting: the trust that comes from its rights and guarantees along with the transparency of open source code is a crucial advantage of the open cloud.
+
+* Open Data: There are many existing [open data licenses](https://opendefinition.org/licenses/) which need to be evaluated against different scenarios and uses cases. Questions such as: "What happens when data is transformed or aggregated by a service?" will need to be answered.
 * End-user licenses with privacy guarantees.
-* Licenses for CloudFunding
-* Governance: open, democratic
+* Licenses for "peering" and cloud funding
 
 #### Technology and Protocols
 
-Existing protocols and de-facto standards: OAuth and OpenId; Swagger and OpenAPIs; Kubernetes for cloud native integration; as well as emerging standards like DIDs and TOSCA.
+In order for open cloud services to reach their full potential we have to develop new 
+technologies, standards and protocols. Here are some of the key ones:
 
-Discovery: needed for the "freedom zero" -- access to the source code
-Packaging: for reproducible deployments
-
-For decentralization:
-- share & remix location independent services
-- reproducible deployments
-
-[DataCommons](./datacommons)
-
-Collaboration
-
-Initial focus is building working implementations to surface requirements and experiment with different approaches
+* Discovery and packaging: For enable "freedom zero", access, we'll need standard ways to discover and present a service's source code and data.
+* Peering: We'll need protocols for establishing and maintaining the peering arrangements described above. If open cloud services are open to each other there will need to be a way to pass on the costs incurred through usage, so these protocols will need address that.
+* [Cloud funding](cloudfunding): Open Cloud Services need the right financial incentives to thrive.
+* Collaboration: To support building and running cloud services that are fully open manner we'll need technology that applies open source development processes and workflows to all aspects of operations.
+* [DataCommons](./datacommons) To fully leverage the possibilities of open data, we'll need protocols that provides ubiquitous access while maintaining user privacy and control.
+* [Decentralization](decentralization): To support fully open hosting we'll need technology that supports sharing and remixing location independent services.
 
 #### Unfurl Ensembles
 
 Here at OneCommons we building the tools to make this a reality, starting with [Unfurl](https://www.unfurl.run). Unfurl is a tool for managing and deploying your online infrastructure.
 Its core technology are "ensembles": git repositories that package open cloud services.
-They are designed to be the building blocks of an open, reproducible, and decentralized cloud infrastructure.
-Ensembles are designed to be reproducible, relocatable and shareable.
-Ensembles can be started, stopped, backed up, restored, migrated, cloned and forked.
+They are designed to be the building blocks of an open and decentralized cloud infrastructure:
+reproducible, relocatable and shareable. They can be started, stopped, backed up, restored, migrated, cloned and forked.
 
-Ensembles provide the following tools for building an open cloud service:
-* Immutable history (cf. gitops, block chain, event source) stored in git -- enables a code open source development workflow, even for "day two" management.
-* Visibility and Transparency
-* open source development workflow (cloud as code)
-* reproducible, location independent
-* decentralization via a notion of a persistent identity that is defined not by a network location controlled by some entity but rather by a reproducible state. 
-
-#### CloudFunding
-
-Open Cloud Services need the right financial incentives
-
-Running a service requires time and money -- can we build sustainable and competitive business models that rewards openness at all levels? One based on democratic and decentralized governance? 
-
-### Building a free and open cloud
-
-The Internet as we know it exists today because network providers have agreed to freely exchange the data packets between them and these peering arrangements form the backbone of the Internet. We can envision Open Cloud Services having something like these peering arrangements between them, forming a network from which an open cloud emerges.
-
-The ability of cloud infrastructure and SaaS services to easily interconnect through APIs built on standard protocols is already one of the key reasons cloud technology has come to dominate but with open cloud services these abilities are turbocharged. Open Cloud Services can integrate much more deeply and with greater agility. Its open source code provides transparency; open data means their data can be shared and integrated; open hosting enables them to be remixed and relocated.
-
-The guarantees provides by open cloud services already enable an implicit sharing of code and data but the adoption of standard peering arrangements or protocols between open cloud services that automated establishing connections and data sharing will accelerate the emergence of an open cloud.  As these networks of services form, with the connections and operational data themselves open, these aggregations will function as open cloud services themselves, enabling higher-level (and likely more end-user focused) services to build on top of them. 
-
-For example, a service that aggregates and processes data might rely on variety of other services for database servers, data processing and machine learning. Another service want to leverage both the data and the data processing infrastructure for some other purpose. With proprietary services, the business that developed this infrastructure has to make the business decision that they want to make this available then invest in building a commercial offering. Anyone using that platform is now the dependent on the whims of that company. A network of Open Cloud services eliminate these frictions and business risks. Any participating service is free to discover, connect to, adapt and build on any other service.
-
-This example also illustrates how the more services that are available and interconnected, the more data that is pooled together, the more the open cloud can achieve the same economics of scale and network effects (the more people use it, the more useful it becomes) that has driven the consolidation of Internet around a few big players.
-
-A core component of any arrangement:
-
-* OCS pass-through hosting costs + management fees: we want open cloud services to be open to each other but obviously there needs to be way to pass on the costs incurred through that usage.
-
-* the OCS "pledge" at least 10% goes to open source dependencies... See [Cloud funding](cloudfunding).
+Ensembles provide:
+* Immutable history stored in git -- enabling an open source development workflow for running live services, including "day two" management.
+* Visibility and transparency by providing a consistent interface for discovery.
+* Decentralization via a notion of a persistent identity that is defined not by a network location controlled by some entity but rather by a reproducible state. 
 
 ### Related work
 
@@ -244,3 +224,13 @@ Google touts the [open cloud](https://cloud.google.com/open-cloud) as a reason t
 "Open is about the power to pick up and move your app. An open cloud is grounded in a belief that being tied to a particular cloud shouldn’t get in the way of achieving your goals."
 
 Obviously this is a much more limited vision than what we are contemplating here -- it is equivalent to the second freedom for open hosting. Nonetheless, this "openness enables faster innovation, tighter security, and offers freedom from vendor lock-in. Google believes openness matters more in the cloud than ever." And so do we!
+
+## Get started
+
+Intrigued? Here's some things you can do to make the Open Cloud a reality:
+
+* [Give us Feedback](join) Join the community designing this.
+
+* [Build ensembles](https://unfurl.run) There are already thousands of open cloud services out there, especially at level 1. Let's package them up and make them discoverable.
+
+* [Join Us!](join) Make this part of your vocation. Contracts available on a project basis (all open source of course) or become part of the founding team of our early stage startup dedicated to making this a reality.

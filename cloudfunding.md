@@ -5,7 +5,7 @@ layout: content
 
 To flourish, Open Cloud Services need the right financial incentives. Key requirements for a successful revenue model are:
 
-**Rewards openness** Incentives should reward sharing and re-use, not maximizing control. Supports open source in general.
+**Rewards openness** Incentives should reward sharing and re-use, not maximizing control. And to support open source in general.
 
 **Competitive** Financial returns should have the potential to be competitive with proprietary alternatives to participants throughout the value chain. Leverage the advantages of the open source model. Capable of attracting sufficient investment.
 
@@ -35,9 +35,7 @@ Luckily cloud services are inherently metered and usage based so we have a natur
 
 The OneCommons platform (itself an Open Cloud Service of course!) lets developers share open cloud services and users discover and deploy them on different cloud providers.
 
-Both ensembles and packages
-
-A "gratuity" is added but user can choose which projects to split this.
+A "gratuity" is added but user can choose which projects (which can be any open source project the service depends on) to split it with.
 Similarly, projects that make a minimal revenue have a requirement to share a portion their revenue with the projects that they dependent on but they too can just which of those projects to commit to. 
 
 By letting all participants choose which projects to fund these fees serve more like investments than payments.
@@ -71,7 +69,7 @@ Distributing these transactions between payment services appears to be an ideal 
 
 ## Design Notes
 
-The focus has been on a system that works for two very different kind of "users" (in order of priority):
+The focus has been on a system that works for two very different kind of users:
 
 1. Enable individuals to be compensated for their time so they have the freedom to devote themselves to the open source projects they are passionate about.
 
@@ -91,55 +89,3 @@ First is that the very act of assigning a dollar value to code undermines open s
 Second, proper pricing is difficult to do well and even if done well from a market perspective it can easily lead to the perception of unfairness -- which would surely undermine the motivation to freely contribute.
 
 Third, the risk of fragmentation -- any mechanism that assigned a price to individual services or contributions would beg comparison with alternative mechanisms that could lead to competing pricing regimes. Such fragmentation would undermine one of the major benefits of openness and open source: universal availability and the network effects realized by that ubiquity.
-
-{::comment}
-Efficiency: reduce costs and open up markets and redistribute revenue throughout value chain.
-
-## Allocation straw-man
-
-## SaaS Royalty license structure
-
-## tithe? tax? surcharge? gratuity? license fee?
-
-## Interoperability / Decentralization
-
-At the front-end, customer payment goes to the licensor for each app used assuming each app consumes the taxes resource. Sub-licensing seems cumbersome, so the end-customer is licensing all the components. Licenses need to understand when it is a component in a dependent position.
-
-Interoperability simply requires allocated payment to be transferred from one licensor to another and seems ideal for a decentralized ledger. This opens the door to using smart contracts to find consensus allocation strategies among dependencies.
-
-ISSUE: default strategy makes it hard to have other allocation strategies -- 50% for the front-end project is a high bar to overcome.
-
-
-# old DELETE ME soon
-# How it works
-
-Imagine an open SAAS service that wants to split the income it earns with the 
-contributors to all the open source projects the service depends on. 
-
-Is there a formula that could achieve broad consensus on?
-
-How much?
-
-* Total payment: Reimbursement for effort, plus upside bonus
-  - How to determine that?
-* Rate of payment: how to allocate... how to measure contributions?
-
-# possible metrics
-* resource consumption
-* code coverage
-* dependency hierarchy? revenue provider chooses first tier?
-50%/50% then percentage of amount due?
-
-To who?
-
-## For starters...
-
-OneCommons hosting puts aside a percentage in a pool.
-
-## Decentralized
-
-"This document is a straw-man proposal.  It does not contain enough
-   details to implement the protocol, and is currently intended to spark
-   discussions on the approach it is taking."
-
-{:/comment}
