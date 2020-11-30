@@ -1,3 +1,7 @@
+---
+layout: content
+---
+
 ## Be realistic — demand the impossible
 
 Congratulations! If you are reading this you've stumbled upon a semi-private preview of our site.
