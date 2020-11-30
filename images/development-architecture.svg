@@ -24,7 +24,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -39,17 +39,17 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="875"
-     inkscape:window-height="595"
+     inkscape:window-width="1175"
+     inkscape:window-height="689"
      id="namedview157"
      showgrid="false"
      fit-margin-top="0"
      fit-margin-left="0"
      fit-margin-right="0"
      fit-margin-bottom="0"
-     inkscape:zoom="0.32777778"
-     inkscape:cx="429.89895"
-     inkscape:cy="356.76507"
+     inkscape:zoom="0.89812383"
+     inkscape:cx="295.72185"
+     inkscape:cy="266.57169"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="0"
@@ -82,11 +82,6 @@
      inkscape:connector-curvature="0"
      id="path15"
      d="m 290.83071,304.81759 h 157.16534 v 57.5433 H 290.83071 Z" />
-  <path
-     style="fill:#000000;fill-rule:nonzero"
-     inkscape:connector-curvature="0"
-     id="path17"
-     d="m 307.51821,335.27485 v -1.57812 h 5.65625 v 4.95312 q -1.29688,1.04688 -2.6875,1.57813 -1.375,0.51562 -2.84375,0.51562 -1.96875,0 -3.57813,-0.84375 -1.60937,-0.84375 -2.42187,-2.4375 -0.8125,-1.59375 -0.8125,-3.5625 0,-1.95312 0.8125,-3.64062 0.8125,-1.6875 2.34375,-2.5 1.53125,-0.82813 3.51562,-0.82813 1.45313,0 2.625,0.46875 1.17188,0.46875 1.82813,1.3125 0.67187,0.82813 1.01562,2.17188 l -1.59375,0.4375 q -0.29687,-1.01563 -0.75,-1.59375 -0.4375,-0.59375 -1.26562,-0.9375 -0.82813,-0.34375 -1.84375,-0.34375 -1.20313,0 -2.09375,0.375 -0.89063,0.35937 -1.4375,0.96875 -0.53125,0.59375 -0.82813,1.3125 -0.51562,1.23437 -0.51562,2.6875 0,1.78125 0.60937,2.98437 0.625,1.20313 1.79688,1.79688 1.17187,0.57812 2.5,0.57812 1.14062,0 2.23437,-0.4375 1.09375,-0.45312 1.65625,-0.95312 v -2.48438 z m 8.05829,-6.23437 v -1.89063 h 1.64062 v 1.89063 z m 0,11.46875 v -9.67188 h 1.64062 v 9.67188 z m 7.72296,-1.46875 0.23438,1.45312 q -0.6875,0.14063 -1.23438,0.14063 -0.89062,0 -1.39062,-0.28125 -0.48438,-0.28125 -0.6875,-0.73438 -0.20313,-0.46875 -0.20313,-1.9375 v -5.57812 h -1.20312 v -1.26563 h 1.20312 v -2.39062 l 1.625,-0.98438 v 3.375 h 1.65625 v 1.26563 h -1.65625 v 5.67187 q 0,0.6875 0.0781,0.89063 0.0937,0.20312 0.28125,0.32812 0.20312,0.10938 0.57812,0.10938 0.26563,0 0.71875,-0.0625 z m 1.83954,1.46875 v -13.35938 h 9.65625 v 1.57813 h -7.875 v 4.09375 h 7.375 v 1.5625 h -7.375 v 4.54687 h 8.1875 v 1.57813 z m 12.19357,0 v -9.67188 h 1.46875 v 1.46875 q 0.5625,-1.03125 1.03125,-1.35937 0.48438,-0.32813 1.0625,-0.32813 0.82813,0 1.6875,0.53125 l -0.5625,1.51563 q -0.60937,-0.35938 -1.20312,-0.35938 -0.54688,0 -0.96875,0.32813 -0.42188,0.32812 -0.60938,0.89062 -0.28125,0.875 -0.28125,1.92188 v 5.0625 z m 5.90018,-6.5 q 0,-3.32813 1.78125,-5.20313 1.78125,-1.89062 4.60937,-1.89062 1.84375,0 3.32813,0.89062 1.48437,0.875 2.26562,2.46875 0.78125,1.57813 0.78125,3.57813 0,2.03125 -0.82812,3.64062 -0.8125,1.59375 -2.3125,2.42188 -1.5,0.82812 -3.25,0.82812 -1.875,0 -3.35938,-0.90625 -1.48437,-0.92187 -2.25,-2.5 -0.76562,-1.57812 -0.76562,-3.32812 z m 1.8125,0.0156 q 0,2.42188 1.29687,3.8125 1.29688,1.39063 3.26563,1.39063 2,0 3.28125,-1.40625 1.28125,-1.40625 1.28125,-3.98438 0,-1.625 -0.54688,-2.84375 -0.54687,-1.21875 -1.60937,-1.875 -1.0625,-0.67187 -2.375,-0.67187 -1.89063,0 -3.25,1.29687 -1.34375,1.28125 -1.34375,4.28125 z m 13.02707,10.1875 v -13.375 h 1.48437 v 1.25 q 0.53125,-0.73437 1.1875,-1.09375 0.67188,-0.375 1.625,-0.375 1.23438,0 2.17188,0.64063 0.95312,0.625 1.4375,1.79687 0.48437,1.15625 0.48437,2.54688 0,1.48437 -0.53125,2.67187 -0.53125,1.1875 -1.54687,1.82813 -1.01563,0.625 -2.14063,0.625 -0.8125,0 -1.46875,-0.34375 -0.65625,-0.34375 -1.0625,-0.875 v 4.70312 z m 1.48437,-8.48437 q 0,1.85937 0.75,2.76562 0.76563,0.89063 1.82813,0.89063 1.09375,0 1.875,-0.92188 0.78125,-0.9375 0.78125,-2.875 0,-1.84375 -0.76563,-2.76562 -0.75,-0.92188 -1.8125,-0.92188 -1.04687,0 -1.85937,0.98438 -0.79688,0.96875 -0.79688,2.84375 z" />
   <path
      style="fill:#eeece1;fill-rule:evenodd"
      inkscape:connector-curvature="0"
@@ -422,4 +417,45 @@
      inkscape:connector-curvature="0"
      id="path151"
      d="m 822.6918,491.19032 4.9552,13.61426 4.9552,-13.61426 z" />
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+     x="345.04526"
+     y="334.02484"
+     id="text887"><tspan
+       sodipodi:role="line"
+       id="tspan885"
+       x="345.04526"
+       y="344.41547" /></text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+     x="359.5567"
+     y="335.72797"
+     id="text891"><tspan
+       sodipodi:role="line"
+       id="tspan889"
+       x="359.5567"
+       y="346.11859" /></text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+     x="323.29947"
+     y="332.10297"
+     id="text895"><tspan
+       sodipodi:role="line"
+       id="tspan893"
+       x="323.29947"
+       y="342.49359" /></text>
+  <text
+     xml:space="preserve"
+     style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+     x="327.8028"
+     y="340.41507"
+     id="text899"><tspan
+       sodipodi:role="line"
+       id="tspan897"
+       x="327.8028"
+       y="340.41507"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start">Unfurl</tspan></text>
 </svg>
