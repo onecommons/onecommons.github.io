@@ -4,6 +4,19 @@
 @import "sass/utilities/_all";
 @import "sass/base/helpers";
 
+.concept>.hero {
+  background-image: url(/images/oc_hero_forthepeople.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: $lightblue;
+}
+
+@include from($tablet) {
+  #navbar {
+    padding-left: 1rem;
+  }
+}
+
 .navbar-item img.logo {
   max-height: inherit;
 }
