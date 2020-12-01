@@ -252,7 +252,7 @@ h1, h2, strong {
     color: $white;
   }
   button {
-    @include until(450px) {
+    @include until(460px) {
       display: none;
     }
     @include from($tablet) {
