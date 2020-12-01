@@ -8,7 +8,7 @@ layout: content
 {% include defboxes.html %}
 
 {:/}
-
+<br>
 <strong>Open Cloud Services are cloud services that provide the same openness and freedom to users and developers as open source software. They give you all the benefits of the cloud without compromising freedom and control.</strong>
 
 Open Cloud Services are to cloud services what open source is to code -- cloud services that are freely available, reusable, re-mixable and developed in the open.

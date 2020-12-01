@@ -46,21 +46,41 @@
   }
 }
 
+.feature-column {
+  position: relative;
+  .feature-button {
+    width: 90%;
+    position: absolute;
+    bottom: 5px;
+  }
+}
+
 .feature {
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 30rem;
+  // height: 30rem;
   margin-bottom: .5rem;
   font-size: 1.2rem;
+}
+.feature-title {
+  min-height: 3em;
+  line-height: 1.3em;
+  padding: 0.5em 0;
 }
 
 .feature-image {
   min-width: 4rem;
+  max-height:96px;
   align-self: flex-start;
   img {
     width: 96px;
     height: 96px;
+  }
+}
+.feature-content {
+  div {
+    padding-bottom: 2.6em;
   }
 }
 
@@ -74,9 +94,17 @@
     }
   }
   .feature {
-    height: 17rem;
+    // height: 17rem;
     flex-direction: row;
     align-items: normal;
+    .feature-title {
+      min-height: 2em;
+    }
+    .feature-content {
+      div {
+        min-height: 5em;
+      }
+    }
   }
 }
 

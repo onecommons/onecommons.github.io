@@ -37,6 +37,9 @@ $palette: (
 .unfurl-hero-footer {
   padding: 0rem 1.5rem 2rem 1.5rem;
 }
+.projects .hero-foot {
+  text-align: center;
+}
 
 // from 'general':
 /* Text meant only for screen readers */
@@ -165,12 +168,21 @@ h1, h2, strong {
   color: $black;
 }
 
+.navbar-brand {
+  min-height: 4rem;
+}
+
 .navbar-item img.logo {
- max-height: 3rem;
+  max-height: 3rem;
 }
 
 .logo {
-  width: 10rem;
+  // width: 10rem;
+}
+.logo-item {
+  position: absolute;
+  left: 7px;
+  top: 0;
 }
 
 .site-footer {
@@ -214,9 +226,13 @@ h1, h2, strong {
   text-transform: uppercase;
   &:hover {
     color: $white;
+    
   }
   a {
     color: inherit;
+    &:hover {
+      color: $lightblue;
+    }
   }
 }
 
@@ -243,17 +259,19 @@ h1, h2, strong {
         background: $blue;
     }
     font-size: 70%;
-    height: 100%
+    height: 100%;
+    margin-top: -1px;
   }
 }
 
 
 #navbar {
-  padding: 0px 1rem;
+  padding: 0px 2rem 0 0;
   text-transform: uppercase;
 }
 
 .howitworks {
+  max-width: 40rem;
   .column {
     border: dotted;
   }
@@ -267,10 +285,10 @@ h1, h2, strong {
       border-top: none;
     }
   }
-
   .column::first-letter {
     font-size: 200%;
     color: $blue;
+    line-height: 1rem;
   }
 }
 
@@ -286,6 +304,7 @@ h1, h2, strong {
 }
 
 .defboxes {
+  @include clearfix;
   min-height: 300px;
 }
 .markup .defboxes {
@@ -294,7 +313,8 @@ h1, h2, strong {
     max-width: 40rem;
     float: left;
     max-width: 42%;
-    min-height: 18rem;
+    min-height: 19rem;
+
     @include mobile {
       float: none;
       max-width: none;
@@ -320,9 +340,10 @@ h1, h2, strong {
   background-color: #fff;
   box-shadow: 0px 3px 6px #00000029;
   .defbox-title {
+    padding-bottom: 5px;
+    padding-top: 1rem;
     span {
       font: normal normal bold 36px/30px Open Sans;
-      padding-bottom: 5px;
       border-bottom: 1px solid $black;
     }
   }
@@ -352,7 +373,7 @@ h1, h2, strong {
   padding: 0px 20px;
   @include from($tablet) {
     padding: 20px;
-    min-height: 300px;
+    line-height: 13rem;
   }
 }
 
@@ -372,9 +393,9 @@ h1, h2, strong {
 }
 
 .feature-button {
-  align-self:flex-end;
+  // align-self:flex-end;
   border-radius: 16px;
-  padding: 8px;
+  // padding: 8px;
   background-color: $black;
 }
 
@@ -386,4 +407,8 @@ h1, h2, strong {
 
 .feature-button a:hover {
   color: $white;
+}
+
+.htitle {
+  padding-bottom: 2rem;
 }
