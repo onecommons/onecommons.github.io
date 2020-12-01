@@ -2,7 +2,7 @@
 layout: content
 ---
 
-## Be realistic — demand the impossible
+## Be realistic. <br /><span style="color: black;">Demand the impossible!</span>
 
 Congratulations! If you are reading this you've stumbled upon a semi-private preview of our site.
 
@@ -40,8 +40,8 @@ Or contact me at adam@onecommons.org
 </div>
 <div class="mc-field-group input-group">
     <strong>Email Format </strong>
-    <ul><li><input type="radio" value="html" name="EMAILTYPE" id="mce-EMAILTYPE-0"><label for="mce-EMAILTYPE-0">html</label></li>
-<li><input type="radio" value="text" name="EMAILTYPE" id="mce-EMAILTYPE-1"><label for="mce-EMAILTYPE-1">text</label></li>
+    <ul><li><input type="radio" value="html" name="EMAILTYPE" id="mce-EMAILTYPE-0"><label for="mce-EMAILTYPE-0"> html</label></li>
+<li><input type="radio" value="text" name="EMAILTYPE" id="mce-EMAILTYPE-1"><label for="mce-EMAILTYPE-1"> text</label></li>
 </ul>
 </div>
 	<div id="mce-responses" class="clear">

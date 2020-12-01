@@ -64,7 +64,7 @@ h2, h3 {
 .content.markup {
   @include until($tablet) {
     padding: 0 20px;
-  } 
+  }
 }
 
 .content {
@@ -72,6 +72,10 @@ h2, h3 {
   line-height: 1.6;
   margin: auto;
   color: $black;
+
+  h1 {
+    text-align: center;
+  }
 
   h1, h3 {
     font: normal normal bold 44px/60px Open Sans;
@@ -228,7 +232,13 @@ h1, h2, strong {
   @include until($tablet) {
       background: $blue;
   }
+  a {
+    color: $white;
+  }
   button {
+    @include until(450px) {
+      display: none;
+    }
     @include from($tablet) {
         background: $blue;
     }
@@ -236,6 +246,7 @@ h1, h2, strong {
     height: 100%
   }
 }
+
 
 #navbar {
   padding: 0px 1rem;
@@ -270,7 +281,7 @@ h1, h2, strong {
       float: left;
       max-width: 42%;
       min-height: 250px;
-    }  
+    }
   }
 }
 
