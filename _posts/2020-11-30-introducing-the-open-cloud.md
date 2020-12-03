@@ -12,7 +12,7 @@ We are very excited to be launching a brand new [onecommons.org](/) and its comp
 
 <!--more-->
 
-Last year we launched OneCommons to present our [vision](preview) of a free and open cloud. As 2021 approaches, we've redesigned it to introduce [open cloud services](opencloudservices) and the technology to build them.
+Last year we launched OneCommons to present our [vision](preview) of a free and open cloud. Since then we've been focusing on building a practical path to make it a reality and, as 2021 approaches, we've redesigned the site to introduce [open cloud services](opencloudservices) and the technology to build them.
 
 [Unfurl](https://unfurl.run) is our tool for creating ensembles, a building block for developing open cloud services, and more generally just an awesome tool for managing your cloud infrastructure. It's still in its infancy and we still need to write lots of documentation but there's no doubt it *does some stuff* so please check it out.
 
