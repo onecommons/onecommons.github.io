@@ -4,13 +4,15 @@ layout: content
 
 ## Be realistic. <br /><span style="color: black;">Demand the impossible!</span>
 
-Congratulations! If you are reading this you've stumbled upon a semi-private preview of our site.
-
 Bold? Yes. But this will happen if enough of us strive to make it happen.
 
-Sign up below to get invited to the private alpha release of the OneCommons development platform.
+Soon we are going to launch our permanent sign up page but in the meantime please join our mailing list below or contact us at hello@onecommons.org if you are interested in:
 
-Or contact me at adam@onecommons.org
+* Joining the discussion designing the open cloud.
+
+* Get invited to the private alpha release of the OneCommons development platform.
+
+* Join Us! Make this part of your vocation. We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team. 
 
 <div> 
 <link href="//cdn-images.mailchimp.com/embedcode/classic-10_7.css" rel="stylesheet" type="text/css">

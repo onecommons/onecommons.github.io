@@ -61,5 +61,5 @@ We need the same economics of scale and network effects (the more people use it,
 How can we get from here to there?
 
 * The [cloud platform](cloud) should work with today's open source web applications with minimal effort.
-* A staged [roadmap](./roadmap) that provides immediate value even at the earliest stages.
+* A staged [roadmap](./introducing-the-open-cloud) that provides immediate value even at the earliest stages.
 * [Incentivize](economics#commoncents-tokens) early adopters.
