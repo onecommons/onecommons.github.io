@@ -53,6 +53,10 @@ $palette: (
   width: 1px;
 }
 
+.black-text {
+  color: $black;
+}
+
 .highlighter-rouge {
   margin-bottom: 1rem;
 }
@@ -191,6 +195,8 @@ h1, h2, strong {
 
 .site-footer {
   text-align: center;
+  color: $beige;
+  background-color: $black;
 }
 
 .top {

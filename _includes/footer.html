@@ -1,11 +1,10 @@
 <footer class="site-footer">
-  <div class="offsite-links">
-      {% include social.html %}
-  </div>
   <div class="footer-bottom">
-    <div class="site-info">
-      {{ site.footer.content | markdownify }}
-    </div><!-- .site-info -->
-    <a href="#page" id="back-to-top" class="back-to-top"><span class="screen-reader-text">Back to the top </span>&#8593;</a>
+    <span class="site-info">
+      {{ site.footer.content }}
+    </span><!-- .site-info -->
+    <span class="offsite-links">
+        {% include social.html %}
+    </span>
   </div><!-- .footer-bottom -->
 </footer><!-- .site-footer -->

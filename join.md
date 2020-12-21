@@ -2,7 +2,7 @@
 layout: content
 ---
 
-## Be realistic. <br /><span style="color: black;">Demand the impossible!</span>
+## Be realistic. <br /><span class="black-text">Demand the impossible!</span>
 
 Bold? Yes. But this will happen if enough of us strive to make it happen.
 
