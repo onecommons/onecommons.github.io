@@ -26,6 +26,25 @@ $palette: (
 
 @import "unfurlhero";
 
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+
+  > nav {
+    flex: 0 0 auto;
+  }
+  > .content {
+    flex: 1 0 auto;
+  }
+  > footer {
+    flex-shrink: 0;
+  }
+}
+
 .unfurl-hero .button {
   background-color: $unfurlblue;
   border-color: $unfurlblue;
@@ -37,8 +56,19 @@ $palette: (
 .unfurl-hero-footer {
   padding: 0rem 1.5rem 2rem 1.5rem;
 }
-.projects .hero-foot {
+
+.hero-foot {
   text-align: center;
+}
+
+.platform  {
+  padding: 0px;
+  figure  {
+    a {
+      background-color: $lightblue;
+    }
+  }
+
 }
 
 // from 'general':
@@ -60,6 +90,7 @@ $palette: (
 .highlighter-rouge {
   margin-bottom: 1rem;
 }
+
 .washed {
   background-color: $lightblue;
 }
@@ -274,17 +305,30 @@ h1, h2, strong {
   }
 }
 
+.straw-man-bar {
+  color: #24292e;
+  background-image: linear-gradient(#fffbdd, #fffbdd);
+  position: relative;
+  padding: 20px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding-top: 8px!important;
+  padding-bottom: 8px!important;
+}
 
 #navbar {
   padding: 0px 2rem 0 0;
   text-transform: uppercase;
 }
 
+.body-medium {
+  font-size: 18px;
+  padding-bottom: 1em;
+}
+
 .howitworks {
   max-width: 40rem;
-  .column {
-    border: dotted;
-  }
   @include from($tablet) {
     .column + .column {
       border-left: none;
@@ -294,12 +338,14 @@ h1, h2, strong {
     .column + .column {
       border-top: none;
     }
+    .step-image {
+      width: 400px;
+    }
   }
-  .column::first-letter {
-    font-size: 200%;
-    color: $blue;
-    line-height: 1rem;
-  }
+}
+
+.content .columns figure {
+  margin: 0px 0px;
 }
 
 .top .defboxes {
@@ -370,6 +416,18 @@ h1, h2, strong {
   }
 }
 
+:root {
+  --cloudfunding-hero-height: 334px;
+  --cloudfunding-hero-width: 550px;
+}
+
+@media screen and (max-width: 560px) {
+  :root {
+    --cloudfunding-hero-height: 220px;
+    --cloudfunding-hero-width: 363px;
+  }
+}
+
 .content .defbox .is-pulled-right {
   display: none;
 }
@@ -421,4 +479,16 @@ h1, h2, strong {
 
 .htitle {
   padding-bottom: 2rem;
+}
+
+.link { color: $textblue; cursor: pointer; }
+
+.list-head {
+  @extend .body-medium;
+  padding-bottom: 1em;
+
+  &::first-letter {
+    font-size: 30px;
+    color: $blue;
+  }
 }

@@ -6,8 +6,6 @@ date: 2020-11-30
 tags: []
 ---
 
-##### Or how I stopped worrying and learned to love the Cloud
-
 We are very excited to be launching a brand new [onecommons.org](/) and its companion site [unfurl.run](https://unfurl.run). 
 
 <!--more-->
