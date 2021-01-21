@@ -214,6 +214,10 @@ More generally, a business will have many motivations and considerations when de
 
 Just as importantly, cloud funding provides funding opportunities for smaller and noncommercial open source projects and enables individuals to be compensated for their time so they have the freedom to devote themselves to the open source projects they are passionate about.
 
+* Is this "open cloud service license" an open source license?
+
+The open cloud service license as described above is a license agreement for an on-demand service so conceptually and legally it can't qualify as an open source license. But it does make the open cloud service's code available under a permissive open source license while the service agreement is in effect.  And an open cloud service's code will always be available for use under its original open source license.
+
 ## Design Notes
 
 #### Critical Success Factors
