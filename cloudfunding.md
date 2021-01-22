@@ -176,7 +176,7 @@ We could support multiple service providers by developing a standard open cloud 
 
 Conceptually, that cloud services license commits the user to contributing to the cloud fund a percentage of the infrastructure costs of running the service. How that is actually accounted for depends on the nature of the service provider. A service provider that is a cloud infrastructure provider or integrates through cloud infrastructure providers' marketplaces can easily add a service charge. A service provider that supports on-premise installations might require per-cpu licensing with terms similar to enterprise software licenses. 
 
-If user wants to run an open cloud service without participating in cloud funding they of course can do so by using the service's code under the terms of their original open source licenses. So one way developers can encourage participation is by licensing their work under a restrictive open source license such as the AGPL.
+If user wants to run an open cloud service without participating in cloud funding they of course can do so by using the service's code under the terms of their original open source licenses. So one way developers can encourage participation is by licensing their work under a restrictive "copyleft" open source license such as the AGPL.
 
 Developers (or to be more precise, the work's copyright holder[^2]) who wish to participate in cloud-funding enter into a cloud-funding license with a service provider that gives the service provider the right to sublicense their work to users under the terms of the standard open cloud license. 
 
@@ -197,7 +197,7 @@ Of course it won't scale for each developer to have enter into agreements with e
 
 We don't! In the short term, on our platform these fees are bundled with the rest of the value it provides. Generalizing this position, all but the very largest IaaC and PaaS providers would be benefit from this ecosystem, so it is in their long-term interest to nudge their customers towards participation through means such as their fee structures. 
 
-Longer term, individual open source projects can choose to compel participation by leveraging the differences between permissive open source licenses and more restrictive licenses like AGPL, essentially charging for a more permissive license. And at scale, fees could be quite low and still viable in aggregate. In that scenario, indirect benefits (e.g. reputational, influence on the projects they depend on, etc.) would make participation worthwhile.
+Longer term, individual open source projects can choose to encourage participation by leveraging the differences between permissive open source licenses and more restrictive "copyleft" licenses like AGPL, essentially charging for a more permissive license. And at scale, fees could be quite low and still viable in aggregate. In that scenario, indirect benefits (e.g. reputational, influence on the projects they depend on, etc.) would make participation worthwhile.
 
 * How can you the determine the value of a contribution? / How can we figure out what a service or contribution is worth?
 
@@ -216,7 +216,7 @@ Just as importantly, cloud funding provides funding opportunities for smaller an
 
 * Is this "open cloud service license" an open source license?
 
-The open cloud service license as described above is a license agreement for an on-demand service so conceptually and legally it can't qualify as an open source license. But it does make the open cloud service's code available under a permissive open source license while the service agreement is in effect.  And an open cloud service's code will always be available for use under its original open source license.
+The open cloud service license as described above is a usage agreement for an on-demand service so conceptually and legally it can't qualify as an open source license. But it does provide that the open cloud service's code is available under a permissive open source license while the service agreement is in effect. And an open cloud service's code will always be available for use under its original open source license.
 
 ## Design Notes
 
