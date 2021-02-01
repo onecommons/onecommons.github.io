@@ -214,9 +214,17 @@ More generally, a business will have many motivations and considerations when de
 
 Just as importantly, cloud funding provides funding opportunities for smaller and noncommercial open source projects and enables individuals to be compensated for their time so they have the freedom to devote themselves to the open source projects they are passionate about.
 
+* It seems like projects lower down the dependency chain will likely only receive a small portion of the funds?
+
+Not necessarily -- projects deep in a web of dependencies tend to be more general and so they may receive funds from many sources even if each contribution is smaller. And projects below a minimum threshold will not need to split their share any further. But there will probably always be open source projects that will not participate because they won't earn enough for it to be worth it to them. In those cases the upstream projects will earn more, creating a market equilibrium that will shift as the total pool grows.
+
 * Is this "open cloud service license" an open source license?
 
 The open cloud service license as described above is a usage agreement for an on-demand service so conceptually and legally it can't qualify as an open source license. But it does provide that the open cloud service's code is available under a permissive open source license while the service agreement is in effect. And an open cloud service's code will always be available for use under its original open source license.
+
+* How does this compare to open source funding services like Tidelift or Open Collective?
+
+Services like Tidelift or Open Collective provide a means for someone to donate to an open source project. Cloud funding expands the source of funds by automatically charging a fee for the usage of an open cloud service. The funding will come from users that doesn't necessarily care about supporting open source, the service just needs to be worth the value it provides them.
 
 ## Design Notes
 
