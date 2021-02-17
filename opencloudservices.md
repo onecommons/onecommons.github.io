@@ -190,4 +190,4 @@ Intrigued? Here's some things you can do to make the Open Cloud a reality:
 
 * [Build ensembles](https://unfurl.run) There are already thousands of open cloud services out there, especially at level 1. Let's package them up and make them discoverable.
 
-* [Join Us!](join) We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team. 
+* [Join Us!](jobs) We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team. 

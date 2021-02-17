@@ -12,7 +12,7 @@ Soon we are going to launch our permanent sign up page but in the meantime pleas
 
 * Get invited to the private alpha release of the OneCommons development platform.
 
-* Join Us! Make this part of your vocation. We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team. 
+* [Join Us!](jobs) We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team. 
 
 <div> 
 <link href="//cdn-images.mailchimp.com/embedcode/classic-10_7.css" rel="stylesheet" type="text/css">

@@ -37,7 +37,7 @@ body {
   > nav {
     flex: 0 0 auto;
   }
-  > .content {
+  > .content, .hero-content {
     flex: 1 0 auto;
   }
   > footer {
@@ -228,6 +228,32 @@ h1, h2, strong {
   text-align: center;
   color: $beige;
   background-color: $black;
+}
+
+.hero-content {
+  background-image: url(/images/oc_content_hero.svg);
+  background-repeat: no-repeat;
+  background-size: 1600px 386px;
+  background-position-x: center;
+  max-width: 1600px;
+  padding-left: 0px;
+  padding-right: 0px;
+  margin-left: 0px;
+  margin-right: 0px;
+
+  > .markup {
+    margin-top: 18rem;
+  }
+
+  h4 {
+    color: $black;
+  }
+}
+
+#were-hiring, #about-us {
+  margin-bottom: 5rem;
+  text-align: center;
+  color: $black;
 }
 
 .top {
