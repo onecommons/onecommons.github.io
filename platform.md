@@ -20,8 +20,8 @@ Features include:
 * Cloud-provider agnostic and location independent
 * Encapsulate cross-cutting concerns across the stack
 * Integrate, clone, and fork open cloud services
-* No platform or vendor lock-in: stores all your data in git, platform is 100% open source.
-* [Fund](cloudfunding) the open source software you depend on.
+* No platform or vendor lock-in: stores all your data in git, platform is 100% open source
+* [Fund](cloudfunding) the open source software you depend on
 
 </div>
 
@@ -51,7 +51,7 @@ __Or__ use our platform to manage the deployment, enabling:
 * Account and resource isolation and security
 * Cost control: find hidden costs and optimize your infrastructure
 * Maintain a unified view across cloud providers
-* A percentage of your infrastructure spend [supports](cloudfunding) the open source projects you depend on.
+* A percentage of your infrastructure spend [supports](cloudfunding) the open source projects you depend on
 
 ## Ensembles
 
