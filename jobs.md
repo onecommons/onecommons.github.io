@@ -21,4 +21,9 @@ We are located in the Mission District in San Francisco but you can be anywhere 
 
 ##### [DevOps Engineer](https://docs.google.com/document/d/1kBSADkVwC0rtXV5j_cczGiuyhyQXQ1pub6ABNFAng48/edit?usp=sharing)
 
+##### [Python Engineer](https://docs.google.com/document/d/1Vk0AVbrojejM-M9fWM3xXcvNVCzI9rWeoRNEDBP18Gc/edit?usp=sharing)
+
+##### [Technical Writer](https://docs.google.com/document/d/1ADpHu0NOSJ9QpRUruTOI4vBIxdTpM7B_gju5MnVQ1WI/edit?usp=sharing)
+
+
 Send your resume, cover letter, portfolio and any relevant links to: **jobs@onecommons.org**
