@@ -124,7 +124,7 @@ Giving anyone the freedom to clone a service and run it on their own infrastruct
 
 ##### Challenges
 
-Regardless of its level, an open cloud services will need funding to thrive. Nearly all business models, even non-profit ones, tends to incentive proprietary advantages of one form or another. [Cloud funding](cloudfunding) that rewards openness so there are incentives to building an open cloud service and keeping it open as it grows in size and value.
+Regardless of its level, an open cloud services will need funding to thrive. Nearly all business models, even non-profit ones, tends to incentive proprietary advantages of one form or another. To balance that we will need a [cloud funding](cloudfunding) mechanism that rewards openness so there are incentives to building an open cloud service and keeping it open as it grows in size and value.
  
 ##### Rewards
 
@@ -134,7 +134,7 @@ As the cloud extends to all reaches of the material world, the impact of creatin
 
 * At the heart of the cloud funding is a mechanism giving every entity in the value chain a say in how revenue is directed. This realignment of economic incentives will foster a healthier Internet by having economic decisions be made by diversity of stakeholders instead of by a few gatekeepers whose financial returns derive from commodifying and maximizing attention.
 
-* As cloud funding technology matures it can be applied to other intellectual and creative endeavors such as a journalism or music to provide a means to make them freely available and fairly compensated.
+* As cloud funding technology matures it can be applied to other intellectual and creative endeavors such as journalism or music to provide a means to make them freely available and fairly compensated.
 
 ### From Idea to Reality
 
@@ -177,7 +177,7 @@ Pursue an architecture of easily integrable libraries and micro-services so that
 
 * Even without funding, larger open source projects could use cloud-funding technology to gamify participation, encouraging participation through recognition, contests.
 
-* Larger projects with funding could use it compensate and incentive contributors and invest in projects.
+* Larger projects with funding could use it to compensate and incentive contributors and invest in projects.
 
 <div class="list-head">&#10106; Standardize: As experience using the technology grows, define open standards to ensure interoperable implementations.
 </div>
@@ -188,6 +188,6 @@ Intrigued? Here's some things you can do to make the Open Cloud a reality:
 
 * [Give us Feedback](join) Join the community designing this.
 
-* [Build ensembles](https://unfurl.run) There are already thousands of open cloud services out there, especially at level 1. Let's package them up and make them discoverable.
+* [Build ensembles](https://unfurl.run) There are already thousands of Open Cloud Services out there, especially at Level 1. Let's package them up and make them discoverable.
 
 * [Join Us!](jobs) We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team. 

@@ -23,7 +23,7 @@ As an individual choice this is well and good but as a long term strategy for op
 
 If we don't want user-facing open source software to go the way of sewing -- an interesting hobby a few of us occasionally enjoy but basically no one personally relies on when we wake up in the morning -- then we need to figure how to move it to the cloud in a way that is sustainable without compromising the freedoms it affords.
 
-What if we could that guarantees a user privacy and control over their data? And that the code the service uses is free and a user could easily clone and run the service themselves or with another service provider of their choosing?
+What if we could guarantee a user privacy and control over their data? And that the code the service uses is free and a user could easily clone and run the service themselves or with another service provider of their choosing?
 
 Getting affirmative answers to those questions is the motivation for defining [open cloud services](opencloudservices) in terms of code, data, and hosting.
-Getting there will challenging and there will inevitably be compromises. But at the individual level we are already making these compromises everyday, often without much thought, and it will continue to be harder and harder to avoid them. The good news is we can build solutions that fix this -- and to do so we'll need to write a bunch of open source code!
+Getting there will be challenging and there will inevitably be compromises. But at the individual level we are already making these compromises everyday, often without much thought, and it will continue to be harder and harder to avoid them. The good news is we can build solutions that fix this -- and to do so we'll need to write a bunch of open source code!
