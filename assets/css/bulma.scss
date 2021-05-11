@@ -267,50 +267,6 @@ h1, h2, strong {
   color: $black;
 }
 
-.top {
-  background-color: #31394D;
-  @include until(540px) {
-    min-height: 43vw !important;
-  }
-  button {  
-    margin-top: 2vw;
-    height: 4vw;
-    font-size: 2vw;
-    background-color: $unfurlblue;
-    border-color: $unfurlblue;
-  }
-  // background-image: url(/images/oc_hero.svg);
-  // background-repeat: no-repeat;
-  // background-size: cover;
-  // background-color: $lightblue;
-  // .has-logo {
-  //   left: 10vw;
-  //   img {
-  //     width: 300px;
-  //   }
-  // }
-  // @include until($tablet) {
-  //   background-image: url(/images/oc_hero_mobile.svg);
-  //   background-size: contain;
-  //   .has-logo {
-  //     left: 0;
-  //     img {
-  //       width: 360px;
-  //     }
-  //   }
-  // }
-  // .button {
-  //   cursor: default;
-  //   margin: 30vh auto 0;
-  //   border-radius: 5px;
-  //   box-shadow: 0px 6px 6px #808080;
-  //   white-space: normal;
-  //   height: auto;
-  //   line-height: 1;
-  // }
-
-}
-
 .button {
   text-transform: uppercase;
   &:hover {
@@ -324,69 +280,7 @@ h1, h2, strong {
     }
   }
 }
-// new 5/10/2021
 
-.section {
-  min-height: 37.5vw;
-  width: 100vw;
-  @include until($tablet) {
-    min-height: auto;
-  }
-  
-}
-.anim_text {
-  position:absolute;
-  z-index:1;
-  top:0;
-  left: 5vw;
-
-  h1 {
-    padding-top: 5vw;
-    
-    @include until(600px) {
-      padding-top: 3vw;
-    }
-    
-  }
-}
-.halfbox {
-  padding: 2rem;
-  float: left;
-  width: 50%;
-  @include until($tablet) {
-    width: 100%;
-  }
-}
-
-
-/* 5/10/2021 unused
-.top-cta {
-  color: $white;
-  padding: .2rem 2rem;
-  background: linear-gradient(to right, $blue, $white 75%);
-  font-style: italic;
-  font-weight: bold;
-  font-size: max(2.5vw, 1.2rem);
-  text-shadow: 0px .5px $blue;
-  @include until($tablet) {
-      background: $blue;
-  }
-  a {
-    color: $white;
-  }
-  button {
-    @include until(460px) {
-      display: none;
-    }
-    @include from($tablet) {
-        background: $blue;
-    }
-    font-size: 70%;
-    height: 100%;
-    margin-top: -1px;
-  }
-}
-*/
 .straw-man-bar {
   color: #24292e;
   background-image: linear-gradient(#fffbdd, #fffbdd);
@@ -575,3 +469,75 @@ h1, h2, strong {
     color: $blue;
   }
 }
+
+
+// new 5/10/2021
+
+.section {
+  min-height: 37.5vw;
+  width: 100vw;
+  @include until($tablet) {
+    min-height: auto;
+  }
+  @include from(960px) {
+    min-height: 340px;
+  }
+  
+}
+
+.top {
+  background-color: #31394D;
+  min-height: 37.5vw;
+  @include until(540px) {
+    min-height: 43vw !important;
+  }
+  button {  
+    margin-top: 2vw;
+    height: 4vw;
+    font-size: 2vw;
+    background-color: $unfurlblue;
+    border-color: $unfurlblue;
+  }
+}
+
+.subtop {
+  @include from($tablet) {
+    min-height: 24vw; 
+  }
+  background-color:#DCEEF4;
+}
+.unfurl_cli_tool {
+  width: 100%; 
+  max-width: 450px; 
+  height: 5rem;
+  border-bottom:1px solid #00D2D9;
+  @include until($tablet) {
+    height: 8rem;
+  }
+}
+
+
+.anim_text {
+  position:absolute;
+  z-index:1;
+  top:0;
+  left: 5vw;
+
+  h1 {
+    padding-top: 5vw;
+    
+    @include until(600px) {
+      padding-top: 3vw;
+    }
+    
+  }
+}
+.halfbox {
+  padding: 2rem;
+  float: left;
+  width: 50%;
+  @include until($tablet) {
+    width: 100%;
+  }
+}
+
