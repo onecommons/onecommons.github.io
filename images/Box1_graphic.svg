@@ -1,0 +1,35 @@
+<svg width="592" height="251" viewBox="0 0 592 251" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M240 24H553V88" stroke="black" stroke-width="2"/>
+<rect x="325.095" y="87.7031" width="76" height="76" rx="13" fill="#C4C4C4"/>
+<rect x="50" y="52" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="148" y="52" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="99" y="52" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="50" y="104" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="148" y="104" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="197.095" y="52" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="50" y="208" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="148" y="207" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="99" y="207" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="197.095" y="207" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="50" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="148" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="99" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="197.095" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="197.095" y="104" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="99" y="104" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="50" y="156" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect y="52" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect y="104" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect y="208" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect y="156" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="148" y="155.703" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="197.095" y="155.703" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="99" y="155.703" width="43" height="43" rx="6" fill="#C4C4C4"/>
+<rect x="515.095" y="87.7031" width="76" height="76" rx="13" fill="#C4C4C4"/>
+<rect x="421.095" y="87.7031" width="76" height="76" rx="13" fill="#C4C4C4"/>
+<line x1="401" y1="125" x2="421" y2="125" stroke="black" stroke-width="2"/>
+<line x1="497" y1="125" x2="515" y2="125" stroke="black" stroke-width="2"/>
+<path d="M240 229H459V164" stroke="black" stroke-width="2"/>
+<path d="M320.414 127.414C321.195 126.633 321.195 125.367 320.414 124.586L307.686 111.858C306.905 111.077 305.639 111.077 304.858 111.858C304.077 112.639 304.077 113.905 304.858 114.686L316.172 126L304.858 137.314C304.077 138.095 304.077 139.361 304.858 140.142C305.639 140.923 306.905 140.923 307.686 140.142L320.414 127.414ZM223 128L319 128L319 124L223 124L223 128Z" fill="black"/>
+</svg>
