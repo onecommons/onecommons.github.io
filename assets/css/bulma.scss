@@ -28,10 +28,10 @@ $palette: (
 
 html {
   font-size: 1.7vw;
-  @include until(460px) {
-    font-size: 10px;
+  @include until(600px) {
+    font-size: 11px;
   }
-  @include from($tablet) {
+  @include from(960px) {
     font-size: 15px;
   }
 }
@@ -268,8 +268,10 @@ h1, h2, strong {
 }
 
 .top {
-  max-width: 500px;
-  overflow: hidden!important;
+  background-color: #31394D;
+  @include until(540px) {
+    min-height: 43vw !important;
+  }
   button {  
     margin-top: 2vw;
     height: 4vw;
@@ -322,10 +324,30 @@ h1, h2, strong {
     }
   }
 }
-// new 
+// new 5/10/2021
+
 .section {
   min-height: 37.5vw;
   width: 100vw;
+  @include until($tablet) {
+    min-height: auto;
+  }
+  
+}
+.anim_text {
+  position:absolute;
+  z-index:1;
+  top:0;
+  left: 5vw;
+
+  h1 {
+    padding-top: 5vw;
+    
+    @include until(600px) {
+      padding-top: 3vw;
+    }
+    
+  }
 }
 .halfbox {
   padding: 2rem;
@@ -335,12 +357,6 @@ h1, h2, strong {
     width: 100%;
   }
 }
-.newtop {
-  background-color:#DCEEF4;
-  min-height: auto; 
-  padding-bottom: 0;
-}
-
 
 
 /* 5/10/2021 unused
@@ -415,6 +431,7 @@ h1, h2, strong {
 }
 
 .top .defboxes {
+
   margin-top: 100px;
   .defbox {
     @include from($tablet) {
