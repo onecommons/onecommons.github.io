@@ -502,7 +502,7 @@ h1, h2, strong {
 
 .subtop {
   @include from($tablet) {
-    min-height: 24vw; 
+    min-height: 32vw; 
   }
   background-color:#DCEEF4;
 }
