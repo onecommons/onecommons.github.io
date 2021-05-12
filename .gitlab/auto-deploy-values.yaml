@@ -1,2 +1,2 @@
 postgresql:
-    managed: false
+    managed: true
