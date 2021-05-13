@@ -487,17 +487,27 @@ h1, h2, strong {
 }
 
 .top {
-  background-color: #31394D;
-  min-height: 37.5vw;
+  background-color: #0C1A3E;
+  min-height: 30vw;
   @include until(540px) {
     min-height: 43vw !important;
   }
+  // @include until($tablet) {
+  //   min-height: 45vw !important;
+  // }
   button {  
     margin-top: 2vw;
     height: 4vw;
     font-size: 2vw;
     background-color: #26BF95;
     border-color: #26BF95;
+  }
+}
+
+.normal_animation {
+  display: inline;
+  @include until(540px) {
+    display: none;
   }
 }
 

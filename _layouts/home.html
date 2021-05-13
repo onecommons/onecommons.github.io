@@ -9,7 +9,7 @@
   }
 </style>
 <script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
-<script src="FreeOpenCloud_0.2.js"></script>
+<script src="FreeOpenCloud_2.js"></script>
 <script>
 var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
 function init() {
@@ -23,7 +23,7 @@ function init() {
 function handleComplete(evt,comp) {
 	var lib=comp.getLibrary();
 	var ss=comp.getSpriteSheet();
-	exportRoot = new lib.FreeOpenCloud_02();
+	exportRoot = new lib.FreeOpenCloud_2();
 	stage = new lib.Stage(canvas);	
 	fnStartAnimation = function() {
 		stage.addChild(exportRoot);
