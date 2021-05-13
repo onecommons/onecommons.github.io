@@ -236,7 +236,7 @@ h1, h2, strong {
 .site-footer {
   text-align: center;
   color: $beige;
-  background-color: $black;
+  background-color: #0C1A3E;
   min-height: 100px;
   width: 100vw;
 }
@@ -294,6 +294,7 @@ h1, h2, strong {
 }
 
 #navbar {
+  background-color: #EFFFFA;
   padding: 0px 2rem 0 0;
   text-transform: uppercase;
 }
@@ -495,8 +496,8 @@ h1, h2, strong {
     margin-top: 2vw;
     height: 4vw;
     font-size: 2vw;
-    background-color: $unfurlblue;
-    border-color: $unfurlblue;
+    background-color: #26BF95;
+    border-color: #26BF95;
   }
 }
 
@@ -504,7 +505,7 @@ h1, h2, strong {
   @include from($tablet) {
     min-height: 24vw; 
   }
-  background-color:#DCEEF4;
+  background-color:#EFFFFA;
 }
 .unfurl_cli_tool {
   width: 100%; 
