@@ -503,13 +503,13 @@ h1, h2, strong {
     border-color: $greenTheme;
   }
 }
-.animation_desktop {
-  display: inline;
+// .animation_desktop {
+//   display: inline;
 
-  @include until(540px) {
-    display: none;
-  }
-}
+//   @include until(540px) {
+//     display: none;
+//   }
+// }
 
 .subtop {
   // @include from($tablet) {
