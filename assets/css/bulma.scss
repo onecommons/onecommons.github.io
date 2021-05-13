@@ -236,7 +236,7 @@ h1, h2, strong {
 .site-footer {
   text-align: center;
   color: $beige;
-  background-color: $black;
+  background-color: #0C1A3E;
   min-height: 100px;
   width: 100vw;
 }
@@ -294,6 +294,7 @@ h1, h2, strong {
 }
 
 #navbar {
+  background-color: #EFFFFA;
   padding: 0px 2rem 0 0;
   text-transform: uppercase;
 }
@@ -486,25 +487,35 @@ h1, h2, strong {
 }
 
 .top {
-  background-color: #31394D;
-  min-height: 37.5vw;
-  @include until(540px) {
-    min-height: 43vw !important;
-  }
+  background-color: #0C1A3E;
+  min-height: 30vw;
+  // @include until(540px) {
+  //   min-height: 43vw !important;
+  // }
+  // @include until(960px) {
+  //   min-height: 34vw !important;
+  // }
   button {  
     margin-top: 2vw;
     height: 4vw;
     font-size: 2vw;
-    background-color: $unfurlblue;
-    border-color: $unfurlblue;
+    background-color: $greenTheme;
+    border-color: $greenTheme;
+  }
+}
+.animation_desktop {
+  display: inline;
+
+  @include until(540px) {
+    display: none;
   }
 }
 
 .subtop {
-  @include from($tablet) {
-    min-height: 32vw; 
-  }
-  background-color:#DCEEF4;
+  // @include from($tablet) {
+  //   min-height: 32vw; 
+  // }
+  background-color:#EFFFFA;
 }
 .unfurl_cli_tool {
   width: 100%; 
