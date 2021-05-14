@@ -224,6 +224,11 @@ h1, h2, strong {
   max-height: 3rem;
 }
 
+.navbar-menu {
+  background-color: #EFFFFA;
+  box-shadow: none;
+}
+
 .logo {
   // width: 10rem;
 }
@@ -490,7 +495,7 @@ h1, h2, strong {
   background-color: #0C1A3E;
   min-height: 30vw;
   @include until(540px) {
-    min-height: 43vw !important;
+    min-height: 60vw !important;
   }
   // @include until($tablet) {
   //   min-height: 45vw !important;
