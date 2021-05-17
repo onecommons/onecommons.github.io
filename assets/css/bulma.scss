@@ -485,9 +485,9 @@ h1, h2, strong {
   @include until($tablet) {
     min-height: auto;
   }
-  @include from(960px) {
-    min-height: 340px;
-  }
+  // @include from(960px) {
+  //   min-height: 340px;
+  // }
   
 }
 
@@ -517,8 +517,17 @@ h1, h2, strong {
 }
 
 .subtop {
-  @include from($tablet) {
-    min-height: 24vw; 
+  @include tablet-only {
+    min-height: 43vw;
+  }
+  @include fullhd {
+    min-height: 26.5vw;
+  }
+  @include widescreen-only {
+    min-height: 43vw;
+  }
+  @include from($widescreen) {
+    // margin-left: 2.7rem;
   }
   background-color:#EFFFFA;
 }
@@ -526,7 +535,6 @@ h1, h2, strong {
   width: 100%; 
   max-width: 450px; 
   height: 5rem;
-  border-bottom:1px solid #00D2D9;
   @include until($tablet) {
     height: 8rem;
   }
@@ -549,11 +557,37 @@ h1, h2, strong {
   }
 }
 .halfbox {
-  padding: 2rem;
+  // padding: 2rem;
   float: left;
-  width: 50%;
+  width: 48.5%;
   @include until($tablet) {
     width: 100%;
+  }
+}
+
+.top-graphic {
+  width: 400px;
+  height: 274px;
+  margin-top: 5.1rem;
+
+  @include tablet-only {
+    width: 320px;
+    height: 194px;
+    // margin-top: 3.5rem;
+  }
+  @include from($widescreen) {
+    margin-left: 5.5rem;
+  }
+}
+
+.text-right {
+  margin-top: 5.3rem;
+  padding-left: .9rem;
+  width: 75%;
+
+  @include tablet-only {
+    margin-top: 2.5rem;
+    width: 90%;
   }
 }
 
