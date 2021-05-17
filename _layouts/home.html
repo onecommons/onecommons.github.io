@@ -45,7 +45,7 @@ window.onresize = function() {
 };
 var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
 function init() {
-  isMobile() ? loadJS('FreeOpenCloud_2_mobile.js', 'FreeOpenCloud_2.js') : loadJS('FreeOpenCloud_2.js', 'FreeOpenCloud_2_mobile.js');
+  isMobile() ? loadJS('FreeOpenCloud_2_mobile_noloop.js', 'FreeOpenCloud_noLoop.js') : loadJS('FreeOpenCloud_noLoop.js', 'FreeOpenCloud_2_mobile_noloop.js');
 	setTimeout(() => {
     canvas = document.getElementById("canvas");
     anim_container = document.getElementById("animation_container");
@@ -58,7 +58,7 @@ function init() {
 function handleComplete(evt,comp) {
 	var lib=comp.getLibrary();
 	var ss=comp.getSpriteSheet();
-  exportRoot = isMobile() ? new lib.FreeOpenCloud_2_mobile() : new lib.FreeOpenCloud_2();
+  exportRoot = isMobile() ? new lib.FreeOpenCloud_2_mobile_noloop() : new lib.FreeOpenCloud_noLoop();
 	stage = new lib.Stage(canvas);	
 	fnStartAnimation = function() {
     stage.addChild(exportRoot);
