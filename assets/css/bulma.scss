@@ -225,8 +225,8 @@ h1, h2, strong {
 }
 
 .navbar-menu {
-  background-color: #EFFFFA;
-  box-shadow: none;
+  background-color: #FFFFFF;
+  // box-shadow: none;
 }
 
 .logo {
@@ -299,7 +299,7 @@ h1, h2, strong {
 }
 
 #navbar {
-  background-color: #EFFFFA;
+  background-color: #FFFFFF;
   padding: 0px 2rem 0 0;
   text-transform: uppercase;
 }
@@ -526,7 +526,6 @@ h1, h2, strong {
   width: 100%; 
   max-width: 450px; 
   height: 5rem;
-  border-bottom:1px solid #00D2D9;
   @include until($tablet) {
     height: 8rem;
   }
