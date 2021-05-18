@@ -224,6 +224,11 @@ h1, h2, strong {
   max-height: 3rem;
 }
 
+.navbar-menu {
+  background-color: #FFFFFF;
+  // box-shadow: none;
+}
+
 .logo {
   // width: 10rem;
 }
@@ -236,7 +241,7 @@ h1, h2, strong {
 .site-footer {
   text-align: center;
   color: $beige;
-  background-color: $black;
+  background-color: #0C1A3E;
   min-height: 100px;
   width: 100vw;
 }
@@ -294,6 +299,7 @@ h1, h2, strong {
 }
 
 #navbar {
+  background-color: #FFFFFF;
   padding: 0px 2rem 0 0;
   text-transform: uppercase;
 }
@@ -474,43 +480,84 @@ h1, h2, strong {
 // new 5/10/2021
 
 .section {
-  min-height: 37.5vw;
+  min-height: 35.714285714285715vw;
   width: 100vw;
   @include until($tablet) {
     min-height: auto;
   }
-  @include from(960px) {
-    min-height: 340px;
-  }
-  
+  // @include from(960px) {
+  //   min-height: 340px;
+  // }
+
 }
 
 .top {
-  background-color: #31394D;
-  min-height: 37.5vw;
+  background-color: #0C1A3E;
+  min-height: 30vw;
   @include until(540px) {
-    min-height: 43vw !important;
+    min-height: 60vw !important;
   }
-  button {  
+  // @include until($tablet) {
+  //   min-height: 45vw !important;
+  // }
+  button {
     margin-top: 2vw;
-    height: 4vw;
+    height: 3vw;
     font-size: 2vw;
-    background-color: $unfurlblue;
-    border-color: $unfurlblue;
+    background-color: #26BF95;
+    border-color: #26BF95;
+
+    // Mobile hack
+    @include until(540px) {
+      height: 8vw;
+    }
+  }
+}
+
+.normal_animation {
+  display: inline;
+  @include until(540px) {
+    display: none;
   }
 }
 
 .subtop {
-  @include from($tablet) {
-    min-height: 32vw; 
+  @include tablet-only {
+    min-height: 43vw;
   }
-  background-color:#DCEEF4;
+  @include fullhd {
+    min-height: 26.5vw;
+  }
+  @include widescreen-only {
+    min-height: 43vw;
+  }
+  @include from($widescreen) {
+    // margin-left: 2.7rem;
+  }
+  background-color:#EFFFFA;
+
+  .text-right {
+    margin-top: 5.3rem;
+    padding-left: .9rem;
+    width: 75%;
+    margin-left: 0;
+
+    @include mobile {
+      width: 100%;
+      margin-top: 0;
+      margin-bottom: 2.5rem;
+    }
+    @include tablet-only {
+      margin-top: 2.5rem;
+      width: 90%;
+      margin-left: 0;
+    }
+  }
 }
 .unfurl_cli_tool {
-  width: 100%; 
-  max-width: 450px; 
+  width: 100%;
+  max-width: 450px;
   height: 5rem;
-  border-bottom:1px solid #00D2D9;
   @include until($tablet) {
     height: 8rem;
   }
@@ -521,23 +568,181 @@ h1, h2, strong {
   position:absolute;
   z-index:1;
   top:0;
-  left: 5vw;
+  left: 0;
+  height: 100%;
+  padding-left: 12vw;
+
+  @include until(540px) {
+    padding-left: 8vw;
+    background-color: #0C1A3E;
+    opacity: 0.9;
+    padding-top: 5vw;
+  }
 
   h1 {
     padding-top: 5vw;
-    
-    @include until(600px) {
+
+    @include mobile {
       padding-top: 3vw;
     }
-    
+
+    @include tablet-only {
+      padding-top: 3vw;
+    }
+
+
   }
 }
 .halfbox {
-  padding: 2rem;
+  // padding: 2rem;
   float: left;
-  width: 50%;
+  width: 48.5%;
   @include until($tablet) {
     width: 100%;
   }
 }
 
+.top-graphic {
+  width: 400px;
+  height: 274px;
+  margin-top: 5.1rem;
+  padding-left: 2.5vw;
+
+  @include mobile {
+    width: 300px;
+    height: 174px;
+    margin-top: 3.5rem;
+  }
+  @include tablet-only {
+    width: 320px;
+    height: 194px;
+    // margin-top: 3.5rem;
+  }
+  @include from($widescreen) {
+    // margin-left: 5.5rem;
+  }
+
+}
+
+.image-left {
+  padding-left: 12vw;
+  margin-top: 3.5vw;
+}
+
+.text-left {
+  padding-top: 10vw;
+  padding-left: 12vw;
+  padding-right: 5vw;
+
+  @include mobile {
+    padding-left: 0px;
+  }
+
+  @include tablet-only {
+    padding-top: 4vw;
+  }
+}
+
+.image-right {
+  padding-top: 8vw;
+
+  @include tablet-only {
+    padding-top: 4vw;
+  }
+}
+
+.text-right {
+  margin-top: 11vw;
+  width: 25%;
+  margin-left: 10vw;
+}
+
+.hero-sublegend {
+  max-width: 45%;
+
+  @include until(540px) {
+    max-width: 65%;
+  }
+}
+
+.how-works {
+  background-color:#26BF95;
+  min-height: 8.928571428571429vw;
+  vertical-align: middle;
+  // Mobile css
+  @include mobile {
+    padding: .5rem 1.5rem;
+  }
+  @include tablet-only {
+    padding: .7rem 1.5rem;
+  }
+}
+
+.unfurl-splash {
+  margin-left: 10vw;
+  margin-top: -4vw;
+  @include tablet-only {
+    width: 55%;
+   }
+}
+
+.box_3 {
+  margin-left: 6vw;
+}
+
+.cloudfounding {
+  .image-left {
+    text-align: center !important;
+    margin-top: 8vw;
+
+    @include tablet-only {
+      margin-top: 0;
+    }
+
+    >img {
+      @include tablet-only {
+        width: 75%;
+      }
+    }
+  }
+  .text-right {
+    margin-top: 7vw;
+
+    @include tablet-only {
+      margin-top: 0;
+      width: 35%;
+    }
+  }
+}
+
+.deploybox {
+  .text-right {
+    @include tablet-only {
+     margin-top: 7vw;
+     width: 35%;
+    }
+  }
+  .image-left {
+    @include tablet-only {
+      margin-top: 0;
+    }
+  }
+}
+
+// Box 3
+.box_3 {
+  @include tablet-only {
+    margin-top: 2vw;
+    width: 75%;
+  }
+}
+
+// Unfurl section
+.unfurl {
+  .text-left {
+    @include tablet-only {
+      margin-top: -4vw;
+      padding-right: 0;
+    }
+  }
+}
