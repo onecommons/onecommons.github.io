@@ -502,7 +502,7 @@ h1, h2, strong {
   // }
   button {  
     margin-top: 2vw;
-    height: 4vw;
+    height: 3vw;
     font-size: 2vw;
     background-color: #26BF95;
     border-color: #26BF95;
@@ -535,6 +535,22 @@ h1, h2, strong {
     // margin-left: 2.7rem;
   }
   background-color:#EFFFFA;
+
+  .text-right {
+    margin-top: 5.3rem;
+    padding-left: .9rem;
+    width: 75%;
+  
+    @include mobile {
+      width: 100%;
+      margin-top: 0;
+      margin-bottom: 2.5rem;
+    }
+    @include tablet-only {
+      margin-top: 2.5rem;
+      width: 90%;
+    }
+  }
 }
 .unfurl_cli_tool {
   width: 100%; 
@@ -600,24 +616,42 @@ h1, h2, strong {
     // margin-top: 3.5rem;
   }
   @include from($widescreen) {
-    margin-left: 5.5rem;
+    // margin-left: 5.5rem;
+  }
+
+}
+
+.image-left {
+  padding-left: 12vw;
+  margin-top: 3.5vw;
+}
+
+.text-left {
+  padding-top: 10vw;
+  padding-left: 12vw;
+  padding-right: 5vw;
+
+  @include mobile {
+    padding-left: 0px;
+  }
+
+  @include tablet-only {
+    padding-top: 4vw;
+  }
+}
+
+.image-right {
+  padding-top: 8vw;
+  
+  @include tablet-only {
+    padding-top: 4vw;
   }
 }
 
 .text-right {
-  margin-top: 5.3rem;
-  padding-left: .9rem;
-  width: 75%;
-
-  @include mobile {
-    width: 100%;
-    margin-top: 0;
-    margin-bottom: 2.5rem;
-  }
-  @include tablet-only {
-    margin-top: 2.5rem;
-    width: 90%;
-  }
+  margin-top: 12vw;
+  width: 25%;
+  margin-left: 10vw;
 }
 
 .hero-sublegend {
@@ -638,5 +672,24 @@ h1, h2, strong {
   }
   @include tablet-only {
     padding: .7rem 1.5rem;
+  }
+}
+
+.unfurl-splash {
+  margin-left: 10vw;
+  margin-top: -4vw;
+}
+
+.box_3 {
+  margin-left: 6vw;
+}
+
+.cloudfounding {
+  .image-left {
+    text-align: center !important;
+    margin-top: 8vw;
+  }
+  .text-right {
+    margin-top: 7vw;
   }
 }
