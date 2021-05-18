@@ -540,6 +540,7 @@ h1, h2, strong {
     margin-top: 5.3rem;
     padding-left: .9rem;
     width: 75%;
+    margin-left: 0;
   
     @include mobile {
       width: 100%;
@@ -549,6 +550,7 @@ h1, h2, strong {
     @include tablet-only {
       margin-top: 2.5rem;
       width: 90%;
+      margin-left: 0;
     }
   }
 }
@@ -604,6 +606,7 @@ h1, h2, strong {
   width: 400px;
   height: 274px;
   margin-top: 5.1rem;
+  padding-left: 2.5vw;
 
   @include mobile {
     width: 300px;
@@ -649,7 +652,7 @@ h1, h2, strong {
 }
 
 .text-right {
-  margin-top: 12vw;
+  margin-top: 11vw;
   width: 25%;
   margin-left: 10vw;
 }
@@ -678,6 +681,9 @@ h1, h2, strong {
 .unfurl-splash {
   margin-left: 10vw;
   margin-top: -4vw;
+  @include tablet-only {
+    width: 55%;
+   }
 }
 
 .box_3 {
@@ -688,8 +694,55 @@ h1, h2, strong {
   .image-left {
     text-align: center !important;
     margin-top: 8vw;
+    
+    @include tablet-only {
+      margin-top: 0;
+    }
+
+    >img {
+      @include tablet-only {
+        width: 75%;
+      }
+    }
   }
   .text-right {
     margin-top: 7vw;
+
+    @include tablet-only {
+      margin-top: 0;
+      width: 35%;
+    }
+  }
+}
+
+.deploybox {
+  .text-right {
+    @include tablet-only {
+     margin-top: 7vw;
+     width: 35%;
+    }
+  }
+  .image-left { 
+    @include tablet-only {
+      margin-top: 0;
+    }
+  }
+}
+
+// Box 3
+.box_3 {
+  @include tablet-only {
+    margin-top: 2vw;
+    width: 75%;
+  }
+}
+
+// Unfurl section
+.unfurl {
+  .text-left {
+    @include tablet-only {
+      margin-top: -4vw;
+      padding-right: 0;
+    }
   }
 }
