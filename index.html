@@ -3,8 +3,67 @@ permalink: "/index"
 layout: home
 ---
 
+<style>
+  #animation_container {
+	/* see also #animation_container in bulma.scss
+  top:0;
+  width:100%;
+  height:100%;
 
-<section class="section" style='background-color: #07215B;'>
+  position:absolute;
+	margin:auto;
+	left:0;right:0;
+	top:0;bottom:0; */
+  }
+
+  #dom_overlay_container {
+/*    pointer-events:none;
+    overflow:hidden;
+    width:100%;
+    height:100%;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    display: block; */
+  }
+  #canvas {
+  /*  position: absolute;
+    display: block; */
+  }
+</style>
+<script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
+<script src="FreeOpenCloud_2_mobile_noLoop.js"></script>
+<script>
+var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+function init() {
+	canvas = document.getElementById("canvas");
+	anim_container = document.getElementById("animation_container");
+	dom_overlay_container = document.getElementById("dom_overlay_container");
+	var comp=AdobeAn.getComposition("9350E8E32CF4DC4BB343EB1DF619EF11");
+	var lib=comp.getLibrary();
+	handleComplete({},comp);
+}
+function handleComplete(evt,comp) {
+	//This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
+	var lib=comp.getLibrary();
+	var ss=comp.getSpriteSheet();
+	exportRoot = new lib.FreeOpenCloud_2_mobile_noloop();
+	stage = new lib.Stage(canvas);
+	//Registers the "tick" event listener.
+	fnStartAnimation = function() {
+		stage.addChild(exportRoot);
+		createjs.Ticker.framerate = lib.properties.fps;
+		createjs.Ticker.addEventListener("tick", stage);
+	}
+	//Code to support hidpi screens and responsive scaling.
+	AdobeAn.makeResponsive(true,'width',true,1,[canvas,anim_container,dom_overlay_container]);
+	AdobeAn.compositionLoaded(lib.properties.id);
+	fnStartAnimation();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+<section class="section" style='background-color: rgb(12, 26, 62);'>
   <div class="columns is-vcentered">
      <div class="column has-vcentered-child is-half is-size-5">
        <div>
@@ -17,8 +76,11 @@ layout: home
          </div>
         </div>
     </div>
-    <div class="column">
-        <iframe src="/animation_mobile.html" class="animation_iframe" scrolling="no" allowfullscreen></iframe>
+    <div class="column ">
+      <div id="animation_container">
+         <canvas id="canvas"></canvas>
+         <div id="dom_overlay_container"></div>
+      </div>
     </div>
   </div>
 </section>

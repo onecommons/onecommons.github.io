@@ -476,7 +476,8 @@ h1, h2, strong {
   }
 }
 
-.animation_iframe {
+
+#animation_container {
   width:600px;
   height:600px;
   @include mobile {
@@ -484,6 +485,7 @@ h1, h2, strong {
     height:350px;
   }
 }
+
 
 .section {
   padding: 0px 75px;
@@ -590,13 +592,6 @@ h1, h2, strong {
   }
   @include from($widescreen) {
     right: 6%;
-  }
-}
-
-.normal_animation {
-  display: inline;
-  @include until(540px) {
-    display: none;
   }
 }
 
