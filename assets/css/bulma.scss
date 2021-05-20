@@ -480,6 +480,7 @@ h1, h2, strong {
 #animation_container {
   width:600px;
   height:600px;
+
   @include mobile {
     width:350px;
     height:350px;

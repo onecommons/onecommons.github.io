@@ -1090,9 +1090,10 @@ an.makeResponsive = function(isResp, respDim, isScale, scaleType, domContainers)
 	var lastW, lastH, lastS=1;		
 	window.addEventListener('resize', resizeCanvas);		
 	resizeCanvas();		
-	function resizeCanvas() {			
+	function resizeCanvas() {	
+		var parent = document.getElementsByClassName('wrapper_animation')[0];
 		var w = lib.properties.width, h = lib.properties.height;			
-		var iw = window.innerWidth, ih=window.innerHeight;			
+		var iw = parent.clientWidth, ih=parent.clientHeight;			
 		var pRatio = window.devicePixelRatio || 1, xRatio=iw/w, yRatio=ih/h, sRatio=1;			
 		if(isResp) {                
 			if((respDim=='width'&&lastW==iw) || (respDim=='height'&&lastH==ih)) {                    
