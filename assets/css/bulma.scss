@@ -477,19 +477,29 @@ h1, h2, strong {
 }
 
 
-// new 5/10/2021
-
 .section {
-  min-height: 35.714285714285715vw;
-  width: 100vw;
-  @include until($tablet) {
-    min-height: auto;
+  padding: 0px 75px;
+  @include mobile {
+      padding: 2rem 75px;
   }
-  // @include from(960px) {
-  //   min-height: 340px;
-  // }
-
 }
+
+.has-vcentered-child {
+  display: flex
+}
+
+.has-vcentered-child * {
+  margin: auto
+}
+
+.section .columns {
+  min-height: 600px;
+}
+
+.section .columns .column {
+  min-height: 300px;
+}
+
 
 .top {
   background-color: #0C1A3E;
@@ -667,9 +677,6 @@ h1, h2, strong {
 
 .how-works {
   background-color:#26BF95;
-  min-height: 8.928571428571429vw;
-  vertical-align: middle;
-  // Mobile css
   @include mobile {
     padding: .5rem 1.5rem;
   }
