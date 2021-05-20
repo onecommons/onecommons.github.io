@@ -631,7 +631,7 @@ h1, h2, strong {
 }
 .unfurl_cli_tool {
   width: 100%;
-  max-width: 450px;
+  max-width: 650px;
   height: 5rem;
   @include until($tablet) {
     height: 8rem;
@@ -707,19 +707,19 @@ h1, h2, strong {
   margin-top: 3.5vw;
 }
 
-.text-left {
-  padding-top: 10vw;
-  padding-left: 12vw;
-  padding-right: 5vw;
+// .text-left {
+//   padding-top: 10vw;
+//   padding-left: 12vw;
+//   padding-right: 5vw;
 
-  @include mobile {
-    padding-left: 0px;
-  }
+//   @include mobile {
+//     padding-left: 0px;
+//   }
 
-  @include tablet-only {
-    padding-top: 4vw;
-  }
-}
+//   @include tablet-only {
+//     padding-top: 4vw;
+//   }
+// }
 
 .image-right {
   padding-top: 8vw;
@@ -744,12 +744,9 @@ h1, h2, strong {
 }
 
 .how-works {
-  background-color:#26BF95;
-  @include mobile {
-    padding: .5rem 1.5rem;
-  }
-  @include tablet-only {
-    padding: .7rem 1.5rem;
+  background-color:#07215B;
+  @include from($tablet) {
+    padding: 2.5rem 0rem;
   }
 }
 
@@ -820,4 +817,32 @@ h1, h2, strong {
       padding-right: 0;
     }
   }
+}
+
+.light-blue {
+  background-color: #DDF7FA;
+}
+.light-purpple {
+  background-color: #D6DFF1;
+}
+
+.light-green {
+  background-color: #DFFBF2;
+}
+
+.gradient-light-green {
+  background: linear-gradient(270deg, #EFFFFA 0%, rgba(239, 255, 250, 0) 100%);
+}
+
+.btn-blue {
+  background-color: #0099FF;
+  border-color: #0099FF;
+}
+
+.btn-green-light {
+  background-color: #00D2D9;
+  border-color: #00D2D9;
+}
+.is-green-light {
+  color: #00D2D9;
 }
