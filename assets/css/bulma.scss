@@ -488,7 +488,7 @@ h1, h2, strong {
   // @include from(960px) {
   //   min-height: 340px;
   // }
-  
+
 }
 
 // Old top
@@ -504,7 +504,7 @@ h1, h2, strong {
   // @include until($tablet) {
   //   min-height: 45vw !important;
   // }
-  button {  
+  button {
     margin-top: 2vw;
     height: 3vw;
     font-size: 2vw;
@@ -603,7 +603,7 @@ h1, h2, strong {
     padding-left: .9rem;
     width: 75%;
     margin-left: 0;
-  
+
     @include mobile {
       width: 100%;
       margin-top: 0;
@@ -617,8 +617,8 @@ h1, h2, strong {
   }
 }
 .unfurl_cli_tool {
-  width: 100%; 
-  max-width: 450px; 
+  width: 100%;
+  max-width: 450px;
   height: 5rem;
   @include until($tablet) {
     height: 8rem;
@@ -636,7 +636,7 @@ h1, h2, strong {
   left: 0;
   height: 100%;
   padding-left: 12vw;
-  
+
   @include until(540px) {
     padding-left: 8vw;
     background-color: #0C1A3E;
@@ -646,7 +646,7 @@ h1, h2, strong {
 
   h1 {
     padding-top: 5vw;
-    
+
     @include mobile {
       padding-top: 3vw;
     }
@@ -655,7 +655,7 @@ h1, h2, strong {
       padding-top: 3vw;
     }
 
-    
+
   }
 }
 .halfbox {
@@ -710,7 +710,7 @@ h1, h2, strong {
 
 .image-right {
   padding-top: 8vw;
-  
+
   @include tablet-only {
     padding-top: 4vw;
   }
@@ -732,7 +732,7 @@ h1, h2, strong {
 
 .how-works {
   background-color:#26BF95;
-  min-height: 8.928571428571429vw; 
+  min-height: 8.928571428571429vw;
   vertical-align: middle;
   // Mobile css
   @include mobile {
@@ -759,7 +759,7 @@ h1, h2, strong {
   .image-left {
     text-align: center !important;
     margin-top: 8vw;
-    
+
     @include tablet-only {
       margin-top: 0;
     }
@@ -787,7 +787,7 @@ h1, h2, strong {
      width: 35%;
     }
   }
-  .image-left { 
+  .image-left {
     @include tablet-only {
       margin-top: 0;
     }
