@@ -1,92 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
 {% include head.html %}
-<style>
-  #animation_container {
-	position:absolute;
-	margin:auto;
-	left:0;right:0;
-  }
-</style>
 <script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
 
-<script>
-function loadJS(url, elShouldDeleted) {
-
-    if(!document.getElementById(url)) {
-      // adding the script tag to the head
-      var head = document.getElementsByTagName('head')[0];
-      var script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.src = url;
-      script.id = url;
-
-      // fire the loading
-      head.appendChild(script);
-    }
-    if(document.getElementById(elShouldDeleted)){
-      var head = document.getElementsByTagName('head')[0];
-      head.removeChild(document.getElementById(elShouldDeleted));
-    }
-}
-
-function isMobile() {
-  if (window.innerWidth <= 540) {
-    return true;
-  }
-  return false;
-}
-var doit;
-window.onresize = function() {
-    clearTimeout(doit);
-    doit = setTimeout(function() {
-        init();
-    }, 100);
-};
-var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
-function init() {
-  isMobile() ? loadJS('FreeOpenCloud_2_mobile_noloop.js', 'FreeOpenCloud_noLoop.js') : loadJS('FreeOpenCloud_noLoop.js', 'FreeOpenCloud_2_mobile_noloop.js');
-	setTimeout(() => {
-    canvas = document.getElementById("canvas");
-    anim_container = document.getElementById("animation_container");
-    dom_overlay_container = document.getElementById("dom_overlay_container");
-    var comp=AdobeAn.getComposition("9350E8E32CF4DC4BB343EB1DF619EF11");
-    var lib=comp.getLibrary();
-    handleComplete({},comp);
-  }, 1000);
-}
-function handleComplete(evt,comp) {
-	var lib=comp.getLibrary();
-	var ss=comp.getSpriteSheet();
-  exportRoot = isMobile() ? new lib.FreeOpenCloud_2_mobile_noloop() : new lib.FreeOpenCloud_noLoop();
-	stage = new lib.Stage(canvas);	
-	fnStartAnimation = function() {
-    stage.addChild(exportRoot);
-		createjs.Ticker.framerate = lib.properties.fps;
-		createjs.Ticker.addEventListener("tick", stage);
-	}
-	AdobeAn.makeResponsive(true,'width',true,1,[canvas,anim_container,dom_overlay_container]);	
-	AdobeAn.compositionLoaded(lib.properties.id);
-	fnStartAnimation();
-}
-function loadScript(url, callback) {
-  // Adding the script tag to the head as suggested before
-  var head = document.getElementsByTagName('head')[0];
-  var script = document.createElement('script');
-  script.type = 'text/javascript';
-  script.src = url;
-
-  // Then bind the event to the callback function.
-  // There are several events for cross browser compatibility.
-  script.onreadystatechange = callback;
-  script.onload = callback;
-
-  // Fire the loading
-  head.appendChild(script);
-}
-</script>
-
-  <body onload="init();">
+  <body>
     <nav id="navbar" class="navbar has-shadow has-text-weight-bold" role="navigation" aria-label="main navigation">
       <div class="container" style="position:initial; max-width:none">
       <div class="navbar-brand">
