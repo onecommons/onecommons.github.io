@@ -3,36 +3,8 @@ permalink: "/index"
 layout: home
 ---
 
-<style>
-  #animation_container {
-	/* see also #animation_container in bulma.scss
-  top:0;
-  width:100%;
-  height:100%;
-
-  position:absolute;
-	margin:auto;
-	left:0;right:0;
-	top:0;bottom:0; */
-  }
-
-  #dom_overlay_container {
-/*    pointer-events:none;
-    overflow:hidden;
-    width:100%;
-    height:100%;
-    position: absolute;
-    left: 0px;
-    top: 0px;
-    display: block; */
-  }
-  #canvas {
-  /*  position: absolute;
-    display: block; */
-  }
-</style>
 <script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
-<script src="FreeOpenCloud_2_mobile_noloop.js"></script>
+<script src="FreeOpenCloud_2_mobile_no_bckgrd.js"></script>
 <script>
 var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
 function init() {
@@ -67,16 +39,17 @@ document.addEventListener('DOMContentLoaded', init);
   <div class="columns is-vcentered">
      <div class="column has-vcentered-child is-half is-size-5">
        <div>
-         <h1 class="has-text-white is-size-1 has-text-weight-bold">Building the Free<br>and Open Cloud</h1>
+         <h1 class="has-text-white is-size-3 has-text-weight-bold">Building the Free<br>and Open Cloud</h1>
          <div class="has-text-white is-size-4 pt-2 mt-3">
            The Cloud already runs on open source. Let's create a free and open cloud by connecting it all together.
          </div>
          <div class="container top-buttons mt-6" style="float:left">
            <button class="button outlined has-text-weight-bold is-size-4-tablet is-size-4 btn-blue"><a href="opencloudservices">Learn More</a></button>
+
          </div>
         </div>
     </div>
-    <div class="column is-half wrapper_animation">
+    <div class="column is-half has-vcentered-child wrapper_animation">
       <div id="animation_container">
          <canvas id="canvas"></canvas>
          <div id="dom_overlay_container"></div>
