@@ -83,11 +83,14 @@ Let’s consider some existing websites and cloud services and see where they fi
 
 Level 1: Wordpress (but not wordpress.com, which is a proprietary service).
 
-Level 2: Wikipedia releases both its source code and its data under open licenses so it is a Level 2 cloud service. But not Level 3 since it does not support open hosting (nor would that necessarily be a good thing). [OpenStreetMaps]
+__Level 1__: [Wordpress](https://wordpress.org/) (but not [wordpress.com](https://www.wordpress.com), which is a proprietary service).
 
-Level 3: Mastodon micro-blogging; Matrix chat; git is a stand-alone service (but not gitlab.com, which is a proprietary service despite depending on git and the open source gitlab software).
+__Level 2__: [Wikipedia](https://wikipedia.org) releases both its source code and its data under open licenses so it is a Level 2 cloud service. But not Level 3 since it does not support open hosting (nor would that necessarily be a good thing). [OpenStreetMaps]
 
-See the Open Cloud Service Definition for a more in-depth discussion of the definition and requirements.
+__Level 3__: [Mastodon](https://joinmastodon.org/) micro-blogging; [Matrix](https://matrix.org/) chat; [git](https://git-scm.com/) is a stand-alone service (but not [gitlab.com](https://www.gitlab.com), which is a proprietary service despite depending on git and the open source gitlab software).
+
+See the [Open Cloud Service Definition](open-cloud-service-definition) for a more in-depth discussion of the definition and requirements.
+{: .message-body}
 
 {::nomarkdown}
         </section>
