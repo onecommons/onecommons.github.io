@@ -12,34 +12,26 @@ layout: oc_content
       {% include defboxes.html %}
     </div>
 </section>
+<section class="content markup">
 {:/}
 
-{::nomarkdown}
-<section class="section py-6">
-  <div class="columns has-vcentered">
-      <div class="column is-size-5">
-        <section class="content markup">
-{:/}
-**Open Cloud Services are cloud services that provide the same openness and freedom to users and developers as open source software. They give you all the benefits of the cloud without compromising freedom and control.**
+<br>
+<div class="body-medium" >
+<strong>Open Cloud Services are cloud services that provide the same openness and freedom to users and developers as open source software. They give you all the benefits of the cloud without compromising freedom and control.</strong>
+</div>
 
-Open Cloud Services are to cloud services what open source is to code – cloud services that are freely available, reusable, re-mixable and developed in the open.
+Open Cloud Services are to cloud services what open source is to code -- cloud services that are freely available, reusable, re-mixable and developed in the open.
 
-Cloud services are more than just code – they consume and generate data and they are hosted on cloud infrastructure. If we extend the principles of openness to data, users gain control over their data. If we apply those principles to hosting, service operators gain independence from cloud providers and, if fully realized, services would be location-independent and decentralized.
+Cloud services are more than just code -- they consume and generate data and they are hosted on cloud infrastructure. If we extend the principles of openness to data, users gain control over their data. If we apply those principles to hosting, service operators gain independence from cloud providers and, if fully realized, services would be location-independent and decentralized.
 
-Just as open source software builds on each other to the point that today it basically runs the Internet, our servers and most of our phones, Open Cloud Services grow stronger as they connect and depend on each other. And most will be revenue generating services – so with the right protocols and licenses we can create a sustainable and competitive business model for funding open source software.
+Just as open source software builds on each other to the point that today it basically runs the Internet, our servers and most of our phones, Open Cloud Services grow stronger as they connect and depend on each other. And most will be revenue generating services -- so with the right protocols and licenses we can create a sustainable and competitive business model for [funding](cloudfunding) open source software.
+ 
+If we build an open cloud then not only can we create an alternative to the big tech monopolies but we can provide a foundation for a more sustainable, equitable, and meaningful economy. A bold claim for sure, but "the cloud" is everywhere: as the [IoT (Internet of things)](https://en.wikipedia.org/wiki/Internet_of_things), behind machines learning and AI, as [XaaS ("Everything as a Service")](https://ieeexplore.ieee.org/document/7214098). Broadly speaking, "the cloud" is about the virtualization and automation of services and know-how -- and as it develops hand-in-hand with technologies such as robotics, 3D printing, and lights out manufacturing, the cloud will encroach more and more on the "real-world" economy. 
 
-If we build an open cloud then not only can we create an alternative to the big tech monopolies but we can provide a foundation for a more sustainable, equitable, and meaningful economy. A bold claim for sure, but “the cloud” is everywhere: as the IoT (Internet of things), behind machines learning and AI, as XaaS (“Everything as a Service”). Broadly speaking, “the cloud” is about the virtualization and automation of services and know-how – and as it develops hand-in-hand with technologies such as robotics, 3D printing, and lights out manufacturing, the cloud will encroach more and more on the “real-world” economy.
-
-We know the risks such a future holds: concentration of wealth and power, unemployment, loss of freedom and privacy – but a cloud that rewards openness, collaboration, and individual autonomy can counteract these tendencies and realize the original promise of the Internet.
+We know the risks such a future holds: concentration of wealth and power, unemployment, loss of freedom and privacy -- but a cloud that rewards openness, collaboration, and individual autonomy can counteract these tendencies and realize the original promise of the Internet.
 
 {::nomarkdown}
-        </section>
-      </div>
-  </div>
 </section>
-{:/}
-
-{::nomarkdown}
 <section class="section light-blue py-6">
   <div class="columns">
       <div class="column">
@@ -64,7 +56,7 @@ We know the risks such a future holds: concentration of wealth and power, unempl
 {::nomarkdown}
 <section class="section py-6">
   <div class="columns has-vcentered">
-      <div class="column is-size-5">
+      <div class="column">
         <section class="content markup">
 {:/}
 
@@ -73,18 +65,19 @@ We know the risks such a future holds: concentration of wealth and power, unempl
 
 We can uncover what requirements a cloud service needs to be fully open by considering what these four freedoms imply for the following basic aspects of cloud services:
 
-‣ Code: Having the code of a cloud service be open source is foundational not only because it is a basic right but also because it provides the transparency necessary to implement the other freedoms. We can think of these as freedoms for developers since they are the ones that exercise them.
+**‣ Code:** Having the code of a cloud service be open source is foundational not only because it is a basic right but also because it provides the transparency necessary to implement the other freedoms. We can think of these as freedoms for developers since they are the ones that exercise them.
 
-‣ Data: All cloud services need data to function and for nearly all the data either is generated as users use the service or is contributed by the users of the service. In this way data freedoms are freedoms for the users.
+**‣ Data:** All cloud services need data to function and for nearly all the data either is generated as users use the service or is contributed by the users of the service. In this way data freedoms are freedoms for the users.
 
-‣ Hosting: Hosting refers to where and how a cloud service is run. A cloud service that is locked into a proprietary cloud provider and is dependent on proprietary services can not be considered fully free or open. These are freedoms for the operators of a cloud service because it gives them the freedom to choose how and where a service is run.
+**‣ Hosting:** Hosting refers to where and how a cloud service is run. A cloud service that is locked into a proprietary cloud provider and is dependent on proprietary services can not be considered fully free or open. These are freedoms for the operators of a cloud service because it gives them the freedom to choose how and where a service is run.
 
 Reviewing these requirements shows how challenging it can be for an open cloud service to be fully open. So let’s define levels of as a simple way to indicate how open a cloud service is. At the very least an open cloud service needs to be open source, so we can set that as the minimum level. And open hosting isn’t possible without open source and open data, so we can set that the final level. Putting that together we get:
 
-Level	Code	Data	Hosting  
-1	✔️  
-2	✔️	✔️  
-3	✔️	✔️	✔️  
+| Level | Code | Data | Hosting |
+| :--:  | :--: | :--: |  :--:   |
+| 1     |  ✔️   |      |         |
+| 2     |  ✔️   |  ✔️   |         |
+| 3     |  ✔️   |  ✔️   |   ✔️     |
 
 Let’s consider some existing websites and cloud services and see where they fit in:
 
