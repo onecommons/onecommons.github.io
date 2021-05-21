@@ -273,7 +273,7 @@ h1, h2, strong {
 }
 
 .button {
-  text-transform: uppercase;
+  text-transform: capitalize;
   &:hover {
     color: $white;
 
@@ -833,4 +833,7 @@ h1, h2, strong {
 }
 .is-green-light {
   color: #00D2D9;
+}
+.is-dark-blue {
+  color: #0C1A3E;
 }
