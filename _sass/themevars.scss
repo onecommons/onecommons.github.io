@@ -1,5 +1,6 @@
 $black: #31394D;  /* was #656F6C; */
 $blue: #3CB8EF;
+$darkBlur: #07215B;
 
 $white: #F7FFFE;
 $beige: #FAFDFC;
@@ -30,7 +31,7 @@ $family-sans-serif: "Open Sans", BlinkMacSystemFont, -apple-system, "Ubuntu", "C
 $navbar-breakpoint: 600px;
 $scheme-main: $beige;
 $button-color: $white;
-$button-background-color: $black;
+$button-background-color: $darkBlur;
 
 /* old */
 $family-monospace: 'IBM Plex Mono', Consolas, "Liberation Mono", Menlo, Courier, monospace;
