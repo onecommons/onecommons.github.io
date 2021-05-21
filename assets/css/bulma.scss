@@ -483,6 +483,14 @@ h1, h2, strong {
 .section .columns {
   min-height: 600px;
 }
+.three-level {
+  @include mobile {
+    padding: 2rem 45px;
+  }
+  .columns {
+    min-height: 300px;
+  }
+}
 
 .section .columns .column {
   min-height: 300px;
@@ -872,9 +880,13 @@ h1, h2, strong {
       width: 300px;
     }
   }
+
   @include until($tablet) {
     background-image: url(/images/oc_hero_mobile.svg);
     background-size: contain;
+    @include mobile {
+      padding: 2rem 45px !important;
+    }
     .has-logo {
       left: 0;
       img {

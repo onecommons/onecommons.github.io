@@ -32,7 +32,7 @@ We know the risks such a future holds: concentration of wealth and power, unempl
 
 {::nomarkdown}
 </section>
-<section class="section light-blue py-6">
+<section class="section light-blue three-level py-6">
   <div class="columns">
       <div class="column">
           <div class="container">
@@ -54,14 +54,11 @@ We know the risks such a future holds: concentration of wealth and power, unempl
 {:/}
 
 {::nomarkdown}
-<section class="section py-6">
-  <div class="columns has-vcentered">
-      <div class="column">
-        <section class="content markup">
+<section class="content markup py-6">
 {:/}
 
-# THREE LEVELS OF OPENNESS
-{: .oc-title .has-text-centered .mb-6}
+<!-- # THREE LEVELS OF OPENNESS
+{: .oc-title .has-text-centered .mb-6} -->
 
 We can uncover what requirements a cloud service needs to be fully open by considering what these four freedoms imply for the following basic aspects of cloud services:
 
@@ -93,8 +90,5 @@ See the [Open Cloud Service Definition](open-cloud-service-definition) for a mor
 {: .message-body}
 
 {::nomarkdown}
-        </section>
-      </div>
-  </div>
 </section>
 {:/}
