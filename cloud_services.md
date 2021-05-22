@@ -31,34 +31,21 @@ If we build an open cloud then not only can we create an alternative to the big 
 We know the risks such a future holds: concentration of wealth and power, unemployment, loss of freedom and privacy -- but a cloud that rewards openness, collaboration, and individual autonomy can counteract these tendencies and realize the original promise of the Internet.
 
 {::nomarkdown}
-</section>
-<section class="section light-blue three-level py-6">
-  <div class="columns">
-      <div class="column">
-          <div class="container">
-              <div class="hero is-bold">
-                <div class="hero-head has-text-weight-bold">
-                  <h2 class="title-blue is-size-2 mb-6 has-text-weight-bold">
-                    Three Levels of Openness
-                  </h2>
-                </div>
-                <div class="">
-                  <img src="/images/3_levels.svg"  />
-                </div>
-              </div>
-            </div>
-      </div>
-  </div>
-</section>
-
-{:/}
-
-{::nomarkdown}
 <section class="content markup py-6">
 {:/}
 
-<!-- # THREE LEVELS OF OPENNESS
-{: .oc-title .has-text-centered .mb-6} -->
+<div class="container">
+    <div class="hero is-bold">
+      <div class="hero-head has-text-weight-bold">
+        <h2 class="title-blue is-size-2 mb-6 has-text-weight-bold">
+          Three Levels of Openness
+        </h2>
+      </div>
+      <div class="">
+        <img src="/images/3_levels.svg"  />
+      </div>
+    </div>
+  </div>
 
 We can uncover what requirements a cloud service needs to be fully open by considering what these four freedoms imply for the following basic aspects of cloud services:
 
