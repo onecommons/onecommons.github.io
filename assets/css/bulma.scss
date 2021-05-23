@@ -488,7 +488,22 @@ h1, h2, strong {
     padding: 2rem 45px;
   }
   .columns {
-    min-height: 300px;
+    min-height: 250px;
+  }
+
+  .three-level-img {
+    @include until(440px) {
+      margin-top: 5.5rem !important;
+    }
+    @include from(441px) {
+      margin-top: 3rem !important;
+    }
+    @include from(541px) {
+      margin-top: 2rem !important;
+    }
+    @include from(738px) {
+      margin-top: none;
+    }
   }
 }
 
@@ -855,6 +870,10 @@ h1, h2, strong {
   line-height: 1;
   padding: 1rem;
   margin: 2rem 0;
+
+  @include mobile {
+    font: normal normal bold 20px Open Sans !important;
+  }
 }
 
 .title-blue-dark {
@@ -902,6 +921,15 @@ h1, h2, strong {
     white-space: normal;
     height: auto;
     line-height: 1;
+  }
+
+  .main-title {
+    margin: auto;
+    width: 45rem;
+    color: #FFFFFF;
+    @include mobile {
+      width: 100%;
+    }
   }
 
 }
