@@ -458,6 +458,9 @@ h1, h2, strong {
 .section {
   padding: 0px 75px;
 
+  @include mobile {
+    padding: 0px 2.5rem;
+  }
   @include tablet {
       padding: 2rem 75px;
   }
@@ -512,6 +515,9 @@ h1, h2, strong {
 
 .how-works {
   background-color:#07215B;
+  @include mobile {
+    padding: 1.5rem 0 !important;
+  }
 }
 
 .cloudfounding {
@@ -601,6 +607,9 @@ h1, h2, strong {
 }
 .inner-box {
   padding: 0px 50px;
+  @include mobile {
+    padding: 0px 1rem;
+  }
 }
 .title-blue-dark {
     background: #07215B;
@@ -743,4 +752,52 @@ h1, h2, strong {
 }
 .border-debug {
   border: 1px solid orange;
+}
+
+// Padding new classes
+.pt-0-mobile {
+  @include mobile {
+    padding-top: 0px !important;
+  }
+}
+
+.pt-1-mobile {
+  @include mobile {
+    padding-top: 0.25rem !important;
+  }
+}
+
+.pt-2-mobile {
+  @include mobile {
+    padding-top: 0.5rem !important;
+  }
+}
+
+.pt-3-mobile {
+  @include mobile {
+    padding-top: 0.75rem !important;
+  }
+}
+
+.pt-4-mobile {
+  @include mobile {
+    padding-top: 1rem !important;
+  }
+}
+
+.pt-5-mobile {
+  @include mobile {
+    padding-top: 1.5rem !important;
+  }
+}
+.pt-6-mobile {
+  @include mobile {
+    padding-top: 3rem !important;
+  }
+}
+
+.pt-7-mobile {
+  @include mobile {
+    padding-top: 3.5rem !important;
+  }
 }

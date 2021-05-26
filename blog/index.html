@@ -20,7 +20,7 @@ layout: content
       </figure><!-- .post-thumbnail -->
       {% endif %}
     </header><!-- .post-header -->
-    <div class="post-content">
+    <div class="post-content is-size-5">
       {% if post.content contains '<!--more-->' %}
       {{ post.content | split:'<!--more-->' | first | markdownify }}
       <p class="read-more"><a href="{{ site.baseurl }}{{ post.url }}" class="read-more-link">Continue reading &rarr;</a>
