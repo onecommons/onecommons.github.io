@@ -2,7 +2,7 @@
 layout: content
 ---
 
-<main class="main-content fadeInDown delay_075s">
+<main class="main-content fadeInDown delay_075s pb-75">
   {% for post in paginator.posts %}
   <article class="post">
     <header class="post-header">
@@ -20,7 +20,7 @@ layout: content
       </figure><!-- .post-thumbnail -->
       {% endif %}
     </header><!-- .post-header -->
-    <div class="post-content">
+    <div class="post-content is-size-5">
       {% if post.content contains '<!--more-->' %}
       {{ post.content | split:'<!--more-->' | first | markdownify }}
       <p class="read-more"><a href="{{ site.baseurl }}{{ post.url }}" class="read-more-link">Continue reading &rarr;</a>
