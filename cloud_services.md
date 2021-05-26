@@ -77,7 +77,7 @@ See the [Open Cloud Service Definition](open-cloud-service-definition) for a mor
 
 
 # Building a Free and Open Cloud
-{: .oc-title .has-text-centered .mb-6}
+{: .oc-title .has-text-centered .mb-5}
 
 The Internet as we know it exists today because network providers have agreed to freely exchange the data packets between them and these peering arrangements form the backbone of the Internet. We can envision Open Cloud Services having something like these peering arrangements between them, forming a network from which an open cloud emerges.
 
@@ -90,7 +90,7 @@ For example, a service that aggregates and processes data might rely on variety 
 This example also illustrates how the more services that are available and interconnected, the more data that is pooled together, the more the open cloud can achieve the same economics of scale and network effects (the more people use it, the more useful it becomes) that has driven the consolidation of Internet around a few big players.
 
 # Challenges and Rewards
-{: .oc-title .has-text-centered .mb-6}
+{: .oc-title .has-text-centered .mb-5}
 
 For open cloud services to reach their full potential we have to develop new technologies, standards and protocols. Achieving each of these levels has big technical challenges but even bigger rewards.
 
@@ -159,7 +159,7 @@ As the cloud extends to all reaches of the material world, the impact of creatin
 * As cloud funding technology matures it can be applied to other intellectual and creative endeavors such as journalism or music to provide a means to make them freely available and fairly compensated.
 
 # From Idea to Reality
-{: .oc-title .has-text-centered .mb-6}
+{: .oc-title .has-text-centered .mb-5}
 
 These technical challenges are big but not insurmountable, the main challenge is the classic chicken or egg problem: how can we drive development and adoption before there's a critical mass of open cloud services available and cloud funding revenue flowing through this open cloud?
 
@@ -206,7 +206,7 @@ Pursue an architecture of easily integrable libraries and micro-services so that
 </div>
 
 # Get started
-{: .oc-title .has-text-centered .mb-6}
+{: .oc-title .has-text-centered .mb-5}
 
 Intrigued? Here's some things you can do to make the Open Cloud a reality:
 
