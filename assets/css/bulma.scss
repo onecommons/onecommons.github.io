@@ -459,7 +459,7 @@ h1, h2, strong {
   padding: 0px 75px;
 
   @include mobile {
-    padding: 0px 2.5rem;
+    padding: 1rem 2.5rem 0px 2.5rem;
   }
   @include tablet {
       padding: 2rem 75px;
@@ -799,5 +799,15 @@ h1, h2, strong {
 .pt-7-mobile {
   @include mobile {
     padding-top: 3.5rem !important;
+  }
+}
+
+.pb-75 {
+  padding-bottom: 75px !important;
+}
+
+.margin-mobile {
+  @include mobile {
+    margin: 1rem 2rem;;
   }
 }
