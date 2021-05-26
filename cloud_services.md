@@ -41,7 +41,7 @@ We know the risks such a future holds: concentration of wealth and power, unempl
           Three Levels of Openness
         </h2>
       </div>
-      <div class="">
+      <div class="pb-6">
         <img src="/images/3_levels.svg"  />
       </div>
     </div>
