@@ -1,9 +1,8 @@
 ---
-layout: hero
+layout: content
 ---
 
-## Privacy Policy.
-{: #about-us}
+## PRIVACY POLICY
 
 OneCommons Co. PRIVACY POLICY.
 
