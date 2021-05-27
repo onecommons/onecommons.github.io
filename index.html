@@ -4,7 +4,7 @@ layout: home
 ---
 
 <script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
-<script src="FreeOpenCloud_2_mobile_no_bckgrd.js"></script>
+<script src="FreeOpenCloud_v3_mobile_no_bckgrd.js"></script>
 <script>
 var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
 function init() {
@@ -19,7 +19,7 @@ function handleComplete(evt,comp) {
 	//This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
 	var lib=comp.getLibrary();
 	var ss=comp.getSpriteSheet();
-	exportRoot = new lib.FreeOpenCloud_2_mobile_noloop();
+	exportRoot = new lib.FreeOpenCloud_v3_mobile_no_bckgrd();
 	stage = new lib.Stage(canvas);
 	//Registers the "tick" event listener.
 	fnStartAnimation = function() {
