@@ -10,7 +10,7 @@ OneCommons Co. PRIVACY POLICY.
 OneCommons Co. (the "Company") is committed to maintaining robust privacy protections for its users.  Our Privacy Policy ("Privacy Policy") is designed to help you understand how we collect, use and safeguard the information you provide to us and to assist you in making informed decisions when using our Service.
 
 For purposes of this Agreement, "Site" refers to the Company’s website, which can be accessed at [https://www.onecommons.org](https://www.onecommons.org). "Service" refers to the Company’s services accessed via the Site. The terms "we," "us," and "our" refer to the Company. "You" refers to you, as a user of our Site or our Service.
-By accessing our Site or our Service, you accept our Privacy Policy and Terms of Use (found here: [Terms](cloud-services)), and you consent to our collection, storage, use and disclosure of your Personal Information as described in this Privacy Policy.
+By accessing our Site or our Service, you accept our Privacy Policy and Terms of Use (found here: [Terms](terms)), and you consent to our collection, storage, use and disclosure of your Personal Information as described in this Privacy Policy.
 
 
 __I. INFORMATION WE COLLECT__.
