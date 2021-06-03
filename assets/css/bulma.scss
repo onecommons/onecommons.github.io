@@ -466,7 +466,6 @@ h1, h2, strong {
   }
 }
 
-
 .has-vcentered-child {
   display: flex
 }
@@ -483,32 +482,6 @@ h1, h2, strong {
   min-height: 300px;
 }
 
-.top {
-  background-color: #0C1A3E;
-  min-height: 696px;
-  @include until(540px) {
-    min-height: 560px;
-  }
-  @include tablet-only {
-    min-height: 560px;
-  }
-  // @include until($tablet) {
-  //   min-height: 45vw !important;
-  // }
-  button {
-    margin-top: 2vw;
-    height: 3vw;
-    font-size: 2vw;
-    background-color: #26BF95;
-    border-color: #26BF95;
-
-    // Mobile hack
-    @include until(540px) {
-      height: 8vw;
-    }
-  }
-}
-
 .hero-top { //unused
   background: linear-gradient(180.02deg, #0C265E 0.02%, #E5E5E5 478.96%);
 }
@@ -521,27 +494,8 @@ h1, h2, strong {
 }
 
 .cloudfounding {
-  .image-left {
-    text-align: center !important;
-    margin-top: 8vw;
-
-    @include tablet-only {
-      margin-top: 0;
-    }
-
-    >img {
-      @include tablet-only {
-        width: 75%;
-      }
-    }
-  }
-  .text-right {
-    margin-top: 7vw;
-
-    @include tablet-only {
-      margin-top: 0;
-      width: 35%;
-    }
+  @include mobile {
+    padding-bottom: 75px;
   }
 }
 
