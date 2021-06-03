@@ -4,8 +4,6 @@ layout: content
 
 ## PRIVACY POLICY
 
-OneCommons Co. PRIVACY POLICY.
-
 OneCommons Co. (the "Company") is committed to maintaining robust privacy protections for its users.  Our Privacy Policy ("Privacy Policy") is designed to help you understand how we collect, use and safeguard the information you provide to us and to assist you in making informed decisions when using our Service.
 
 For purposes of this Agreement, "Site" refers to the Company’s website, which can be accessed at [https://www.onecommons.org](https://www.onecommons.org). "Service" refers to the Company’s services accessed via the Site. The terms "we," "us," and "our" refer to the Company. "You" refers to you, as a user of our Site or our Service.
@@ -60,5 +58,12 @@ The Company reserves the right to change this policy and our Terms of Service at
 
 __VII. CONTACT US__.
 
-If you have any questions regarding this Privacy Policy or the practices of this Site, please contact us by sending an email to [legal@onecommons.org](mailto:legal@onecommons.org).
-Last Updated: This Privacy Policy was last updated on 5/25/2021.
+If you have any questions regarding this Privacy Policy or the practices of this Site, OneCommons may be contacted through the following ways:
+
+By email: [legal@onecommons.org](mailto:legal@onecommons.org)
+
+By mail: OneCommons Co.
+3019 Mission Street
+San Francisco, CA 94110
+
+Last Updated: This Privacy Policy was last updated on May 25, 2021.
