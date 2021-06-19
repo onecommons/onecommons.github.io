@@ -17,7 +17,7 @@ function init() {
   let callback = (entries, observer) => {
     handleComplete({},comp);
   }
-  let observer = new IntersectionObserver(callback, {threshold: 0.1});
+  let observer = new IntersectionObserver(callback, {threshold: 0.5});
   let target = document.querySelector('#animation_container');
   observer.observe(target);
 }
@@ -72,40 +72,28 @@ function makeResponsive(lib, isResp, respDim, isScale, scaleType, domContainers)
 
 </script>
 
-<section class="section" style='background-color: rgb(12, 26, 62);'>
-  <div class="columns is-vcentered">
-     <div class="column has-vcentered-child is-half is-size-5 pt-7-mobile">
-       <div>
-         <h1 class="has-text-white is-size-3-mobile  is-size-1 has-text-weight-bold">Building the Free<br>and Open Cloud</h1>
-         <div class="has-text-white is-size-5-mobile is-size-4 pt-2 mt-3">
-           The Cloud already runs on open source. Let's create a free and open cloud by connecting it all together.
-         </div>
-         <div class="container top-buttons mt-6" style="float:left">
-           <button class="button outlined has-text-weight-bold is-size-4-tablet is-size-4 btn-blue"><a href="cloud-services">Learn More</a></button>
+<script src="https://unpkg.com/ityped@1.0.3"></script>
 
-         </div>
-        </div>
-    </div>
-    <div class="column is-half has-vcentered-child wrapper_animation">
-      <div id="animation_container">
-         <canvas id="canvas"></canvas>
-         <div id="dom_overlay_container"></div>
+<div class=da-gradient>
+<section class="section new-hero">
+  <div class="columns has-text-centered has-vcentered-child">
+     <div class="column pt-7-mobile">
+       <div>
+         <h1 class="has-text-white has-text-weight-bold">Building a Free<br>and Open Cloud</h1>
+         <div id=ityped class="has-text-white is-size-5-mobile is-size-4 pt-2 mt-3"></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section light-blue">
- <div class="columns is-variable is-2 is-vcentered mb-6">
-    <div class="column has-vcentered-child">
-      <img src="/images/Top_graphic.svg"  />
-    </div>
-    <div class="column has-vcentered-child is-size-4">
-        <div>Get the <strong>simplicity and ease-of-use</strong> of
-            <br class="is-hidden" />the cloud without giving up the <strong>freedom <br class="is-hidden" />and control</strong> of open source.
-          <div class="is-size-5-mobile pt-4">Open source services that you deploy on any cloud provider.</div>
-        </div>
-<section class="section">
+<script>
+window.ityped.init("#ityped",{
+strings: ['one deployment at a time...'],
+startDelay: 200, loop: false, disableBackTyping: true, showCursor: false,})
+</script>
+
+
+<section class="section animation_section">
   <div style="" class="container wrapper_animation">
     <div id="animation_container" class="container" style="width: 1000px">
        <canvas style="width: 1000px" id="canvas"></canvas>
@@ -113,74 +101,64 @@ function makeResponsive(lib, isResp, respDim, isScale, scaleType, domContainers)
     </div>
   </div>
 </section>
-<section class="section how-works has-text-centered is-vcentered">
-  <!-- <div class="container has-text-centered"> -->
-    <h2 class="is-size-2  has-text-white">
-    HOW IT WORKS
+
+<section class="section section-title has-text-centered is-vcentered">
+    <h2 class="is-size-2 has-text-white">
+    The Big Picture
     </h2>
-<!-- </div> -->
 </section>
-<section class="section" style="background-color: #FFFFFF;">
-  <div class="columns is-desktop is-variable is-8 is-vcentered">
-		<div class="column is-hidden-desktop has-vcentered-child">
-      <img src="/images/Box1_graphic.svg"  />
+<section class="section numbered-section">
+  <div class="columns is-variable is-1 is-tablet is-vcentered">
+    <div class="column is-hidden-tablet has-vcentered-child">
+      <img src="images/rocket_deploy.svg"  />
     </div>
-    <div class="column has-vcentered-child box light-blue pr-4 margin-mobile">
-      <div class="inner-box">
-        <h2 class="is-size-3 has-text-weight-bold">
-          1. Choose and Connect to <em>Open Source Cloud Services</em>
-        </h2>
-        <div class="is-size-5 pt-4">
-          Use <strong>open cloud services</strong> to take control of your cloud infrastructure without writing DevOps code.
-        </div>
-      </div>
-    </div>
-		<div class="column is-hidden-touch has-vcentered-child">
-      <img src="/images/Box1_graphic.svg"  />
-    </div>
-  </div>
-</section>
-<section class="section"  style="background-color:#FFFFFF;">
-  <div class="columns is-desktop is-variable is-8 is-vcentered">
-    <div class="column has-vcentered-child">
-      <img src="/images/Box2_graphic.svg" />
-    </div>
-    <div class="column is-desktop box light-purpple has-vcentered-child margin-mobile">
-        <div class="inner-box">
-          <h2 class="is-size-3 has-text-weight-bold">
-            2. Deploy onto your own cloud accounts.
+    <div class="column has-vcentered-child margin-mobile">
+        <div class="box inner-box has-up-down-connector">
+          <h2 class="is-size-4 is-size-6-mobile">
+            <span class="box-number">1</span>
+            <strong>Deploy</strong> open source services onto their own cloud accounts.
           </h2>
-          <div class="is-size-5 pt-4">
-            Cloud independence, your way. Perhaps another sentence here describing this.
-          </div>
-         </div>
+        </div>
     </div>
-    <div class="is-hidden column has-vcentered-child">
-      <img src="/images/Box2_graphic.svg" />
+    <div class="column is-narrow is-hidden-mobile has-vcentered-child">
+      <img src="images/rocket_deploy.svg"  />
     </div>
   </div>
 </section>
-<section class="section"  style="background-color:#FFFFFF">
-  <div class="columns is-desktop is-variable is-8 is-vcentered">
-		<div class="column is-hidden-desktop has-vcentered-child">
-      <img src="/images/Box3_graphic.svg" />
+<section class="section numbered-section has-down-up-connector">
+  <div class="columns is-variable is-8 is-tablet is-vcentered">
+    <div class="column is-hidden-tablet-only has-vcentered-child">
+      <img width=315 src="images/cloudfunding_web_white.svg" />
     </div>
-    <div class="column box light-green has-vcentered-child margin-mobile">
-      <div class="inner-box">
-        <h2 class="is-size-3 has-text-weight-bold">
-          3. Mix and match any service, anytime.
-        </h2>
-        <div class="is-size-5 pt-4">
-          Easily reuse, remix, migrate, and swap out the best services for your needs.
+    <div class="column has-vcentered-child margin-mobile">
+        <div class="box inner-box">
+          <h2 class="is-size-4 is-size-6-mobile">
+            <span class="box-number">2</span>
+A tiny percentage of that infrastructure spend collectively grows the open source ecosystem.
+          </h2>
         </div>
+    </div>
+  </div>
+</section>
+<section class="section numbered-section">
+  <div class="columns is-variable is-1 is-tablet is-vcentered">
+    <div class="column is-hidden-tablet has-vcentered-child">
+      <img src="images/two_clouds.svg" />
+    </div>
+    <div class="column has-vcentered-child margin-mobile">
+      <div class="box inner-box">
+        <h2 class="is-size-4 is-size-6-mobile">
+            <span class="box-number">3</span>
+          ...so that we can build open cloud services you control (instead of giant corporations).
+        </h2>
       </div>
     </div>
-		<div class="column is-hidden-touch has-vcentered-child">
-      <img src="/images/Box3_graphic.svg" />
+    <div class="column is-hidden-mobile is-narrow has-vcentered-child">
+      <img src="images/two_clouds.svg" />
     </div>
 </div>
 </section>
-<section class="section unfurl gradient-light-green" >
+<section class="section unfurl" >
   <div class="columns is-variable is-8 is-vcentered">
     <div class="column is-three-fifths-tablet is-three-fifths-desktop is-three-fifths-widescreen is-three-fifths-fullhd text-left">
       <div class="unfurl_cli_tool">
@@ -192,31 +170,119 @@ function makeResponsive(lib, isResp, respDim, isScale, scaleType, domContainers)
     <div class="column">
       <div>
           <h2 class="is-size-3 has-text-weight-bold">
-            Deploy your Open <br>Cloud with <span class="is-green-light">Unfurl</span>
+            Deploy your Open <br>Cloud with <span class="unfurl-color">Unfurl</span>
           </h2>
-          <div class="container top-buttons mt-6" style="float:left">
-            <button class="button outlined has-text-weight-bold is-size-5-tablet is-size-5 btn-green-light"><a href="https://unfurl.run">Learn More</a></button>
+          <div class="container mt-6" style="float:left">
+            <button class="button outlined has-text-weight-bold is-size-5-tablet is-size-5 btn-unfurl"><a href="https://unfurl.run">Learn More</a></button>
           </div>
      </div>
 </div>
 </section>
-<section class="section cloudfounding light-blue">
-  <div class="columns is-variable is-2 is-vcentered">
-    <div class="column has-vcentered-child">
-      <a href="cloudfunding"><img src="/images/Cloudfunding_graphic.svg"  /></a>
+
+<section class="section section-title has-text-centered is-vcentered">
+    <h2 class="is-size-2 has-text-weight-bold blue">
+    For App Developers
+    </h2>
+</section>
+
+<section class="section" >
+  <div class="container">
+    <div class="centered"> Clone, fork, and deploy cloud services as easy as cloning and building code from git.
     </div>
-    <div class="column has-vcentered-child">
+    <div class="centered">
+      <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <div class="centered">
+          <figure class="feature-image image">
+            <img src="./images/simplicity.svg" alt="a cloud with nodes" />
+          </figure>
+        </div>
+        <div class="feature-title">Simplicity</div>
+        <div class="feature-content">
+          Hide complexity, no need to be a DevOps guru.
+        </div>
+      </div>
+      <div class="column">
+        <div class="centered">
+          <figure class="feature-image image">
+            <img src="./images/flexibility.svg" alt="a cloud with nodes" />
+          </figure>
+        </div>
+        <div class="feature-title">Flexibility</div>
+        <div class="feature-content">
+              Easily update as your needs change and grow.
+        </div>
+      </div>
+      <div class="column">
+        <div class="centered">
+          <figure class="feature-image image">
+            <img src="./images/no-lock-in.svg" alt="a cloud with nodes" />
+          </figure>
+        </div>
+            <div class="feature-title">No Lock-in</div>
+            <ul class="feature-content">
+              <li>‣ Open source</li>
+              <li>‣ All data stored in Git</li>
+              <li>‣ Cloud Independence</li>
+            </ul>
+        </div>
+      </div>
+  </div>
+  <div class="centered">
+    <button class="button outlined has-text-weight-bold btn-blue">
+        <a href="opencloudservices">Learn More</a></button>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-title has-text-centered is-vcentered">
+    <h2 class="is-size-2 has-text-weight-bold blue">
+    For Open Source Developers
+    </h2>
+</section>
+
+<section class="section">
+  <div class="columns is-tablet is-variable is-8 is-vcentered">
+    <div class="column is-hidden-tablet has-vcentered-child">
+      <img src="images/cloudfunding_web.svg" />
+    </div>
+    <div class="column has-vcentered-child margin-mobile">
+      <div class="">
+        <h2 class="is-size-3">Cloud funding</h2>
+         <div class="is-size-5 pt-4">
+           What if a small portion of your infrastructure spend went to fund the open source ecosystem that you depend on?
+         </div>
+         <div class="mt-4 mb-6" style="float:left">
+           <button class="button outlined has-text-weight-bold btn-blue">
+             <a href="cloudfunding">Learn More</a></button>
+         </div>
+      </div>
+    </div>
+    <div class="column is-hidden-mobile has-vcentered-child">
+      <img src="images/cloudfunding_web.svg" />
+    </div>
+</div>
+</section>
+
+
+<section class="section section-title has-text-centered is-vcentered">
+    <h2 class="is-size-2 has-text-weight-bold blue">
+    For Everyone
+    </h2>
+</section>
+
+</div> <!-- end gradient -->
+
+<section class="section bottom">
+  <div class="container is-vcentered">
+    <div class="container has-vcentered-child">
       <div>
-          <h2 class="is-size-3 has-text-weight-bold is-dark-blue">
-            Cloudfunding
-          </h2>
-          <div class="is-size-5 pt-4 is-dark-blue">
-            <strong>Love all your open source projects?</strong>
-            <p class="pt-2">Help fund them and contribute to the open cloud ecosystem!</p>
-            <p class="pt-2">Add a small gratuity to reward the open source projects you used to make yours a reality.</p>
-          </div>
-          <div class="container top-buttons mt-4 mb-6" style="float:left">
-            <button class="button outlined has-text-weight-bold is-size-5-tablet is-size-5 btn-blue"><a href="cloudfunding">Learn More</a></button>
+        <div class="has-vcentered-child">
+          <img src="images/no_evil.svg" />
+        </div>
+          <div class="is-size-5 pt-4" style="max-width: 400px">
+            <a href="opencloudservices">Learn</a> how a transparent, open-source cloud guarantees our freedom and privacy.
           </div>
      </div>
   </div>

@@ -45,9 +45,81 @@ body {
   }
 }
 
-.wrapper_animation {
-  width: 80%
+.da-gradient {
+  background: linear-gradient(
+    180deg, #07215B 14.06%,
+    rgba(0, 153, 255, 0.63) 31.77%,
+    rgba(80, 185, 255, 0.4) 43.23%,
+    #FFFFFF 100%);
 }
+
+.new-hero {
+  background-image: url(/images/circles_hero.svg);
+  background-repeat: repeat-x;
+  background-size: contain;
+  background-position: center;
+
+  @media screen and (max-width: 1070px) {
+    background-image: url(/images/circles_hero_tablet.svg);
+  }
+
+  @media screen and (max-width: 564px) {
+    background-image: url(/images/circles_hero_mobile.svg);
+  }
+}
+
+.animation_section {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+.new-hero .columns {
+  min-height: 780px;
+}
+
+.new-hero h1 {
+  font-size: 4rem;
+
+  @include mobile {
+    font-size: 2rem;
+  }
+}
+
+#ityped {
+  font-family: 'IBM Plex Mono'
+}
+
+.wrapper_animation {
+  @include tablet {
+    width: 80%
+  }
+}
+
+.bottom {
+  min-height: 600px;
+  background-image: url(/images/oc_hero.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: $lightblue;
+
+  @include until($tablet) {
+    background-image: url(/images/oc_hero_mobile.svg);
+    background-size: contain;
+  }
+  .button {
+    cursor: default;
+    border-radius: 5px;
+    box-shadow: 0px 6px 6px #808080;
+    white-space: normal;
+    height: auto;
+    line-height: 1;
+  }
+
+  @include mobile {
+    padding-bottom: 75px;
+  }
+}
+
 .unfurl-hero .button {
   background-color: $unfurlblue;
   border-color: $unfurlblue;
@@ -296,7 +368,12 @@ h1, h2, strong {
   background-color: #FFFFFF;
   padding: 0px 2rem 0 0;
   text-transform: uppercase;
+  margin: 0px 5%;
 }
+
+.navbar-burger span:nth-child(1) {top: calc(60% - 6px);}
+.navbar-burger span:nth-child(2) { top: calc(60% - 1px); }
+.navbar-burger span:nth-child(3) {top: calc(60% + 4px);}
 
 .body-medium {
   font-size: 18px;
@@ -424,21 +501,70 @@ h1, h2, strong {
   @extend .is-primary, .is-size-5, .has-text-weight-semibold;
 }
 
-.feature-button {
-  // align-self:flex-end;
-  border-radius: 16px;
-  // padding: 8px;
-  background-color: $black;
+.feature-title {
+  min-height: 3em;
+  line-height: 1.3em;
+  padding: 0.5em 0;
 }
 
-.feature-button a {
-  @extend .button, .is-link;
-  width: 100%;
-  background-color: inherit;
+.feature-image {
+  min-width: 4rem;
+  max-height:96px;
+  align-self: flex-start;
+  img {
+    width: 96px;
+    height: 96px;
+  }
+}
+.feature-content {
+  div {
+    padding-bottom: 2.6em;
+  }
 }
 
-.feature-button a:hover {
-  color: $white;
+@include mobile {
+  .feature-image {
+    height: 10rem;
+    width: 10rem;
+    img {
+      width: 128px;
+      height: 128px;
+    }
+  }
+  .feature {
+    // height: 17rem;
+    flex-direction: row;
+    align-items: normal;
+    .feature-title {
+      min-height: 2em;
+    }
+    .feature-content {
+      div {
+        min-height: 5em;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .feature-image {
+    height: 13rem;
+  }
+}
+
+/* old.css overrides */
+.feature-content {
+  max-width: 18em;
+}
+
+.feature-image {
+  min-width: 4rem;
+  max-height:128px;
+  align-self: flex-start;
+  img {
+    width: 128px;
+    height: 128px;
+  }
 }
 
 .htitle {
@@ -469,6 +595,21 @@ h1, h2, strong {
   }
 }
 
+.numbered-section {
+  padding-left: min(25%, 150px);
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+
+  @include mobile {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .is-narrow {
+    width: 360px
+  }
+}
+
 .has-vcentered-child {
   display: flex
 }
@@ -477,8 +618,10 @@ h1, h2, strong {
   margin: auto
 }
 
-.section .columns {
-  min-height: 600px;
+.centered {
+  margin: 0 auto;
+  width: fit-content;
+  width: -moz-fit-content;
 }
 
 .section .columns .column {
@@ -489,16 +632,9 @@ h1, h2, strong {
   background: linear-gradient(180.02deg, #0C265E 0.02%, #E5E5E5 478.96%);
 }
 
-.how-works {
-  background-color:#07215B;
+.section-title {
   @include mobile {
     padding: 1.5rem 0 !important;
-  }
-}
-
-.cloudfounding {
-  @include mobile {
-    padding-bottom: 75px;
   }
 }
 
@@ -507,43 +643,25 @@ h1, h2, strong {
   padding-top: 10rem;
 }
 
-.light-blue {
-  background-color: #DDF7FA;
-}
-.light-purpple {
-  background-color: #D6DFF1;
-}
-
-.light-green {
-  background-color: #DFFBF2;
-}
-
-.gradient-light-green {
-  background: linear-gradient(270deg, #EFFFFA 0%, rgba(239, 255, 250, 0) 100%);
-}
-
 .btn-blue {
-  background-color: #0099FF;
-  border-color: #0099FF;
+  background-color:$blue;
+  border-color: $blue;
 }
 .btn-dark-blue {
-  background-color: #07215B;
+  background-color: $darkblue;
   border-color:transparent
   ;
 }
 
-.btn-green-light {
-  background-color: #00D2D9;
-  border-color: #00D2D9;
+.btn-unfurl {
+  background-color: $unfurlblue;
+  border-color: $unfurlblue;
 }
-.is-green-light {
-  color: #00D2D9;
+.unfurl-color {
+  color: $unfurlblue;
 }
-.is-dark-blue {
-  color: #0C1A3E;
-}
-.title-blue {
-  color: #07215B !important;
+.blue {
+  color: $blue;
 }
 
 .oc-title {
@@ -562,23 +680,65 @@ h1, h2, strong {
     font: normal normal bold 20px Open Sans !important;
   }
 }
+
+.box-number {
+  font-weight: 800;
+  font-size: 144px;
+  line-height: 196px;
+  color: $white;
+  margin-top: -100px;
+  margin-left: -160px;
+  position: absolute;
+}
+
+.box {
+background: $beige;
+box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+border-radius: 27px;
+  @include mobile {
+    border-radius: 12px;
+  }
+}
+
 .inner-box {
-  padding: 0px 50px;
+  width: 400px;
+  padding: 60px 60px;
+  /*
   @include mobile {
     padding: 0px 1rem;
   }
+  */
 }
-.title-blue-dark {
-    background: #07215B;
-    color: #FFFFFF;
-    border-radius: 5px;
-    box-shadow: 0px 6px 6px #808080;
-    white-space: normal;
-    height: auto;
-    line-height: 1;
-    padding: 1rem;
-    margin: 2rem 0;
+
+@include tablet {
+  .has-up-down-connector::after, .has-down-up-connector::after {
+     content: " ";
+     position: absolute;
+     z-index: -1;
+     background-size: contain;
+     background-repeat: no-repeat;
+     height: 370px;
+
+     width: 40%;
+     background-position: left 50% top 40%;
+
+     @include desktop {
+        width: 500px;
+        left: 35%;
+        background-position: left 50% top 40%;
+     }
+  }
+
+  .has-up-down-connector::after {
+    background-image: url(/images/up-down-connector.svg);
+  }
+
+  .has-down-up-connector::after {
+    background-image: url(/images/down-up-connector.svg);
+    background-position: left 50% top 2px;
+  }
 }
+
 
 .top-cloud {
   background-image: url(/images/oc_hero.svg);
@@ -643,7 +803,7 @@ h1, h2, strong {
   font-size: 150px;
   font-weight: 800;
   padding: 0px 20px;
-  color: #0099FF;
+  color: $blue;
   @include from($tablet) {
     padding: 7px !important;
     line-height: 13rem;

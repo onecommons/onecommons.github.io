@@ -37,7 +37,7 @@ We know the risks such a future holds: concentration of wealth and power, unempl
 <div class="container">
     <div class="hero is-bold">
       <div class="hero-head has-text-weight-bold">
-        <h2 class="title-blue is-size-2 mb-6 has-text-weight-bold">
+        <h2 class="blue is-size-2 mb-6 has-text-weight-bold">
           Three Levels of Openness
         </h2>
       </div>
