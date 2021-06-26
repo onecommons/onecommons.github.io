@@ -59,6 +59,17 @@ body {
   background-size: contain;
   background-position: center;
 
+  h1 {
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 98px;
+
+    @include mobile {
+      font-size: 36px;
+      line-height: 49px;
+    }
+  }
+
   @media screen and (max-width: 1070px) {
     background-image: url(/images/circles_hero_tablet.svg);
   }
@@ -73,16 +84,12 @@ body {
   padding-right: 0px !important;
 }
 
-.new-hero .columns {
-  min-height: 780px;
+.animation_section + .section {
+  margin-top: 100px;
 }
 
-.new-hero h1 {
-  font-size: 4rem;
-
-  @include mobile {
-    font-size: 2rem;
-  }
+.new-hero .columns {
+  min-height: 780px;
 }
 
 #ityped {
@@ -368,7 +375,9 @@ h1, h2, strong {
   background-color: #FFFFFF;
   padding: 0px 2rem 0 0;
   text-transform: uppercase;
-  margin: 0px 5%;
+  @include tablet {
+    margin: 0px 5%;
+  }
 }
 
 .navbar-burger span:nth-child(1) {top: calc(60% - 6px);}
@@ -378,6 +387,16 @@ h1, h2, strong {
 .body-medium {
   font-size: 18px;
   padding-bottom: 1em;
+}
+
+.for-app-dev {
+  .headline {
+    max-width: 640px;
+    padding-bottom: 4rem;
+  }
+  .columns  {
+    max-width: 850px;
+  }
 }
 
 .howitworks {
@@ -498,22 +517,20 @@ h1, h2, strong {
 /* moved from old.scss, used on preview.html */
 
 .feature-title {
-  @extend .is-primary, .is-size-5, .has-text-weight-semibold;
-}
+  @extend .is-primary, .is-size-5, .has-text-weight-bold;
 
-.feature-title {
   min-height: 3em;
   line-height: 1.3em;
-  padding: 0.5em 0;
+  padding: 1rem 0;
 }
 
 .feature-image {
   min-width: 4rem;
-  max-height:96px;
+  max-height: 96px;
   align-self: flex-start;
   img {
     width: 96px;
-    height: 96px;
+    height: 75px;
   }
 }
 .feature-content {
@@ -526,10 +543,6 @@ h1, h2, strong {
   .feature-image {
     height: 10rem;
     width: 10rem;
-    img {
-      width: 128px;
-      height: 128px;
-    }
   }
   .feature {
     // height: 17rem;
@@ -546,12 +559,6 @@ h1, h2, strong {
   }
 }
 
-@media screen and (max-width: 360px) {
-  .feature-image {
-    height: 13rem;
-  }
-}
-
 /* old.css overrides */
 .feature-content {
   max-width: 18em;
@@ -563,7 +570,7 @@ h1, h2, strong {
   align-self: flex-start;
   img {
     width: 128px;
-    height: 128px;
+    height: 75px;
   }
 }
 
@@ -717,7 +724,7 @@ border-radius: 27px;
      z-index: -1;
      background-size: contain;
      background-repeat: no-repeat;
-     height: 370px;
+     height: 348px;
 
      width: 40%;
      background-position: left 50% top 40%;
