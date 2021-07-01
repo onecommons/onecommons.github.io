@@ -4,7 +4,7 @@ layout: hero
 
 ## About Us. 
 
-__OneCommons__ is an early-stage startup dedicated to building a [free and open cloud](opencloudservices).
+__OneCommons__ is an early-stage startup dedicated to building a [free and open cloud](open-cloud-services).
 
 Our DevOps [platform](platform) simplifies cloud-native development and makes integrating open source software as easy and reliable as using proprietary services.
 

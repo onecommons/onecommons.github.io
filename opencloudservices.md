@@ -1,15 +1,19 @@
 ---
-layout: content
+permalink: "/open-cloud-services"
+layout: oc_content
 ---
-# Open Cloud Services
 
 {::nomarkdown}
-
-{% include defboxes.html %}
-
+<section class="section is-bold top-cloud">
+    <div class="container has-text-centered pt-4">
+      <h1 class="oc-title main-title has-text-centered mb-6">
+        INTRODUCING OPEN CLOUD SERVICES
+      </h1>
+      {% include defboxes.html %}
+    </div>
+</section>
+<section class="content markup">
 {:/}
-
-{::options parse_block_html="true" /}
 
 <br>
 <div class="body-medium" >
@@ -26,7 +30,22 @@ If we build an open cloud then not only can we create an alternative to the big 
 
 We know the risks such a future holds: concentration of wealth and power, unemployment, loss of freedom and privacy -- but a cloud that rewards openness, collaboration, and individual autonomy can counteract these tendencies and realize the original promise of the Internet.
 
-### Three Levels of Openness
+{::nomarkdown}
+<section class="content markup py-6">
+{:/}
+
+<div class="container">
+    <div class="hero is-bold">
+      <div class="hero-head has-text-weight-bold">
+        <h2 class="blue is-size-2 mb-6 has-text-weight-bold">
+          Three Levels of Openness
+        </h2>
+      </div>
+      <div class="pb-6">
+        <img src="/images/3_levels.svg"  />
+      </div>
+    </div>
+  </div>
 
 We can uncover what requirements a cloud service needs to be fully open by considering what these four freedoms imply for the following basic aspects of cloud services:
 
@@ -36,8 +55,7 @@ We can uncover what requirements a cloud service needs to be fully open by consi
 
 **‣ Hosting:** Hosting refers to where and how a cloud service is run. A cloud service that is locked into a proprietary cloud provider and is dependent on proprietary services can not be considered fully free or open. These are freedoms for the operators of a cloud service because it gives them the freedom to choose how and where a service is run.
 
-Reviewing these requirements shows how challenging it can be for an open cloud service to be fully open. So let's define levels of as a simple way to indicate how open a cloud service is.
-At the very least an open cloud service needs to be open source, so we can set that as the minimum level. And open hosting isn't possible without open source and open data, so we can set that the final level. Putting that together we get:
+Reviewing these requirements shows how challenging it can be for an open cloud service to be fully open. So let’s define levels of as a simple way to indicate how open a cloud service is. At the very least an open cloud service needs to be open source, so we can set that as the minimum level. And open hosting isn’t possible without open source and open data, so we can set that the final level. Putting that together we get:
 
 | Level | Code | Data | Hosting |
 | :--:  | :--: | :--: |  :--:   |
@@ -45,7 +63,9 @@ At the very least an open cloud service needs to be open source, so we can set t
 | 2     |  ✔️   |  ✔️   |         |
 | 3     |  ✔️   |  ✔️   |   ✔️     |
 
-Let's consider some existing websites and cloud services and see where they fit in:
+Let’s consider some existing websites and cloud services and see where they fit in:
+
+Level 1: Wordpress (but not wordpress.com, which is a proprietary service).
 
 __Level 1__: [Wordpress](https://wordpress.org/) (but not [wordpress.com](https://www.wordpress.com), which is a proprietary service).
 
@@ -54,9 +74,10 @@ __Level 2__: [Wikipedia](https://wikipedia.org) releases both its source code an
 __Level 3__: [Mastodon](https://joinmastodon.org/) micro-blogging; [Matrix](https://matrix.org/) chat; [git](https://git-scm.com/) is a stand-alone service (but not [gitlab.com](https://www.gitlab.com), which is a proprietary service despite depending on git and the open source gitlab software).
 
 See the [Open Cloud Service Definition](open-cloud-service-definition) for a more in-depth discussion of the definition and requirements.
-{: .message-body}
 
-### Building a Free and Open Cloud
+
+# Building a Free and Open Cloud
+{: .oc-title .has-text-centered .mb-5}
 
 The Internet as we know it exists today because network providers have agreed to freely exchange the data packets between them and these peering arrangements form the backbone of the Internet. We can envision Open Cloud Services having something like these peering arrangements between them, forming a network from which an open cloud emerges.
 
@@ -68,7 +89,8 @@ For example, a service that aggregates and processes data might rely on variety 
 
 This example also illustrates how the more services that are available and interconnected, the more data that is pooled together, the more the open cloud can achieve the same economics of scale and network effects (the more people use it, the more useful it becomes) that has driven the consolidation of Internet around a few big players.
 
-### Challenges and Rewards
+# Challenges and Rewards
+{: .oc-title .has-text-centered .mb-5}
 
 For open cloud services to reach their full potential we have to develop new technologies, standards and protocols. Achieving each of these levels has big technical challenges but even bigger rewards.
 
@@ -136,7 +158,8 @@ As the cloud extends to all reaches of the material world, the impact of creatin
 
 * As cloud funding technology matures it can be applied to other intellectual and creative endeavors such as journalism or music to provide a means to make them freely available and fairly compensated.
 
-### From Idea to Reality
+# From Idea to Reality
+{: .oc-title .has-text-centered .mb-5}
 
 These technical challenges are big but not insurmountable, the main challenge is the classic chicken or egg problem: how can we drive development and adoption before there's a critical mass of open cloud services available and cloud funding revenue flowing through this open cloud?
 
@@ -182,7 +205,8 @@ Pursue an architecture of easily integrable libraries and micro-services so that
 <div class="list-head">&#10106; Standardize: As experience using the technology grows, define open standards to ensure interoperable implementations.
 </div>
 
-### Get started
+# Get started
+{: .oc-title .has-text-centered .mb-5}
 
 Intrigued? Here's some things you can do to make the Open Cloud a reality:
 
@@ -191,3 +215,7 @@ Intrigued? Here's some things you can do to make the Open Cloud a reality:
 * [Build ensembles](https://unfurl.run) There are already thousands of Open Cloud Services out there, especially at Level 1. Let's package them up and make them discoverable.
 
 * [Join Us!](jobs) We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team. 
+
+{::nomarkdown}
+</section>
+{:/}
