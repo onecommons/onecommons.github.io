@@ -11,6 +11,10 @@ We are located in the Mission District in San Francisco but you can be anywhere 
 
 #### Open Positions:
 
+##### [Product Manager](https://docs.google.com/document/d/1ou5fdIuY-oHXjuPTno-vUDwds0TUz-StzLQqC15y5rM/edit?usp=sharing)
+
+##### [Jr Product Manager / Project Manager](https://docs.google.com/document/d/1xEEJFw7Fe10KZ1mXzE1s20ERkP6EPlcISWv95OcRxDI/edit?usp=sharing)
+
 ##### [UX/UI Designer](https://docs.google.com/document/d/1Q6pRk9_sMOyU-F7PiHmUQFpB0RcF_ueP_j-OUb7L5T4/edit?usp=sharing)
 
 ##### [Front-end Developer](https://docs.google.com/document/d/14OuTDHyDZP0MuSbdj-9W-qMEAHL3GxbRHch2dUSTyB4/edit?usp=sharing)
