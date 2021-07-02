@@ -1,0 +1,48 @@
+@import "themevars";
+@import "bulma";
+@import "icons";
+@import "site-footer";
+
+.link { color: $textblue; cursor: pointer; }
+
+.section {
+  padding: 0px 75px;
+
+  @include mobile {
+    padding: 1rem 2.5rem 0px 2.5rem;
+  }
+  @include tablet {
+      padding: 2rem 75px;
+  }
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+
+  > nav {
+    flex: 0 0 auto;
+  }
+  > .content, .hero-content {
+    flex: 1 0 auto;
+  }
+  > footer {
+    flex-shrink: 0;
+  }
+}
+
+.straw-man-bar {
+  color: #24292e;
+  background-image: linear-gradient(#fffbdd, #fffbdd);
+  position: relative;
+  padding: 20px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding-top: 8px!important;
+  padding-bottom: 8px!important;
+}

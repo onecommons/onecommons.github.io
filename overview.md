@@ -11,6 +11,12 @@ OneCommons is a not-for-profit project in an early stage of [development](roadma
 
 ## The OneCommons [ecosystem](./ecosystem)
 
+<div class='has-text-centered'>
+
+![Ecosystem](images/onecommons-ecosystem.svg)
+
+</div>
+
 OneCommons isn't a single company or group -- just as there isn't a single entity called "the Internet" -- rather, the Internet is more like a set of rules that connects networks together. Similarly, we can see OneCommons as a proposal for a set of rules that allows resources -- code, data, and funding -- to be shared and distributed throughout an ecosystem of participants in a manner that strengthens the system as a whole.
 
 This [ecosystem](./ecosystem) consists of a variety of individuals and entities such as the developers who write the code that runs on the platform; the site operators who run the websites users visit, and cloud providers who provide the hardware upon which the platform runs. 

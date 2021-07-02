@@ -8,9 +8,12 @@
     href="{{ '/feed.xml' | absolute_url }}">
   <meta name="theme-color" content="#FAFDFC">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&family=Open+Sans+Condensed:wght@700&family=IBM+Plex+Mono&display=swap">
-  <link rel="stylesheet" href="{{ '/assets/css/bulma.css?v=' | append: site.github.build_revision | relative_url }}">
-  {% if page.permalink != "/index" and page.layout != "content" and page.layout != "oc_content" %}
+  {% if page.permalink == "/preview" %}
   <link rel="stylesheet" href="{{ '/assets/css/old.css?v=' | append: site.github.build_revision | relative_url }}">
+  {% elsif page.permalink == "/index" or page.permalink == "/projects" %}
+  <link rel="stylesheet" href="{{ '/assets/css/bulma.css?v=' | append: site.github.build_revision | relative_url }}">
+  {% else %}
+  <link rel="stylesheet" href="{{ '/assets/css/content.css?v=' | append: site.github.build_revision | relative_url }}">
   {% endif %}
   {% feed_meta %}
   {% seo %}

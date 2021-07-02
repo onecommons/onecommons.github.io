@@ -1,48 +1,23 @@
 ---
 ---
-@import "themevars";
-@import "bulma";
-@import "rouge-github";
-// from Scriptor theme https://github.com/JustGoodThemes/Scriptor-Jekyll-Theme
-// Font.
-$font: (
-  primary: ("Lato","Helvetica Neue",Helvetica,sans-serif),
-  secondary: ("Noto Serif",Georgia,serif)
-);
-// Palette.
-{% assign accent = site.accent_color | default: '#2d72d9' %}
-$palette: (
-  accent:    {{ accent }},
-  primary:   #6b747a,
-  secondary: #2c343c,
-  meta:      #9ba6ad,
-  border:    #d7d7d7,
-  bg:        #fbfbfb
-);
-@import "functions";
-@import "icons";
-@import "content";
-@import "site-footer";
+@import "shared";
+
+.list-head {
+  @extend .body-medium;
+  padding-bottom: 1em;
+
+  &::first-letter {
+    font-size: 30px;
+    color: $blue;
+  }
+}
 
 @import "unfurlhero";
 
-html, body {
-  height: 100%;
-}
+.unfurl-hero {
 
-body {
-  display: flex;
-  flex-direction: column;
+  min-height: 600px;
 
-  > nav {
-    flex: 0 0 auto;
-  }
-  > .content, .hero-content {
-    flex: 1 0 auto;
-  }
-  > footer {
-    flex-shrink: 0;
-  }
 }
 
 .da-gradient {
@@ -107,11 +82,9 @@ body {
   background-image: url(/images/oc_hero.svg);
   background-repeat: no-repeat;
   background-size: cover;
-  background-color: $lightblue;
 
   @include until($tablet) {
     background-image: url(/images/oc_hero_mobile.svg);
-    background-size: contain;
   }
   .button {
     cursor: default;
@@ -143,6 +116,12 @@ body {
   text-align: center;
 }
 
+.margin-mobile {
+  @include mobile {
+    margin: 1rem 2rem;;
+  }
+}
+
 .platform  {
   padding: 0px;
   figure  {
@@ -171,10 +150,6 @@ body {
 
 .highlighter-rouge {
   margin-bottom: 1rem;
-}
-
-.washed {
-  background-color: $lightblue;
 }
 
 h2, h3 {
@@ -267,27 +242,12 @@ h2, h3 {
   }
 }
 
-pre.citation {
-  font-size: 1em;
-  white-space:pre-wrap;
-  word-wrap:break-word;
-}
-
-.markup {
-    max-width: 42.667rem;;
-    font-size: 16px !important;
-}
-
 img {
   max-width: 100%;
 }
 
 h1, h2, strong {
   color: $black;
-}
-
-#concept .hero-body {
-  padding-left: 0px;
 }
 
 .navbar-brand {
@@ -312,11 +272,8 @@ h1, h2, strong {
   top: 0;
 }
 
-.site-footer {
-  text-align: center;
-  color: $beige;
-  background-color: #0C1A3E;
-  min-height: 100px;
+#concept .hero-body {
+  padding-left: 0px;
 }
 
 .hero-content {
@@ -339,12 +296,6 @@ h1, h2, strong {
   }
 }
 
-#were-hiring, #about-us {
-  margin-bottom: 5rem;
-  text-align: center;
-  color: $black;
-}
-
 .button {
   text-transform: capitalize;
   &:hover {
@@ -357,18 +308,6 @@ h1, h2, strong {
       color: $lightblue;
     }
   }
-}
-
-.straw-man-bar {
-  color: #24292e;
-  background-image: linear-gradient(#fffbdd, #fffbdd);
-  position: relative;
-  padding: 20px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
-  padding-top: 8px!important;
-  padding-bottom: 8px!important;
 }
 
 #navbar {
@@ -397,6 +336,13 @@ h1, h2, strong {
   .columns  {
     max-width: 850px;
   }
+}
+
+.for-section-title {
+  @extend .is-size-2, .is-size-3-mobile, .has-text-weight-bold, .blue;
+
+  padding-top: 120px;
+  font-style: italic;
 }
 
 .howitworks {
@@ -514,9 +460,7 @@ h1, h2, strong {
   color: $black;
 }
 
-/* moved from old.scss, used on preview.html */
-
-.feature-title {
+.threeup-title {
   @extend .is-primary, .is-size-5, .has-text-weight-bold;
 
   min-height: 3em;
@@ -524,47 +468,16 @@ h1, h2, strong {
   padding: 1rem 0;
 }
 
-.feature-image {
-  min-width: 4rem;
-  max-height: 96px;
-  align-self: flex-start;
-  img {
-    width: 96px;
-    height: 75px;
-  }
-}
-.feature-content {
+.threeup-content {
+  max-width: 18em;
   div {
     padding-bottom: 2.6em;
   }
 }
 
-@include mobile {
-  .feature-image {
-    height: 10rem;
-    width: 10rem;
-  }
-  .feature {
-    // height: 17rem;
-    flex-direction: row;
-    align-items: normal;
-    .feature-title {
-      min-height: 2em;
-    }
-    .feature-content {
-      div {
-        min-height: 5em;
-      }
-    }
-  }
-}
+.threeup-image {
+  @extend .centered;
 
-/* old.css overrides */
-.feature-content {
-  max-width: 18em;
-}
-
-.feature-image {
   min-width: 4rem;
   max-height:128px;
   align-self: flex-start;
@@ -572,33 +485,10 @@ h1, h2, strong {
     width: 128px;
     height: 75px;
   }
-}
-
-.htitle {
-  padding-bottom: 2rem;
-}
-
-.link { color: $textblue; cursor: pointer; }
-
-.list-head {
-  @extend .body-medium;
-  padding-bottom: 1em;
-
-  &::first-letter {
-    font-size: 30px;
-    color: $blue;
-  }
-}
-
-
-.section {
-  padding: 0px 75px;
 
   @include mobile {
-    padding: 1rem 2.5rem 0px 2.5rem;
-  }
-  @include tablet {
-      padding: 2rem 75px;
+      height: 10rem;
+      width: 10rem;
   }
 }
 
@@ -635,9 +525,11 @@ h1, h2, strong {
   min-height: 300px;
 }
 
-.hero-top { //unused
+/*
+.hero-top {
   background: linear-gradient(180.02deg, #0C265E 0.02%, #E5E5E5 478.96%);
 }
+*/
 
 .section-title {
   @include mobile {
@@ -645,57 +537,33 @@ h1, h2, strong {
   }
 }
 
-// Unfurl section
-.unfurl {
-  padding-top: 10rem;
-}
-
 .btn-blue {
   background-color:$blue;
   border-color: $blue;
 }
-.btn-dark-blue {
-  background-color: $darkblue;
-  border-color:transparent
-  ;
-}
 
-.btn-unfurl {
-  background-color: $unfurlblue;
-  border-color: $unfurlblue;
-}
-.unfurl-color {
-  color: $unfurlblue;
-}
 .blue {
   color: $blue;
 }
 
-.oc-title {
-  font: normal normal bold 30px Open Sans !important;
-  background-color: #07215B !important;
-  width: 100%;
-  border-radius: 5px;
-  box-shadow: 0px 6px 6px #808080;
-  white-space: normal;
-  height: auto;
-  line-height: 1;
-  padding: 1rem;
-  margin: 2rem 0;
-
-  @include mobile {
-    font: normal normal bold 20px Open Sans !important;
-  }
-}
-
 .box-number {
   font-weight: 800;
-  font-size: 144px;
-  line-height: 196px;
   color: $white;
+  position: absolute;
+
   margin-top: -100px;
   margin-left: -160px;
-  position: absolute;
+  font-size: 144px;
+  line-height: 196px;
+
+  @include mobile {
+    font-size: 72px;
+    line-height: 94px;
+    margin-top: -70px;
+    margin-left: -85px;
+
+  }
+
 }
 
 .box {
@@ -710,11 +578,11 @@ border-radius: 27px;
 .inner-box {
   width: 400px;
   padding: 60px 60px;
-  /*
+
   @include mobile {
-    padding: 0px 1rem;
+    padding: 30px 30px;
   }
-  */
+
 }
 
 @include tablet {
@@ -744,138 +612,6 @@ border-radius: 27px;
     background-image: url(/images/down-up-connector.svg);
     background-position: left 50% top 2px;
   }
-}
-
-
-.top-cloud {
-  background-image: url(/images/oc_hero.svg);
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-color: $lightblue;
-  .has-logo {
-    left: 10vw;
-    img {
-      width: 300px;
-    }
-  }
-
-  @include until($tablet) {
-    background-image: url(/images/oc_hero_mobile.svg);
-    background-size: contain;
-    @include mobile {
-      padding: 2rem 45px !important;
-    }
-    .has-logo {
-      left: 0;
-      img {
-        width: 360px;
-      }
-    }
-  }
-  .button {
-    cursor: default;
-    // margin: 30vh auto 0;
-    border-radius: 5px;
-    box-shadow: 0px 6px 6px #808080;
-    white-space: normal;
-    height: auto;
-    line-height: 1;
-  }
-
-  .main-title {
-    margin: auto;
-    width: 45rem;
-    color: #FFFFFF;
-    @include mobile {
-      width: 100%;
-    }
-  }
-
-}
-
-.top-cloud .defboxes {
-  margin-top: 100px;
-  .defbox {
-    @include from($tablet) {
-      float: left;
-      max-width: 42%;
-      min-height: 250px;
-    }
-  }
-}
-.plus {
-  background: none;
-  box-shadow:none;
-  text-align: center;
-  font-size: 150px;
-  font-weight: 800;
-  padding: 0px 20px;
-  color: $blue;
-  @include from($tablet) {
-    padding: 7px !important;
-    line-height: 13rem;
-  }
-}
-
-.defboxes {
-  @include clearfix;
-  min-height: 300px;
-}
-.markup .defboxes {
-  max-width: 40rem;
-  .defbox {
-    max-width: 40rem;
-    float: left;
-    max-width: 42%;
-    min-height: 19rem;
-
-    @include mobile {
-      float: none;
-      max-width: none;
-      min-height: auto;
-      margin-bottom: 20px;
-      &.plus {
-        padding:0;
-        min-height: auto;
-        line-height: 60px;
-        font-size: 60px;
-      }
-    }
-    .defbox-title {
-      span {
-        font: normal normal bold 30px/30px Open Sans;
-      }
-    }
-  }
-}
-
-.defbox {
-  @include clearfix;
-  padding: 20px;
-  // background-color: #fff;
-  // box-shadow: 0px 3px 6px #00000029;
-  .defbox-title {
-    padding-bottom: 5px;
-    padding-top: 1rem;
-    span {
-      font: normal normal bold 36px/30px Open Sans;
-      border-bottom: 1px solid $black;
-    }
-  }
-  .defbox-sub {
-    margin-top: 12px;
-    font-size: 15px;
-    span {
-      font-style: italic;
-      font-size: 30px;
-    }
-  }
-  p {
-    margin-top: 6px;
-  }
-}
-.border-debug {
-  border: 1px solid orange;
 }
 
 // Padding new classes

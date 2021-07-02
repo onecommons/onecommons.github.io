@@ -4,6 +4,7 @@ layout: oc_content
 ---
 
 {::nomarkdown}
+
 <section class="section is-bold top-cloud">
     <div class="container has-text-centered pt-4">
       <h1 class="oc-title main-title has-text-centered mb-6">
@@ -17,7 +18,7 @@ layout: oc_content
 
 <br>
 <div class="body-medium" >
-<strong>Open Cloud Services are cloud services that provide the same openness and freedom to users and developers as open source software. They give you all the benefits of the cloud without compromising freedom and control.</strong>
+<strong>Open Cloud Services are cloud services that provide the same openness and freedom to users and developers as open source software. They give you the benefits of the cloud without compromising freedom and control.</strong>
 </div>
 
 Open Cloud Services are to cloud services what open source is to code -- cloud services that are freely available, reusable, re-mixable and developed in the open.
