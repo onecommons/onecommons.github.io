@@ -54,12 +54,30 @@
   }
 }
 
-.animation_section {
+.animation-section {
   padding-left: 0px !important;
   padding-right: 0px !important;
+
+  cursor: pointer;
+
+  .animation-title {
+    @extend .has-text-centered, .is-size-5-mobile, .is-size-4;
+
+    max-width: min(70%, 500px);
+
+    >span {
+      color: $white;
+    }
+    span:hover {
+      color: $darkblue;
+    }
+    .button {
+      margin-top: 2rem;
+    }
+  }
 }
 
-.animation_section + .section {
+.animation-section + .section {
   margin-top: 100px;
 }
 
@@ -100,6 +118,9 @@
   }
 }
 
+.unfurl-blue {
+  color: $unfurlblue;
+}
 .unfurl-hero .button {
   background-color: $unfurlblue;
   border-color: $unfurlblue;
@@ -300,7 +321,6 @@ h1, h2, strong {
   text-transform: capitalize;
   &:hover {
     color: $white;
-
   }
   a {
     color: inherit;
@@ -504,6 +524,10 @@ h1, h2, strong {
 
   .is-narrow {
     width: 360px
+  }
+
+  &.last {
+    padding-bottom: 200px;
   }
 }
 

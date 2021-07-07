@@ -74,6 +74,10 @@ function makeResponsive(lib, isResp, respDim, isScale, scaleType, domContainers)
 
 <script src="https://unpkg.com/ityped@1.0.3"></script>
 
+<style>
+@import url("https://unpkg.com/aos@2.3.1/dist/aos.css");
+</style>
+
 <div class=da-gradient>
 <section class="section new-hero">
   <div class="columns has-text-centered has-vcentered-child">
@@ -93,11 +97,19 @@ startDelay: 200, loop: false, disableBackTyping: true, showCursor: false,})
 </script>
 
 
-<section class="section animation_section">
+<section class="section animation-section" onclick="location.href='/open-cloud-services'">
   <div style="" class="container wrapper_animation">
     <div id="animation_container" class="container" style="width: 1000px">
        <canvas style="width: 1000px" id="canvas"></canvas>
        <div style="width: 1000px" id="dom_overlay_container"></div>
+    </div>
+  </div>
+  <div class="container animation-title" data-aos=zoom-in data-aos-delay="4000">
+    <span>Open source cloud services you control.</span>
+    <div class=is-hidden-tablet>
+    <button class="button outlined has-text-weight-bold btn-blue">
+      <a href="open-cloud-services">Learn More</a>
+    </button>
     </div>
   </div>
 </section>
@@ -140,7 +152,7 @@ startDelay: 200, loop: false, disableBackTyping: true, showCursor: false,})
     </div>
   </div>
 </section>
-<section class="section numbered-section">
+<section class="section numbered-section last">
   <div class="columns is-variable is-1 is-tablet is-vcentered">
     <div class="column is-hidden-tablet has-vcentered-child">
       <img src="images/two_clouds.svg" />
@@ -166,12 +178,12 @@ Share, <b>fork</b> and combine these open cloud services to form a <b>free and o
         <a href='https://unfurl.run'><img height="195" width="300" src="/images/unfurl-logo.svg" /></a>
       </div>
       <div class="container top-head">
-            <h1>DEVOPS FOR</h1>
+            <h1>GITOPS FOR</h1>
             <h1>EVERYONE</h1>
       </div>
       <div class="container top-subhead">
         <hr class="clearfix"/>
-        <h2>Cloud-Independent Deployment</h2>
+        <h2 data-aos="fade-right" class="is-size-4"><span class="unfurl-blue has-text-weight-bold">Step 1:</span> Deploy Open Cloud Services</h2>
         <div class="container top-buttons">
           <button class="button outlined has-text-weight-bold"><a href="https://unfurl.run">Learn More</a></button>
         </div>
@@ -246,7 +258,7 @@ Share, <b>fork</b> and combine these open cloud services to form a <b>free and o
 <section class="section for-app-dev" >
   <div class="container has-text-centered">
     <div class="centered headline is-size-4 has-text-weight-semibold">
-      We’re making open source software as easy to use and deploy as a Saas.
+      We’re making open source software as easy to use and deploy as a SaaS.
     </div>
     <div class="centered">
       <div class="columns is-centered ">
@@ -315,3 +327,10 @@ Share, <b>fork</b> and combine these open cloud services to form a <b>free and o
   </div>
   </div>
 </section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800, // values from 0 to 3000, with step 50ms
+  });
+</script>
