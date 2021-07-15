@@ -326,68 +326,11 @@ Share, <b>fork</b> and combine these open cloud services to form a <b>free and o
       </div>
     </div>
   </div>
-  <div id="container-cookies">
-    <div class="notification is-info cookies">
-      <div class="label">
-        We serve cookies on this site to analyze traffic, remember your preferences, and optimize your experience.
-      </div>
-      <div class="actions">
-        <a href="https://www.onecommons.org/privacypolicy#cookies" class="cookie-button cookies__actions">More Details</a>
-        <button id="close-cookie" class="cookie-button cookies__actions">OK</button>
-      </div>
-    </div>
-  </div>
 </section>
-
-<!-- <div class="onecommons-cookies">
-  We serve cookies on this site to analyze traffic, remember your preferences, and optimize your experience.
-</div> -->
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
   AOS.init({
     duration: 800, // values from 0 to 3000, with step 50ms
-  });
-  const button = document.getElementById("close-cookie");
-
-  const getCookie = (cname) => {
-    let name = cname + "=";
-    let decodedCookie = decodeURIComponent(document.cookie);
-    let ca = decodedCookie.split(';');
-    for(let i = 0; i <ca.length; i++) {
-      let c = ca[i];
-      while (c.charAt(0) == ' ') {
-        c = c.substring(1);
-      }
-      if (c.indexOf(name) == 0) {
-        return c.substring(name.length, c.length);
-      }
-    }
-    return "";
-  }
-  const setCookie = (days) => {
-    const date = new Date();
-
-    const daysToSet = days || 365;
-    date.setTime(+ date + (days * 86400000));
-    window.document.cookie = "cookie_accepted=true; expires=" + date.toUTCString() + "; path=/";
-  }
-
-  const checkCookie = (name) => {
-    if (getCookie(name) === "true") {
-      const element = document.querySelector(".cookies");
-      element.parentNode.removeChild(element);
-    }else{
-      document.querySelector("#container-cookies").style.display = "block";
-    }
-  }
-
-  button.addEventListener("click", function() {
-    setCookie(1);
-    checkCookie("cookie_accepted");
-  });
-
-  document.addEventListener("DOMContentLoaded", () => {
-    checkCookie("cookie_accepted");
   });
 </script>
