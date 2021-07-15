@@ -67,6 +67,13 @@ body {
     font-weight: normal;
     z-index: 9999999;
 
+    @include mobile {
+      left: 0;
+      bottom: 0;
+      max-width: 100%;
+      min-width: 100%;
+    }
+
     .label {
       color: hsla(0,0%,100%,.87);
       font-size: .875rem !important;
