@@ -1,5 +1,6 @@
 ---
 ---
+
 @import "shared";
 
 .list-head {
@@ -15,17 +16,17 @@
 @import "unfurlhero";
 
 .unfurl-hero {
-
   min-height: 600px;
-
 }
 
 .da-gradient {
   background: linear-gradient(
-    180deg, #07215B 14.06%,
+    180deg,
+    #07215b 14.06%,
     rgba(0, 153, 255, 0.63) 31.77%,
     rgba(80, 185, 255, 0.4) 43.23%,
-    #FFFFFF 100%);
+    #ffffff 100%
+  );
 }
 
 .new-hero {
@@ -65,7 +66,7 @@
 
     max-width: min(70%, 500px);
 
-    >span {
+    > span {
       color: $white;
     }
     span:hover {
@@ -86,12 +87,12 @@
 }
 
 #ityped {
-  font-family: 'IBM Plex Mono'
+  font-family: "IBM Plex Mono";
 }
 
 .wrapper_animation {
   @include tablet {
-    width: 80%
+    width: 80%;
   }
 }
 
@@ -139,18 +140,17 @@
 
 .margin-mobile {
   @include mobile {
-    margin: 1rem 2rem;;
+    margin: 1rem 2rem;
   }
 }
 
-.platform  {
+.platform {
   padding: 0px;
-  figure  {
+  figure {
     a {
       background-color: $lightblue;
     }
   }
-
 }
 
 // from 'general':
@@ -173,7 +173,8 @@
   margin-bottom: 1rem;
 }
 
-h2, h3 {
+h2,
+h3 {
   font-weight: 600;
 }
 
@@ -193,7 +194,8 @@ h2, h3 {
     text-align: center;
   }
 
-  h1, h3 {
+  h1,
+  h3 {
     font: normal normal bold 44px/60px Open Sans;
     color: white;
     background-color: $black;
@@ -202,7 +204,7 @@ h2, h3 {
       margin-top: 40px;
       height: 80px;
       &:after {
-        content:'';
+        content: "";
         position: absolute;
         left: 0;
         height: 80px;
@@ -234,7 +236,9 @@ h2, h3 {
       }
     }
   }
-  h2,h4,h5 {
+  h2,
+  h4,
+  h5 {
     font: normal normal bold 36px/46px Open Sans;
     color: $blue;
   }
@@ -242,7 +246,7 @@ h2, h3 {
     font: normal normal bold 24px/34px Open Sans;
   }
   h5 {
-    font: normal normal bold 20px/34px Open Sans
+    font: normal normal bold 20px/34px Open Sans;
   }
 
   h1 + h1 {
@@ -267,7 +271,9 @@ img {
   max-width: 100%;
 }
 
-h1, h2, strong {
+h1,
+h2,
+strong {
   color: $black;
 }
 
@@ -280,7 +286,7 @@ h1, h2, strong {
 }
 
 .navbar-menu {
-  background-color: #FFFFFF;
+  // background-color: #FFFFFF;
   // box-shadow: none;
 }
 
@@ -311,7 +317,7 @@ h1, h2, strong {
 }
 
 #navbar {
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   padding: 0px 2rem 0 0;
   text-transform: uppercase;
   @include tablet {
@@ -319,9 +325,15 @@ h1, h2, strong {
   }
 }
 
-.navbar-burger span:nth-child(1) {top: calc(60% - 6px);}
-.navbar-burger span:nth-child(2) { top: calc(60% - 1px); }
-.navbar-burger span:nth-child(3) {top: calc(60% + 4px);}
+.navbar-burger span:nth-child(1) {
+  top: calc(60% - 6px);
+}
+.navbar-burger span:nth-child(2) {
+  top: calc(60% - 1px);
+}
+.navbar-burger span:nth-child(3) {
+  top: calc(60% + 4px);
+}
 
 .body-medium {
   font-size: 18px;
@@ -333,7 +345,7 @@ h1, h2, strong {
     max-width: 640px;
     padding-bottom: 4rem;
   }
-  .columns  {
+  .columns {
     max-width: 850px;
   }
 }
@@ -367,7 +379,6 @@ h1, h2, strong {
 }
 
 .top .defboxes {
-
   margin-top: 100px;
   .defbox {
     @include from($tablet) {
@@ -396,7 +407,7 @@ h1, h2, strong {
       min-height: auto;
       margin-bottom: 20px;
       &.plus {
-        padding:0;
+        padding: 0;
         min-height: auto;
         line-height: 60px;
         font-size: 60px;
@@ -479,7 +490,7 @@ h1, h2, strong {
   @extend .centered;
 
   min-width: 4rem;
-  max-height:128px;
+  max-height: 128px;
   align-self: flex-start;
   img {
     width: 128px;
@@ -487,8 +498,8 @@ h1, h2, strong {
   }
 
   @include mobile {
-      height: 10rem;
-      width: 10rem;
+    height: 10rem;
+    width: 10rem;
   }
 }
 
@@ -503,7 +514,7 @@ h1, h2, strong {
   }
 
   .is-narrow {
-    width: 360px
+    width: 360px;
   }
 
   &.last {
@@ -512,11 +523,11 @@ h1, h2, strong {
 }
 
 .has-vcentered-child {
-  display: flex
+  display: flex;
 }
 
 .has-vcentered-child * {
-  margin: auto
+  margin: auto;
 }
 
 .centered {
@@ -542,7 +553,7 @@ h1, h2, strong {
 }
 
 .btn-blue {
-  background-color:$blue;
+  background-color: $blue;
   border-color: $blue;
 }
 
@@ -565,15 +576,13 @@ h1, h2, strong {
     line-height: 94px;
     margin-top: -70px;
     margin-left: -85px;
-
   }
-
 }
 
 .box {
-background: $beige;
-box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-border-radius: 27px;
+  background: $beige;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 27px;
   @include mobile {
     border-radius: 12px;
   }
@@ -586,26 +595,26 @@ border-radius: 27px;
   @include mobile {
     padding: 30px 30px;
   }
-
 }
 
 @include tablet {
-  .has-up-down-connector::after, .has-down-up-connector::after {
-     content: " ";
-     position: absolute;
-     z-index: -1;
-     background-size: contain;
-     background-repeat: no-repeat;
-     height: 348px;
+  .has-up-down-connector::after,
+  .has-down-up-connector::after {
+    content: " ";
+    position: absolute;
+    z-index: -1;
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 348px;
 
-     width: 40%;
-     background-position: left 50% top 40%;
+    width: 40%;
+    background-position: left 50% top 40%;
 
-     @include desktop {
-        width: 500px;
-        left: 35%;
-        background-position: left 50% top 40%;
-     }
+    @include desktop {
+      width: 500px;
+      left: 35%;
+      background-position: left 50% top 40%;
+    }
   }
 
   .has-up-down-connector::after {
@@ -672,6 +681,6 @@ border-radius: 27px;
 
 .margin-mobile {
   @include mobile {
-    margin: 1rem 2rem;;
+    margin: 1rem 2rem;
   }
 }
