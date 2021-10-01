@@ -5,13 +5,18 @@
 
 @import "unfurlhero";
 
-.unfurl-hero {
-  min-height: 600px;
-  background: white;
-}
-
 .da-gradient {
   background: linear-gradient(180deg, #ffffff 0%, #effdfb 79.17%);
+}
+
+// this nav bar doesn't have uppercase links
+
+#navbar {
+  background-color: #edfcfa;
+  text-transform: none;
+}
+.navbar-menu {
+  background-color: #edfcfa;
 }
 
 .numbered-section {
@@ -109,16 +114,125 @@
   }
 }
 
-// unfurl-cloud
+// to color margins on either side of nav.
+body {
+  background-color: #edfcfa;
+}
+
+#btn-custom {
+  background-color: #00d2d9;
+  border: none;
+}
+
+#howitworks {
+  font-weight: 600;
+  font-size: 2rem;
+}
 
 .footer {
-  background: #4a5053;
+  background-color: #edfcfa;
+  font-size: 2vh;
+  @include mobile {
+    font-size: 2vw;
+  }
 }
 
 .footer-blue-font {
   color: #00d2d9;
+  @include mobile {
+    font-size: 2vw;
+  }
+}
+
+.privacy-terms {
+  color: #4a5053;
+  margin-top: -10px;
+  @include mobile {
+    font-size: 2vw;
+  }
+}
+
+.the-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.unfurl-cloud-logo {
+  width: 18vw;
+  height: 10vh;
+  margin-top: 4px;
+  @include mobile {
+    margin-top: 0px;
+  }
+}
+.onecommons-logo-svg {
+  width: 10vw;
+  height: 8vh;
+  @include mobile {
+    margin-top: 5px;
+  }
+}
+.copyright {
+  display: flex;
+  margin-top: 2vh;
+  white-space: nowrap;
+
+  @include mobile {
+    margin-top: 2vh;
+  }
 }
 
 .social-icons {
-  margin: 5px;
+  margin: 1px;
+  @include mobile {
+    margin: 1px;
+  }
+}
+
+.icon-size {
+  margin-top: 10px;
+  width: 4vw;
+  height: 4vh;
+  @include mobile {
+    margin-top: 5px;
+    width: 3vw;
+    height: 3vh;
+  }
+}
+
+.footer-font {
+  font-family: Open Sans;
+  line-height: normal;
+  font-size: 1.5vw;
+  height: 2vh;
+  margin-top: 4vh;
+  letter-spacing: 0em;
+  font-weight: 600;
+  @include mobile {
+    line-height: normal;
+    height: 2vh;
+    font-size: 1.5vw;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 652px) {
+  div span:last-of-type {
+    display: block;
+    color: black;
+  }
+}
+
+$layout-breakpoint-logo: 768px;
+
+@media (max-width: $layout-breakpoint-logo) {
+  .unfurl-cloud-logo {
+    margin-top: 0px;
+  }
+}
+@media (max-width: $layout-breakpoint-logo) {
+  .copyright {
+    margin-top: 2vh;
+    margin-top: 2vw;
+  }
 }
