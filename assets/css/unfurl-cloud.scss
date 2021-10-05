@@ -20,7 +20,7 @@
 }
 
 .numbered-section {
-  padding-left: min(25%, 150px);
+  // padding-left: min(25%, 150px);
   padding-top: 6rem;
   padding-bottom: 6rem;
 
@@ -124,16 +124,13 @@ body {
   border: none;
 }
 
-#howitworks {
-  font-weight: 600;
-  font-size: 2rem;
-}
-
 .footer {
-  background-color: #edfcfa;
+  background-color: white;
   font-size: 2vh;
+  padding: 2rem 1.5rem 3rem;
   @include mobile {
     font-size: 2vw;
+    padding: 1rem 0rem 1rem;
   }
 }
 
@@ -166,7 +163,7 @@ body {
   }
 }
 .onecommons-logo-svg {
-  width: 10vw;
+  width: 14vw;
   height: 8vh;
   @include mobile {
     margin-top: 5px;
@@ -174,16 +171,16 @@ body {
 }
 .copyright {
   display: flex;
-  margin-top: 2vh;
+  // margin-top: 2vh;
   white-space: nowrap;
 
   @include mobile {
-    margin-top: 2vh;
+    // margin-top: 2vh;
   }
 }
 
 .social-icons {
-  margin: 1px;
+  margin: 5px;
   @include mobile {
     margin: 1px;
   }
@@ -191,7 +188,7 @@ body {
 
 .icon-size {
   margin-top: 10px;
-  width: 4vw;
+
   height: 4vh;
   @include mobile {
     margin-top: 5px;
@@ -220,19 +217,5 @@ body {
   div span:last-of-type {
     display: block;
     color: black;
-  }
-}
-
-$layout-breakpoint-logo: 768px;
-
-@media (max-width: $layout-breakpoint-logo) {
-  .unfurl-cloud-logo {
-    margin-top: 0px;
-  }
-}
-@media (max-width: $layout-breakpoint-logo) {
-  .copyright {
-    margin-top: 2vh;
-    margin-top: 2vw;
   }
 }
