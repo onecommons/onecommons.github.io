@@ -502,7 +502,7 @@ strong {
 }
 
 .numbered-section {
-  padding-left: min(25%, 150px);
+  // padding-left: min(25%, 150px);
   padding-top: 6rem;
   padding-bottom: 6rem;
 
@@ -617,6 +617,7 @@ strong {
 
   .has-up-down-connector::after {
     background-image: url(/images/up-down-connector.svg);
+    margin-top: -62px;
   }
 
   .has-down-up-connector::after {
@@ -685,23 +686,27 @@ strong {
 
 // unfurl-cloud
 
-#nav-color {
-  background-color: #edfcfa;
-  overflow-x: hidden;
-  // color: #fff;
-  padding: 0 2rem 0 2rem;
-  @include tablet {
-    // margin: 0px 5%;
-    background-color: #edfcfa;
-    overflow-x: hidden;
-  }
-}
+// #nav-color {
+//   background-color: #edfcfa;
+//   overflow-x: hidden;
+//   // color: #fff;
+//   padding: 0 2rem 0 2rem;
+//   @include tablet {
+//     // margin: 0px 5%;
+//     background-color: #edfcfa;
+//     overflow-x: hidden;
+//   }
+// }
 
-#mobile-nav-menu {
-  background-color: #edfcfa;
-}
+// #mobile-nav-menu {
+//   background-color: #edfcfa;
+// }
 
-#btn-custom {
-  background-color: #00d2d9;
-  border: none;
+// #btn-custom {
+//   background-color: #00d2d9;
+//   border: none;
+// }
+
+.margin-l {
+  margin-left: 40px;
 }
