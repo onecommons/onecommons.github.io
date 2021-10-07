@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US"}}">
+{% include head.html %}
+
+  <body>
+    <nav id="navbar" class="navbar has-shadow has-text-weight-bold" role="navigation" aria-label="main navigation">
+      <div class="container" style="position:initial; max-width:none">
+      <div class="navbar-brand">
+        <a class="navbar-item logo-item" href="/unfurl-cloud">
+          <img class="logo" alt="unfurl cloud logo" src="/images/unfurl-cloud-logo.svg" />
+        </a>
+    
+        <div role="button" aria-label="menu" aria-expanded="false" id="navbarBurger" class="navbar-burger burger" data-target="navMenuIndex">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </div>
+      </div>
+    
+    
+      <div id="navMenuIndex" class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href='/about'>
+            About
+          </a>
+          <a class="navbar-item is-hidden-tablet" href='/jobs'>
+            WE'RE HIRING
+          </a>
+          <button id="btn-custom" style="align-self: center; margin-left: 1rem" class="is-hidden-mobile button outlined has-text-weight-bold btn-blue">
+            <a href="/jobs">we're hiring</a></button>
+        </div>
+      </div>
+    </div>
+    </nav>
+
+
+    
+
+    {{ content }}
+
+      {% include unfurl-cloud-footer.html %}
+
+      <div id="container-cookies">
+        <div class="notification is-info cookies">
+          <div class="label">
+            We serve cookies on this site to analyze traffic, remember your preferences, and optimize your experience.
+          </div>
+          <div class="actions">
+            <a href="https://www.onecommons.org/privacypolicy#cookies" class="cookie-button cookies__actions">More Details</a>
+            <button id="close-cookie" class="cookie-button cookies__actions">OK</button>
+          </div>
+        </div>
+      </div>
+
+  </body>
+  <script type="text/javascript">
+    const button = document.getElementById("close-cookie");
+
+    const getCookie = (cname) => {
+      let name = cname + "=";
+      let decodedCookie = decodeURIComponent(document.cookie);
+      let ca = decodedCookie.split(';');
+      for(let i = 0; i <ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') {
+          c = c.substring(1);
+        }
+        if (c.indexOf(name) == 0) {
+          return c.substring(name.length, c.length);
+        }
+      }
+      return "";
+    }
+    const setCookie = (days) => {
+      const date = new Date();
+
+      const daysToSet = days || 365;
+      date.setTime(+ date + (days * 86400000));
+      window.document.cookie = "cookie_accepted=true; expires=" + date.toUTCString() + "; path=/";
+    }
+
+    const checkCookie = (name) => {
+      if (getCookie(name) === "true") {
+        const element = document.querySelector(".cookies");
+        element.parentNode.removeChild(element);
+      }else{
+        document.querySelector("#container-cookies").style.display = "block";
+      }
+    }
+
+    button.addEventListener("click", function() {
+      setCookie(365);
+      checkCookie("cookie_accepted");
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // check if cookie exist
+      checkCookie("cookie_accepted");
+      // Get all "navbar-burger" elements
+      const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+      // Check if there are any navbar burgers
+      if ($navbarBurgers.length > 0) {
+        // Add a click event on each of them
+        $navbarBurgers.forEach( el => {
+          el.addEventListener('click', () => {
+            // Get the target from the "data-target" attribute
+            const target = el.dataset.target;
+            const $target = document.getElementById(target);
+            // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+            el.classList.toggle('is-active');
+            $target.classList.toggle('is-active');
+          });
+        });
+      }
+    });
+  </script>
+</html>
+
+

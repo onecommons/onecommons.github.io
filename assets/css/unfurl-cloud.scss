@@ -1,0 +1,209 @@
+---
+---
+
+@import "shared";
+
+@import "unfurlhero";
+
+.da-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #effdfb 79.17%);
+}
+
+// this nav bar doesn't have uppercase links
+
+#navbar {
+  background-color: #edfcfa;
+  text-transform: none;
+}
+.navbar-menu {
+  background-color: #edfcfa;
+}
+
+.numbered-section {
+  // padding-left: min(25%, 150px);
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+
+  @include mobile {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .is-narrow {
+    width: 360px;
+  }
+
+  &.last {
+    padding-bottom: 200px;
+  }
+}
+
+.has-vcentered-child {
+  display: flex;
+}
+
+.centered {
+  margin: 0 auto;
+  width: fit-content;
+  width: -moz-fit-content;
+}
+
+.section .columns .column {
+  min-height: 300px;
+}
+
+.box-number {
+  font-weight: 800;
+  color: #00d2d9;
+  position: absolute;
+
+  margin-top: -100px;
+  margin-left: -160px;
+  font-size: 144px;
+  line-height: 196px;
+
+  @include mobile {
+    font-size: 72px;
+    line-height: 94px;
+    margin-top: -70px;
+    margin-left: -85px;
+  }
+}
+
+.box {
+  background: #eeeeee;
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.inner-box {
+  width: 400px;
+  padding: 60px 60px;
+
+  @include mobile {
+    padding: 30px 30px;
+  }
+}
+
+@include tablet {
+  .has-up-down-connector::after,
+  .has-down-up-connector::after {
+    content: " ";
+    position: absolute;
+    z-index: 10;
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 348px;
+
+    width: 40%;
+    background-position: left 50% top 40%;
+
+    @include desktop {
+      width: 500px;
+      left: 35%;
+      background-position: left 50% top 40%;
+    }
+  }
+
+  .has-up-down-connector::after {
+    background-image: url(/images/up-down-connector-unfurl-cloud.svg);
+    margin-top: -62px;
+  }
+
+  .has-down-up-connector::after {
+    background-image: url(/images/down-up-connector-unfurl-cloud.svg);
+    background-position: left 50% top 2px;
+  }
+}
+
+// to color margins on either side of nav.
+body {
+  background-color: #edfcfa;
+}
+
+#btn-custom {
+  background-color: #00d2d9;
+  border: none;
+}
+
+.footer {
+  background-color: white;
+  font-size: 2vh;
+  padding: 2rem 1.5rem 3rem;
+  @include mobile {
+    font-size: 2vw;
+    padding: 1rem 0rem 1rem;
+  }
+}
+
+.footer-blue-font {
+  color: #00d2d9;
+}
+
+.privacy-terms {
+  color: #4a5053;
+}
+
+.the-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.unfurl-logo {
+  width: auto;
+
+  margin-top: 4px;
+  @include mobile {
+    width: 18vw;
+    height: 10vh;
+  }
+}
+.onecommons-logo {
+  width: auto;
+
+  margin-top: 4px;
+  @include mobile {
+    width: 18vw;
+    height: 10vh;
+  }
+}
+.copyright {
+  white-space: nowrap;
+}
+
+.social-icons {
+  display: flex;
+}
+
+.icon-size {
+  margin: 10px 15px;
+
+  @include mobile {
+    margin: 10px 5px 0 5px;
+  }
+}
+
+.footer-content {
+  white-space: nowrap;
+  margin: 17px 5px 0px 5px;
+  @include mobile {
+    margin: 27px 5px;
+  }
+}
+
+.mtop {
+  margin-top: 20px;
+  @include mobile {
+    margin-top: 5px;
+  }
+}
+
+@media screen and (max-width: 652px) {
+  div span:last-of-type {
+    display: block;
+    color: black;
+  }
+}
+
+.margin-l {
+  margin-left: 40px;
+}
