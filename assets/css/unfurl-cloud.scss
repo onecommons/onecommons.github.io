@@ -106,6 +106,7 @@
 
   .has-up-down-connector::after {
     background-image: url(/images/up-down-connector-unfurl-cloud.svg);
+    margin-top: -62px;
   }
 
   .has-down-up-connector::after {
@@ -136,17 +137,10 @@ body {
 
 .footer-blue-font {
   color: #00d2d9;
-  @include mobile {
-    font-size: 2vw;
-  }
 }
 
 .privacy-terms {
   color: #4a5053;
-  margin-top: -10px;
-  @include mobile {
-    font-size: 2vw;
-  }
 }
 
 .the-footer {
@@ -154,62 +148,54 @@ body {
   justify-content: center;
 }
 
-.unfurl-cloud-logo {
-  width: 18vw;
+.unfurl-logo {
+  width: auto;
   height: 10vh;
+
   margin-top: 4px;
   @include mobile {
-    margin-top: 0px;
+    width: 18vw;
+    height: 10vh;
   }
 }
-.onecommons-logo-svg {
-  width: 14vw;
-  height: 8vh;
+.onecommons-logo {
+  width: auto;
+  height: 10vh;
+
+  margin-top: 4px;
   @include mobile {
-    margin-top: 5px;
+    width: 18vw;
+    height: 10vh;
   }
 }
 .copyright {
-  display: flex;
-  // margin-top: 2vh;
   white-space: nowrap;
-
-  @include mobile {
-    // margin-top: 2vh;
-  }
 }
 
 .social-icons {
-  margin: 5px;
-  @include mobile {
-    margin: 1px;
-  }
+  display: flex;
 }
 
 .icon-size {
-  margin-top: 10px;
+  margin: 10px 15px;
 
-  height: 4vh;
   @include mobile {
-    margin-top: 5px;
-    width: 3vw;
-    height: 3vh;
+    margin: 10px 5px 0 5px;
   }
 }
 
-.footer-font {
-  font-family: Open Sans;
-  line-height: normal;
-  font-size: 1.5vw;
-  height: 2vh;
-  margin-top: 4vh;
-  letter-spacing: 0em;
-  font-weight: 600;
+.footer-content {
+  white-space: nowrap;
+  margin: 27px 5px 0px 5px;
   @include mobile {
-    line-height: normal;
-    height: 2vh;
-    font-size: 1.5vw;
-    text-align: center;
+    margin: 27px 5px;
+  }
+}
+
+.mtop {
+  margin-top: 20px;
+  @include mobile {
+    margin-top: 5px;
   }
 }
 
@@ -218,4 +204,8 @@ body {
     display: block;
     color: black;
   }
+}
+
+.margin-l {
+  margin-left: 40px;
 }

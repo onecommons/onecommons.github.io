@@ -3,47 +3,41 @@
 {% include head.html %}
 
   <body>
-    <nav id="nav-color" class="navbar">
-        <div class="navbar-brand">
-          <a class="navbar-item" href="/unfurl-cloud">
-            <img class="logo" alt="unfurl-cloud-logo" width="160.19"  height="32" src="/images/unfurl-cloud.svg" />
+    <nav id="navbar" class="navbar has-shadow has-text-weight-bold" role="navigation" aria-label="main navigation">
+      <div class="container" style="position:initial; max-width:none">
+      <div class="navbar-brand">
+        <a class="navbar-item logo-item" href="/">
+          <img class="logo" alt="unfurl cloud logo" src="/images/unfurl-cloud-logo.svg" />
+        </a>
+    
+        <div role="button" aria-label="menu" aria-expanded="false" id="navbarBurger" class="navbar-burger burger" data-target="navMenuIndex">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </div>
+      </div>
+    
+    
+      <div id="navMenuIndex" class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href='/about'>
+            About
           </a>
-          <div class="navbar-burger" data-target="navbarExampleTransparentExample">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+          <!-- <a class="navbar-item" href='/'>
+            Lorem
+          </a>
+          <a class="navbar-item" href='/'>
+            Ipsum
+          </a> -->
+          <a class="navbar-item is-hidden-tablet" href='/jobs'>
+            WE'RE HIRING
+          </a>
+          <button id="btn-custom" style="align-self: center; margin-left: 1rem" class="is-hidden-mobile button outlined has-text-weight-bold btn-blue">
+            <a href="/jobs">we're hiring</a></button>
         </div>
-      
-          <div class="navbar-end">
-            <div class="navbar-item">
-              <div class="field is-grouped">
-                <p class="control">
-                    <div id="navbarExampleTransparentExample" id="mobile-nav-menu" class="navbar-menu">
-                        <div class="navbar-start">
-                          <a class="navbar-item" href='/about'>
-                            About
-                          </a>
-                          <!-- <a class="navbar-item" href='/'>
-                            Lorem
-                          </a>
-                          <a class="navbar-item" href='/'>
-                            Ipsum
-                          </a> -->
-                          <a class="navbar-item is-hidden-tablet" href='/jobs'>
-                            WE'RE HIRING
-                          </a>
-                          <button id="btn-custom" style="align-self: center; margin-left: 1rem" class="is-hidden-mobile button outlined has-text-weight-bold btn-blue">
-                            <a href="/jobs">we're hiring</a></button>
-                          </div>
-                        </div>
-                  
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
+      </div>
+    </div>
+    </nav>
 
 
     
@@ -127,3 +121,5 @@
     });
   </script>
 </html>
+
+
