@@ -150,7 +150,6 @@ body {
 
 .unfurl-logo {
   width: auto;
-  height: 10vh;
 
   margin-top: 4px;
   @include mobile {
@@ -160,7 +159,6 @@ body {
 }
 .onecommons-logo {
   width: auto;
-  height: 10vh;
 
   margin-top: 4px;
   @include mobile {
@@ -186,7 +184,7 @@ body {
 
 .footer-content {
   white-space: nowrap;
-  margin: 27px 5px 0px 5px;
+  margin: 17px 5px 0px 5px;
   @include mobile {
     margin: 27px 5px;
   }
