@@ -40,7 +40,7 @@
 
       {% include footer.html %}
 
-      <div id="container-cookies" style="display: none;">
+      <div id="container-cookies">
         <div class="notification is-info cookies">
           <div class="label">
             We serve cookies on this site to analyze traffic, remember your preferences, and optimize your experience.
@@ -80,14 +80,12 @@
     }
 
     const checkCookie = (name) => {
-      /*
       if (getCookie(name) === "true") {
         const element = document.querySelector(".cookies");
         element.parentNode.removeChild(element);
       }else{
         document.querySelector("#container-cookies").style.display = "block";
       }
-      */
     }
 
     button.addEventListener("click", function() {
