@@ -1,7 +1,7 @@
 {::options parse_block_html="true" /}
 # OneCommons Ecosystem
 
-OneCommons is designed for Internet-scale resilience and scalability through decentralization and democratic governance. It is not a single entity but rather a set of participants, open to all, both commercial and non-commercial, bound together by a set of agreements and protocols. 
+OneCommons is designed for Internet-scale resilience and scalability through decentralization and democratic governance. It is not a single entity but rather a set of participants, open to all, both commercial and non-commercial, bound together by a set of agreements and protocols.
 
 The following roles provide the functionality described above:
 
@@ -17,9 +17,9 @@ The following roles provide the functionality described above:
 
 Site and Service Operators own and operate the websites and web services hosted by the OneCommons cloud. For the most part, end-users interact directly with the websites owned by site operators and the site operators utilize OneCommons much like they would Amazon Web Services or Google Cloud Platform. They utilize open source code managed by developers.
 
-### Cloud Providers 
+### Cloud Providers
 
-Cloud Providers provide the physical and virtual hosting for OneCommons' infrastructure. They could be existing cloud hosting companies that own their own data centers or run on top of a hosting service. 
+Cloud Providers provide the physical and virtual hosting for OneCommons' infrastructure. They could be existing cloud hosting companies that own their own data centers or run on top of a hosting service.
 
 ## Roles for Individuals
 

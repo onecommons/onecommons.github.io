@@ -20,7 +20,7 @@ A `STOMP <http://stomp.codehaus.org/>`_-compatible message queue broker. The fol
  * `coilmq <http://code.google.com/p/coilmq/>`_ (``easy_install coilmq``). (Doesn't support Python 2.4)
  * `MorbidQ <http://www.morbidq.com/>`_ 0.8 or greater (``easy_install Twisted morbid``)
 
-Installing the "tests" extra (e.g. ``easy_install "vesper[tests]"``) will install `coilmq` or `MorbidQ` and `Twisted` if you are running Python 2.4. 
+Installing the "tests" extra (e.g. ``easy_install "vesper[tests]"``) will install `coilmq` or `MorbidQ` and `Twisted` if you are running Python 2.4.
 
 Configure Vesper instances
 --------------------------
@@ -28,16 +28,16 @@ Configure Vesper instances
 Each instance requires the following configuration variables to be set:::
 
     #each instance needs a different branch id
-    branchId="0A" 
+    branchId="0A"
     #revision history must be activated for replication to work
-    saveHistory = True 
+    saveHistory = True
     #list of (hostname, port) pairs identifying the message broker
     #(specifying more than one will enable failover)
     replication_hosts=[('localhost', 61613)]
-    #channel can be any name 
-    replication_channel="VESPER_DATA" 
+    #channel can be any name
+    replication_channel="VESPER_DATA"
 
-If you are plan to use MorbidQ as your message broker also add ``send_stomp_ack=False`` to your configuration 
+If you are plan to use MorbidQ as your message broker also add ``send_stomp_ack=False`` to your configuration
 because MorbidQ doesn't support replying with STOMP ack messages.
 
 Run a message broker
@@ -62,15 +62,15 @@ See http://activemq.apache.org/stomp.html and http://twiki.cern.ch/twiki/bin/vie
 Testing
 -------
 
-You can verify you have the basic components installed correctly by running the replication unit 
+You can verify you have the basic components installed correctly by running the replication unit
 tests found in tests/replicationTest.py, for example:::
 
  cd ./tests
  python replicationTest.py
 
 
-By default, the tests will launch (and stop) its own instance of a message broker 
-(either `coilmq` or `MorbidQ` if you are running Python 2.4). To have the tests use an different message broker, 
+By default, the tests will launch (and stop) its own instance of a message broker
+(either `coilmq` or `MorbidQ` if you are running Python 2.4). To have the tests use an different message broker,
 use `--mq host:port` as a command line argument, for example:::
 
  python replicationTest.py --mq test-queue:61613

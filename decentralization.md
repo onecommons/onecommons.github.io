@@ -1,7 +1,7 @@
 {::options parse_block_html="true" /}
 # Decentralization and Trust
 
-OneCommons takes a different approach to decentralization -- 
+OneCommons takes a different approach to decentralization --
 at a technical level, we enable the platform to be decentralized not through a protocol but rather from the combination of:
 
   `open source code + reproducible deployment + shared persistent state`
@@ -14,7 +14,7 @@ Our current approach places trust on the cloud providers that control the platfo
 
 But more generally our approach treats trust and decentralization as multi-faceted and subject to inescapable trade-offs, as opposed to relying solely on protocols, which is limited and dependent on a critical path of inevitably buggy software.
 
-This pragmatic approach is illustrated above, where our current approach is still superior to placing complete trust in whichever entity happens to be running the website you are visiting. 
+This pragmatic approach is illustrated above, where our current approach is still superior to placing complete trust in whichever entity happens to be running the website you are visiting.
 
 More specifically, this hybrid approach is motivated from:
 

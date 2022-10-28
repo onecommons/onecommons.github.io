@@ -16,7 +16,7 @@ Many in the open source world are skeptical of or even openly hostile to the ide
 > SaaSS is equivalent to running proprietary software with spyware and a universal back door. It gives the server operator unjust power over the user, and that power is something we must resist.
 
 [And](https://www.gnu.org/philosophy/who-does-that-server-really-serve.html
-): 
+):
 > SaaSS always subjects you to the power of the server operator, and the only remedy is, Don't use SaaSS! Don't use someone else's server to do your own computing on data provided by you.
 
 As an individual choice this is well and good but as a long term strategy for open source I'd just ask you to consider: When was the last time you sewed your own clothes? (Knitted mittens or beanies don't count!) Or only wore handmade clothes? The tremendous efficiencies of mass manufacturing and the amount of specialized skills needed to produce a presentable wardrobe makes this an absurd proposition.

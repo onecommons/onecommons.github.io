@@ -4,12 +4,12 @@
 jsonQL Tutorial
 ================================
 
-Intro 
+Intro
 -----
 
 This tutorial will walk you through a series of interactive examples of JQL simple enough that you can follow along in your Python interpreter if you so desire. For those of you familar with SQL, we'll also show equivalent SQL examples side-by-side.
 
-First we'll create a simple JSON store with some sample JSON. For readability, we'll use native Python dictionaries and lists instead of strings of JSON.   
+First we'll create a simple JSON store with some sample JSON. For readability, we'll use native Python dictionaries and lists instead of strings of JSON.
 
 
 
@@ -17,50 +17,50 @@ First we'll create a simple JSON store with some sample JSON. For readability, w
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='48' cols='60'>
  from vesper import app
  model1 = app.createStore(
  '''[
     {
-      "type": "post", 
-      "id": "post1", 
-      "contents": "a post", 
+      "type": "post",
+      "id": "post1",
+      "contents": "a post",
       "author": "@user:1"
-    }, 
+    },
     {
-      "contents": "a comment", 
-      "type": "comment", 
-      "id": "comment1", 
-      "parent": "@post1", 
+      "contents": "a comment",
+      "type": "comment",
+      "id": "comment1",
+      "parent": "@post1",
       "author": "@user:2"
-    }, 
+    },
     {
-      "author": "@user:1", 
-      "type": "comment", 
-      "id": "comment2", 
-      "parent": "@comment1", 
+      "author": "@user:1",
+      "type": "comment",
+      "id": "comment2",
+      "parent": "@comment1",
       "contents": "a reply"
-    }, 
+    },
     {
-      "author": "@user:1", 
-      "type": "comment", 
-      "id": "comment3", 
-      "parent": "@comment4", 
+      "author": "@user:1",
+      "type": "comment",
+      "id": "comment3",
+      "parent": "@comment4",
       "contents": "different parent"
-    }, 
+    },
     {
-      "displayname": "abbey aardvaark", 
-      "type": "user", 
-      "id": "user:1", 
+      "displayname": "abbey aardvaark",
+      "type": "user",
+      "id": "user:1",
       "email": [
-        "abbey@aardvaark.com", 
+        "abbey@aardvaark.com",
         "abbey_aardvaak@gmail.com"
       ]
-    }, 
+    },
     {
-      "displayname": "billy billygoat", 
-      "type": "user", 
+      "displayname": "billy billygoat",
+      "type": "user",
       "id": "user:2"
     }
   ]''')
@@ -76,44 +76,44 @@ First we'll create a simple JSON store with some sample JSON. For readability, w
  >>> model1 = app.createStore(
  ... '''[
  ...   {
- ...     "type": "post", 
- ...     "id": "post1", 
- ...     "contents": "a post", 
+ ...     "type": "post",
+ ...     "id": "post1",
+ ...     "contents": "a post",
  ...     "author": "@user:1"
- ...   }, 
+ ...   },
  ...   {
- ...     "contents": "a comment", 
- ...     "type": "comment", 
- ...     "id": "comment1", 
- ...     "parent": "@post1", 
+ ...     "contents": "a comment",
+ ...     "type": "comment",
+ ...     "id": "comment1",
+ ...     "parent": "@post1",
  ...     "author": "@user:2"
- ...   }, 
+ ...   },
  ...   {
- ...     "author": "@user:1", 
- ...     "type": "comment", 
- ...     "id": "comment2", 
- ...     "parent": "@comment1", 
+ ...     "author": "@user:1",
+ ...     "type": "comment",
+ ...     "id": "comment2",
+ ...     "parent": "@comment1",
  ...     "contents": "a reply"
- ...   }, 
+ ...   },
  ...   {
- ...     "author": "@user:1", 
- ...     "type": "comment", 
- ...     "id": "comment3", 
- ...     "parent": "@comment4", 
+ ...     "author": "@user:1",
+ ...     "type": "comment",
+ ...     "id": "comment3",
+ ...     "parent": "@comment4",
  ...     "contents": "different parent"
- ...   }, 
+ ...   },
  ...   {
- ...     "displayname": "abbey aardvaark", 
- ...     "type": "user", 
- ...     "id": "user:1", 
+ ...     "displayname": "abbey aardvaark",
+ ...     "type": "user",
+ ...     "id": "user:1",
  ...     "email": [
- ...       "abbey@aardvaark.com", 
+ ...       "abbey@aardvaark.com",
  ...       "abbey_aardvaak@gmail.com"
  ...     ]
- ...   }, 
+ ...   },
  ...   {
- ...     "displayname": "billy billygoat", 
- ...     "type": "user", 
+ ...     "displayname": "billy billygoat",
+ ...     "type": "user",
  ...     "id": "user:2"
  ...   }
  ... ]''')
@@ -121,25 +121,25 @@ First we'll create a simple JSON store with some sample JSON. For readability, w
 
 
 
-Four top-level objects, two users and two projects.  
-Many-to-many to One user we have two postal addresses and another we have any at all. 
+Four top-level objects, two users and two projects.
+Many-to-many to One user we have two postal addresses and another we have any at all.
 
 The :doc:`pjson` module does the serialization from JSON to an internal representation that can be saved in a variety of backends ranging from a JSON text file to SQL database, RDF datastores and simple Memcache or BerkeleyDb. By default :func:`raccoon.createStore` will use a simple in-memory store.
 
-To illustrate let's create SQL schema that will data mapping. One to many 
+To illustrate let's create SQL schema that will data mapping. One to many
 
 .. raw:: html
 
    <table width='100%' align='center'><tr valign='top'><td>
 
-=== ================ 
-table *users*              
+=== ================
+table *users*
 --------------------
-id  displayname       
-=== ================ 
+id  displayname
+=== ================
 1   abbey aardvaark
-2   billy billlygoat    
-=== ================ 
+2   billy billlygoat
+=== ================
 
 .. raw:: html
 
@@ -184,12 +184,12 @@ id  author contents            post  parent
 
    </td></td><table>
 
-Now we can start querying the database. 
+Now we can start querying the database.
 
 select all objects in database
 ------------------------------
 
-Let's start with query that retrieves all records from the store: 
+Let's start with query that retrieves all records from the store:
 
 
 
@@ -201,7 +201,7 @@ Let's start with query that retrieves all records from the store:
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{*}''')
@@ -215,44 +215,44 @@ Let's start with query that retrieves all records from the store:
  ... '''{*}''')
  [
    {
-     "parent": "@post1", 
-     "type": "comment", 
-     "id": "comment1", 
-     "contents": "a comment", 
+     "parent": "@post1",
+     "type": "comment",
+     "id": "comment1",
+     "contents": "a comment",
      "author": "@user:2"
-   }, 
+   },
    {
-     "type": "user", 
-     "displayname": "abbey aardvaark", 
+     "type": "user",
+     "displayname": "abbey aardvaark",
      "email": [
-       "abbey@aardvaark.com", 
+       "abbey@aardvaark.com",
        "abbey_aardvaak@gmail.com"
-     ], 
+     ],
      "id": "user:1"
-   }, 
+   },
    {
-     "type": "post", 
-     "id": "post1", 
-     "contents": "a post", 
+     "type": "post",
+     "id": "post1",
+     "contents": "a post",
      "author": "@user:1"
-   }, 
+   },
    {
-     "parent": "@comment1", 
-     "type": "comment", 
-     "id": "comment2", 
-     "contents": "a reply", 
+     "parent": "@comment1",
+     "type": "comment",
+     "id": "comment2",
+     "contents": "a reply",
      "author": "@user:1"
-   }, 
+   },
    {
-     "parent": "@comment4", 
-     "type": "comment", 
-     "id": "comment3", 
-     "contents": "different parent", 
+     "parent": "@comment4",
+     "type": "comment",
+     "id": "comment3",
+     "contents": "different parent",
      "author": "@user:1"
-   }, 
+   },
    {
-     "type": "user", 
-     "displayname": "billy billygoat", 
+     "type": "user",
+     "displayname": "billy billygoat",
      "id": "user:2"
    }
  ]
@@ -273,7 +273,7 @@ select particular of properties from the database
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{ foo, bar }''')
@@ -292,14 +292,14 @@ select particular of properties from the database
 
     <style>
     .example-plaintext { position:absolute; z-index: 2; background-color: lightgray;}
-    .close-example-plaintext { float:right; 
-      padding-right: 3px;     
+    .close-example-plaintext { float:right;
+      padding-right: 3px;
       font-size: .83em;
       line-height: 0.7em;
       vertical-align: baseline;
     }
     .close-example-plaintext:hover { color: #CA7900; cursor: pointer; }
-    .toolbar { background-color: lightgray; float:right; 
+    .toolbar { background-color: lightgray; float:right;
         border:1px solid;
         padding: 1px;
         text-decoration:underline;
@@ -313,11 +313,11 @@ select particular of properties from the database
         $(this).parents('.highlight-python').prev('.example-plaintext:last')
           .slideDown('fast').find('textarea').focus();
       });
-      $('.close-example-plaintext').click(function() { 
-            $(this).parents('.example-plaintext').slideUp('fast').find('textarea').blur(); 
+      $('.close-example-plaintext').click(function() {
+            $(this).parents('.example-plaintext').slideUp('fast').find('textarea').blur();
       });
     });
-    </script>   
+    </script>
 
 ..  colophon: this doc was generated by "python tests/jsonqlTutorialTest.py --printdoc > doc/source/tutorial.rst"
 

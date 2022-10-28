@@ -61,7 +61,7 @@ layout: content
 
 </section>
 
-To flourish, Open Cloud Services need the [right](#requirements) financial incentives. The nature of commercial cloud services provide us with an opportunity to create a funding mechanism for the open cloud services and open source projects that these commercial services depend on: At some point service providers almost always earn direct revenue for use of the service, whether its the hosting fees from a cloud provider or a commercial SaaS service, or directly from the service's end-users. 
+To flourish, Open Cloud Services need the [right](#requirements) financial incentives. The nature of commercial cloud services provide us with an opportunity to create a funding mechanism for the open cloud services and open source projects that these commercial services depend on: At some point service providers almost always earn direct revenue for use of the service, whether its the hosting fees from a cloud provider or a commercial SaaS service, or directly from the service's end-users.
 
 The diagram above illustrates in broad strokes how such a funding model could work:
 
@@ -73,7 +73,7 @@ The diagram above illustrates in broad strokes how such a funding model could wo
 
 ## The Big Picture
 
-Open source has come to dominate so much of software because there is little friction in how and where it can be used and in how easy it is for anyone to contribute to its design and development. 
+Open source has come to dominate so much of software because there is little friction in how and where it can be used and in how easy it is for anyone to contribute to its design and development.
 
 <div id="opensource-diagram" class="figure container body-medium" >
         <figure>
@@ -109,18 +109,18 @@ Such an arrangement looks ideal but of course begs the question of exactly how w
 * How do you get users to pay for something that is freely available?
 * With everyone freely contributing and reusing each other's work how can you possibly untangle much an individual contribution is worth?
 
-These questions are addressed in more detail [below](#faq), but in summary, while code and possibly data are freely available under open source licenses, a running service is not, and so a user's decision to participate follows the same build vs. buy economics that has made cloud services so compelling. 
+These questions are addressed in more detail [below](#faq), but in summary, while code and possibly data are freely available under open source licenses, a running service is not, and so a user's decision to participate follows the same build vs. buy economics that has made cloud services so compelling.
 
-For the second question, we cut that Gordian Knot by having those decisions made locally and voluntarily, and the infrastructure lays the groundwork for applying alternative mechanisms if local consensus is met. 
+For the second question, we cut that Gordian Knot by having those decisions made locally and voluntarily, and the infrastructure lays the groundwork for applying alternative mechanisms if local consensus is met.
 
 ## The Bigger Picture
 
-Besides code, there are other kinds of "goods" with these same economic characteristics and where there is also a strong interest in open distribution, both at the societal level and at the personal level by its creators. 
+Besides code, there are other kinds of "goods" with these same economic characteristics and where there is also a strong interest in open distribution, both at the societal level and at the personal level by its creators.
 
 Imagine if we could apply the same mechanisms and infrastructure to fund endeavors such as:
 
-* Journalism 
-* Music 
+* Journalism
+* Music
 * Writing and art
 
 The big proprietary platforms that dominate these fields -- for example, Google and Facebook for content or Spotify for music -- have come to dominate because they share the same characteristics of Open Cloud Services in the above diagram: it is very easy to "contribute" to those platforms, use is free (if you don't mind ads) and some portion of the value realized by that use flows back to the contributor in an automated fashion without manual effort or decision making by the consumer or the contributor.
@@ -172,13 +172,13 @@ By letting all participants choose which projects to fund these fees serve more 
 
 Of course having only one website provide cloud funding isn't enough -- beside all the general risks and limitations of having one centralized service, there are specific reasons why multiple cloud-funding service providers would be needed. For example to accommodate different legal jurisdictions and currencies and to support a variety of payment terms and methods. As the network grows we could imagine cloud infrastructure providers like AWS or Google Cloud Platform wanting to run their own services. And at Internet scale we would need competitive services that differentiate with different service enhancements, for example, reputational validation and management tools to avoid system gaming and fraud if those unfortunately realities arose.
 
-We could support multiple service providers by developing a standard open cloud service license every provider would use when licensing open cloud services to its customers. This license those service's code and possibly data under an open license[^1] in exchange for the customer committing to participating in cloud funding. 
+We could support multiple service providers by developing a standard open cloud service license every provider would use when licensing open cloud services to its customers. This license those service's code and possibly data under an open license[^1] in exchange for the customer committing to participating in cloud funding.
 
-Conceptually, that cloud services license commits the user to contributing to the cloud fund a percentage of the infrastructure costs of running the service. How that is actually accounted for depends on the nature of the service provider. A service provider that is a cloud infrastructure provider or integrates through cloud infrastructure providers' marketplaces can easily add a service charge. A service provider that supports on-premise installations might require per-cpu licensing with terms similar to enterprise software licenses. 
+Conceptually, that cloud services license commits the user to contributing to the cloud fund a percentage of the infrastructure costs of running the service. How that is actually accounted for depends on the nature of the service provider. A service provider that is a cloud infrastructure provider or integrates through cloud infrastructure providers' marketplaces can easily add a service charge. A service provider that supports on-premise installations might require per-cpu licensing with terms similar to enterprise software licenses.
 
 If a user wants to run an Open Cloud Service without participating in cloud funding they of course can do so by using the service's code under the terms of their original open source licenses. So one way developers can encourage participation is by licensing their work under a restrictive "copyleft" open source license such as the AGPL.
 
-Developers (or to be more precise, the work's copyright holder[^2]) who wish to participate in cloud-funding enter into a cloud-funding license with a service provider that gives the service provider the right to sublicense their work to users under the terms of the standard open cloud license. 
+Developers (or to be more precise, the work's copyright holder[^2]) who wish to participate in cloud-funding enter into a cloud-funding license with a service provider that gives the service provider the right to sublicense their work to users under the terms of the standard open cloud license.
 
 An Open Cloud Service licensee allocates their payments to the developers of services that they are using. In the same way, recipients of these funds agree to split their payments to the projects they depend[^3] on.
 The allocation is done by the recipient in a manner of their choosing unless the dependents have reached a consensus on an alternative allocation method.
@@ -195,7 +195,7 @@ Of course it won't scale for each developer to have to enter into agreements wit
 
 * Why do you expect businesses to pay for something if they can get it for free?
 
-We don't! In the short term, on our platform these fees are bundled with the rest of the value it provides. Generalizing this position, all but the very largest IaaC and PaaS providers would benefit from this ecosystem, so it is in their long-term interest to nudge their customers towards participation through means such as their fee structures. 
+We don't! In the short term, on our platform these fees are bundled with the rest of the value it provides. Generalizing this position, all but the very largest IaaC and PaaS providers would benefit from this ecosystem, so it is in their long-term interest to nudge their customers towards participation through means such as their fee structures.
 
 Longer term, individual open source projects can choose to encourage participation by leveraging the differences between permissive open source licenses and more restrictive "copyleft" licenses like AGPL, essentially charging for a more permissive license. And at scale, fees could be quite low and still viable in aggregate. In that scenario, indirect benefits (e.g. reputational, influence on the projects they depend on, etc.) would make participation worthwhile.
 
@@ -207,7 +207,7 @@ The voluntary scheme is designed to be a minimal allocation scheme everyone can 
 
 * How can this compete with proprietary business models?
 
-Most "pure" open source business models are based on a loss-leader or freemium strategy that leverages the [frictionless distribution](#opensource-diagram) of open source for marketing and sales and earns income from ancillary sources such as support or hosting or proprietary enhancements. 
+Most "pure" open source business models are based on a loss-leader or freemium strategy that leverages the [frictionless distribution](#opensource-diagram) of open source for marketing and sales and earns income from ancillary sources such as support or hosting or proprietary enhancements.
 The cloud funding model can be used in the market segments where these open source models are competitive -- likely by those same companies as an additional revenue stream.
 
 More generally, a business will have many motivations and considerations when deciding whether to release internal development work as open source: whether doing so enhances or detracts from their core business, whether it will reduce or increase development costs, etc. Adding a direct revenue stream will hopefully shift the calculus in favor of open source often enough.
@@ -239,14 +239,14 @@ Key requirements for a successful revenue model are:
 
 **Sustainable** Scale, resistant to fragmentation, financial takeover, and system gaming
 
-**Decentralized** Minimize central points of control both technically and in governance. Decentralization is key to scalability and avoiding market distortions and control. 
+**Decentralized** Minimize central points of control both technically and in governance. Decentralization is key to scalability and avoiding market distortions and control.
 
 #### Design Criteria
 
 The goals for a successful "cloud-funding" mechanism listed earlier led to the following criteria for choosing this approach:
 
-* __Efficient__: we want to direct resources to the projects that will make the biggest impact. 
-* __Fair__: hard to define but the perception of unfairness will surely undermine any motivation to freely contribute. 
+* __Efficient__: we want to direct resources to the projects that will make the biggest impact.
+* __Fair__: hard to define but the perception of unfairness will surely undermine any motivation to freely contribute.
 * __Intuitive__ and simple to understand.
 * __Resistant__ to gaming and perverse incentives arising from arbitrary quirks in the system.
 

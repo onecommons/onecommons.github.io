@@ -52,9 +52,9 @@ Each project chooses how a token received by the project is distributed to its m
 
 ### Allocation models
 
-Different type of projects will need different approaches to token distribution and we would try to provide a model of smart contract templates to adopt. For example: 
+Different type of projects will need different approaches to token distribution and we would try to provide a model of smart contract templates to adopt. For example:
 
-Many projects will be like traditional open source projects in that they are simple voluntary efforts whose participants are not motivated by direct monetary gain. In that case, they could use a simple allocation model based on tiered participation. 
+Many projects will be like traditional open source projects in that they are simple voluntary efforts whose participants are not motivated by direct monetary gain. In that case, they could use a simple allocation model based on tiered participation.
 For example, each contributor would be placed in a tier based on simple metrics (# of commits, tickets handled etc.) or through voting and endorsement mechanisms.
 
 But other projects may need to provide for more immediate and guaranteed compensation more akin to contract work. For those, we envision more complicated allocation models for qualified contributors, with multiple components, such as:
@@ -67,7 +67,7 @@ We would like a means to allow projects to securitize token allocations to enabl
 
 This can be accomplished outside the platform by allowing participants to assign their allocation contracts to other entities. For example, a commercial entity would have their employees assign their allocation rights developed on the job to their employer. In this way they are providing their contributors with liquidity in the form of a salary.
 
-We could provide an internal mechanism for liquidity by allowing projects to maintain capital accounts of tokens. These accounts could be used, for example, to boost the incoming token flow so that an allocation results in a guaranteed amount of tokens. 
+We could provide an internal mechanism for liquidity by allowing projects to maintain capital accounts of tokens. These accounts could be used, for example, to boost the incoming token flow so that an allocation results in a guaranteed amount of tokens.
 
 These accounts could be capitalized with a per-project investment mechanism where investors supply the tokens in exchange for assignment of the allocation contracts. Or the accounts could be funded internally by having the project allocate a percentage of the incoming token flow to that capital account, thereby providing a mechanism for old work to fund new work. Or the investment could come from other projects, such as a site operator that needs to fund the development of a particular feature.
 

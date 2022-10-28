@@ -135,8 +135,8 @@
 }
 
 .unfurl-cloud {
-  
-  min-height: auto; 
+
+  min-height: auto;
   padding: 0 0 100px 0;
   @include mobile {
     padding:100px 0;
@@ -149,7 +149,7 @@
   .unfurl-cloud-logo {
     @include mobile {
       padding-top: 3rem;
-    } 
+    }
   }
   p {
     max-width:70%;
@@ -560,7 +560,7 @@ strong {
   @include until($herobreak) {
     > div {
       width: 100%;
-    }  
+    }
   }
 }
 .centered {

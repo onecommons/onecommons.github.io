@@ -17,7 +17,7 @@ Cloud services are more than just code -- they consume and generate data and the
 
 ## Defining Open Cloud Services
 
-A first step to getting a clear picture of what open cloud services would be to define "cloud services". A practical definition might be: "an online service delivered on demand over the Internet without the user needing to use their own hardware". 
+A first step to getting a clear picture of what open cloud services would be to define "cloud services". A practical definition might be: "an online service delivered on demand over the Internet without the user needing to use their own hardware".
 
 Now let's define "open":  The Open Knowledge Foundation [defines openness](https://opendefinition.org/od/2.1/en/) as:
 
@@ -32,7 +32,7 @@ A related term is “free software”, which the [Free Software Foundation](http
 > “Free software” means software that respects users' freedom and community. Roughly, it means that the users have **the freedom to run, copy, distribute, study, change and improve the software**. [Emphasis theirs]
 
  This focus on the user -- ["We call this free software because the user is free"](https://www.gnu.org/philosophy/free-sw.en.html) -- is particular relevant for us because cloud services aren't solely about developers and source code; they explicitly involve the user.
-The free software definition codifies these rights into four essential freedoms (numbered 0 through 3) which we will gloss as the rights to *Access*, *Modify*, *Share*, and *Remix* 
+The free software definition codifies these rights into four essential freedoms (numbered 0 through 3) which we will gloss as the rights to *Access*, *Modify*, *Share*, and *Remix*
 (and redistribute) a program's source code.
 
 ## Requirements for Openness
@@ -82,7 +82,7 @@ The Free Software Foundation developed the four freedoms with code in mind, so f
 
 0. Access/Run: If the configuration for a cloud service is private or it was setup manually or in one-off manner, there's no guarantees the service can be installed elsewhere by others. For a service to be truly open for hosting, its installation and configuration processes needs to part of the open-source code. We'll call this property *reproducibility*.
 1.  Modify: The service shouldn't require any proprietary services for hosting, e.g. rely a proprietary cloud provider's APIs for important functionality. After all, if that functionality is proprietary you won't have the rights (or the source code) to modify it.
-2. Share: The ability to share a service, so that more than one operator can host it in more than one location while maintaining the interoperability and integrity of the service means the service *federation*. 
+2. Share: The ability to share a service, so that more than one operator can host it in more than one location while maintaining the interoperability and integrity of the service means the service *federation*.
 3. Remix: A service that can both be modified and shared and still interoperate requires some level of *decentralization*, for example an extensible agent-based protocol or a decentralized hosting platform. Decentralized is most often associated with p2p and blockchain protocols but there are [alternative approaches for decentralization](./decentralization) that may be more attainable for typical cloud-based applications.
 
 These are freedoms as they apply to an individual service as it appears from the perspective a user interacting with it -- not about the ability to create new copy of a service (that is already a given if its code and data are free). For example, the WordPress blogging platform doesn't support open hosting as defined here: even though anyone can run their own WordPress instance, users have to create separate accounts and those sites will be perceived as separate services by its visitors. In contrast, the Mastodon micro-blogging platform is: user identities are shared and data is freely exchanged between instances.
@@ -110,9 +110,9 @@ Level 3: [Mastodon](https://joinmastodon.org/) micro-blogging; [Matrix](https://
 
 ### Related work
 
-When I first started thinking my initial assumption was that it was a fairly obvious idea and that I just needed to find the people and initiatives working to make this a reality. 
+When I first started thinking my initial assumption was that it was a fairly obvious idea and that I just needed to find the people and initiatives working to make this a reality.
 
-After a fair bit of research and reflection it became clear that: One, there isn't much out there; Two, nailing down a definition of "open cloud services" that is actually useful is surprisingly hard; Three, building one is even harder and lacks many of the incentives that drives most open source projects. This last point is probably why the ideas below have languished in relative obscurity. 
+After a fair bit of research and reflection it became clear that: One, there isn't much out there; Two, nailing down a definition of "open cloud services" that is actually useful is surprisingly hard; Three, building one is even harder and lacks many of the incentives that drives most open source projects. This last point is probably why the ideas below have languished in relative obscurity.
 
 #### [Open Software Service Definition](https://opendefinition.org/ossd/)
 
@@ -120,7 +120,7 @@ The [Open Knowledge Foundation](https://okfn.org/) defines an ["open software se
 
 > 1. Whose data is open as defined by the Open Definition with the exception that where the data is personal in nature the data need only be made available to the user (i.e. the owner of that account).
 > 2. Whose source code is:
-   1. Free/Open Source Software 
+   1. Free/Open Source Software
    2. Made available to the users of the service.
 
 This is very similar to our definition except it doesn't consider the hosting aspect. The [Open Definition](https://opendefinition.org/) website doesn't appear to link to this page anymore and it is unclear what the status of this is.

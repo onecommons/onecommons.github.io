@@ -35,9 +35,9 @@ Small Body text with Italic lorem ipsum and an example of a link dolor sit amet,
  if foo:
    print("hello")
  ```
- 
+
  And a table:
- 
+
 | Left-aligned | Center-aligned | Right-aligned |
 | :---         |     :---:      |          ---: |
 | git status   | git status     | git status    |

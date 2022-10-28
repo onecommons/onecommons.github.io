@@ -1,62 +1,62 @@
 
 
-jsonQL Reference 
+jsonQL Reference
 ~~~~~~~~~~~~~~~~
 
 jsonQL is a language for querying data that can be represented in JSON. Abstractly, a jsonQL query operates on collection of JSON objects that conform to :doc:`pjson` semantics. More concretely, jsonQL works with a Vesper datastore, which provides a logical mapping between objects in a backend datastore to a collection of JSON objects (for example, each object might correspond to a row in table, with a property for each column). A jsonQL query operates on that mapping in a manner similar to a SQL query except that instead of returning rows it returns JSON data structures based on the pattern specified in the query.
 
 
-Unless otherwise specified, the example queries here are based on the example datastore found in the :doc:`tutorial`. You can cut and paste or you can run the admin tool on the sample store. 
+Unless otherwise specified, the example queries here are based on the example datastore found in the :doc:`tutorial`. You can cut and paste or you can run the admin tool on the sample store.
 
 
 
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='48' cols='60'>
  from vesper import app
  model1 = app.createStore(
  '''[
     {
-      "type": "post", 
-      "id": "post1", 
-      "contents": "a post", 
+      "type": "post",
+      "id": "post1",
+      "contents": "a post",
       "author": "@user:1"
-    }, 
+    },
     {
-      "contents": "a comment", 
-      "type": "comment", 
-      "id": "comment1", 
-      "parent": "@post1", 
+      "contents": "a comment",
+      "type": "comment",
+      "id": "comment1",
+      "parent": "@post1",
       "author": "@user:2"
-    }, 
+    },
     {
-      "author": "@user:1", 
-      "type": "comment", 
-      "id": "comment2", 
-      "parent": "@comment1", 
+      "author": "@user:1",
+      "type": "comment",
+      "id": "comment2",
+      "parent": "@comment1",
       "contents": "a reply"
-    }, 
+    },
     {
-      "author": "@user:1", 
-      "type": "comment", 
-      "id": "comment3", 
-      "parent": "@comment4", 
+      "author": "@user:1",
+      "type": "comment",
+      "id": "comment3",
+      "parent": "@comment4",
       "contents": "different parent"
-    }, 
+    },
     {
-      "displayname": "abbey aardvaark", 
-      "type": "user", 
-      "id": "user:1", 
+      "displayname": "abbey aardvaark",
+      "type": "user",
+      "id": "user:1",
       "email": [
-        "abbey@aardvaark.com", 
+        "abbey@aardvaark.com",
         "abbey_aardvaak@gmail.com"
       ]
-    }, 
+    },
     {
-      "displayname": "billy billygoat", 
-      "type": "user", 
+      "displayname": "billy billygoat",
+      "type": "user",
       "id": "user:2"
     }
   ]''')
@@ -72,44 +72,44 @@ Unless otherwise specified, the example queries here are based on the example da
  >>> model1 = app.createStore(
  ... '''[
  ...   {
- ...     "type": "post", 
- ...     "id": "post1", 
- ...     "contents": "a post", 
+ ...     "type": "post",
+ ...     "id": "post1",
+ ...     "contents": "a post",
  ...     "author": "@user:1"
- ...   }, 
+ ...   },
  ...   {
- ...     "contents": "a comment", 
- ...     "type": "comment", 
- ...     "id": "comment1", 
- ...     "parent": "@post1", 
+ ...     "contents": "a comment",
+ ...     "type": "comment",
+ ...     "id": "comment1",
+ ...     "parent": "@post1",
  ...     "author": "@user:2"
- ...   }, 
+ ...   },
  ...   {
- ...     "author": "@user:1", 
- ...     "type": "comment", 
- ...     "id": "comment2", 
- ...     "parent": "@comment1", 
+ ...     "author": "@user:1",
+ ...     "type": "comment",
+ ...     "id": "comment2",
+ ...     "parent": "@comment1",
  ...     "contents": "a reply"
- ...   }, 
+ ...   },
  ...   {
- ...     "author": "@user:1", 
- ...     "type": "comment", 
- ...     "id": "comment3", 
- ...     "parent": "@comment4", 
+ ...     "author": "@user:1",
+ ...     "type": "comment",
+ ...     "id": "comment3",
+ ...     "parent": "@comment4",
  ...     "contents": "different parent"
- ...   }, 
+ ...   },
  ...   {
- ...     "displayname": "abbey aardvaark", 
- ...     "type": "user", 
- ...     "id": "user:1", 
+ ...     "displayname": "abbey aardvaark",
+ ...     "type": "user",
+ ...     "id": "user:1",
  ...     "email": [
- ...       "abbey@aardvaark.com", 
+ ...       "abbey@aardvaark.com",
  ...       "abbey_aardvaak@gmail.com"
  ...     ]
- ...   }, 
+ ...   },
  ...   {
- ...     "displayname": "billy billygoat", 
- ...     "type": "user", 
+ ...     "displayname": "billy billygoat",
+ ...     "type": "user",
  ...     "id": "user:2"
  ...   }
  ... ]''')
@@ -120,23 +120,23 @@ Unless otherwise specified, the example queries here are based on the example da
 Basic Grammar
 =============
 
-Below is simplifed representation of the JQL grammar (the formal grammar can be found :doc:`here <grammar>`). This reference guide will walk through each element of language and provide sample queries illustrating each feature of the language. The queries and sample results are based on the sample json used by the [tutorial] (which, btw, might be a better place to start learning about JQL). 
+Below is simplifed representation of the JQL grammar (the formal grammar can be found :doc:`here <grammar>`). This reference guide will walk through each element of language and provide sample queries illustrating each feature of the language. The queries and sample results are based on the sample json used by the [tutorial] (which, btw, might be a better place to start learning about JQL).
 
 A jsonQL query consists of a "construct pattern" that describes the JSON output, which can be any JSON type: an object, an array or a simple value like a string. The syntax for jsonQL construct patterns is:
 
 .. productionlist::
- query  : `constructobject` 
-        :| `constructarray` 
+ query  : `constructobject`
+        :| `constructarray`
         :| `constructvalue`
  constructobject : "{" [`label`]
-                 :    (`objectitem` | `abbreviateditem` [","])+ 
-                 :     [`query_criteria`] 
+                 :    (`objectitem` | `abbreviateditem` [","])+
+                 :     [`query_criteria`]
                  :  "}"
  constructarray  : "[" [`label`]
-                 :  (`propertyvalue` [","])+ [`query_criteria`] 
+                 :  (`propertyvalue` [","])+ [`query_criteria`]
                  : "]"
- constructvalue  : "(" 
-                 :    `expression` [`query_criteria`] 
+ constructvalue  : "("
+                 :    `expression` [`query_criteria`]
                  : ")"
  objectitem      :  `expression` ":" ["["] ["omitnull"] ["maybe"] `propertyvalue` ["]"]
  propertyvalue   : `expression` | "*" | `nestedconstruct`
@@ -155,7 +155,7 @@ A jsonQL query consists of a "construct pattern" that describes the JSON output,
 
 The syntax for jsonQL expressions is:
 
-.. productionlist::                 
+.. productionlist::
  expression : `expression` "and" `expression`
             : | `expression` "or" `expression`
             : | "maybe" `expression`
@@ -165,7 +165,7 @@ The syntax for jsonQL expressions is:
             : | `atom`
             : | "(" `expression` ")"
  operator   : "+" | "-" | "*" | "/" | "%" | "=" | "=="
-            : | "<" | "<=" | ">" | "=>" | ["not"] "in"  
+            : | "<" | "<=" | ">" | "=>" | ["not"] "in"
  filterset : "{" [`label`] `expression` "}"
  atom       : `label` | `bindvar` | `constant` | `objectreference`
             : | `functioncall` | `propertyreference`
@@ -187,7 +187,7 @@ A jsonQL query consists of a pattern describes a JSON object (dictionary), a lis
 
 .. code-block:: jsonql
 
- { 
+ {
       "displayname" : displayname,
       "type" : type
       }
@@ -196,10 +196,10 @@ A jsonQL query consists of a pattern describes a JSON object (dictionary), a lis
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='7' cols='60'>
  model1.query(
-   '''{ 
+   '''{
       "displayname" : displayname,
       "type" : type
       }''')
@@ -210,18 +210,18 @@ A jsonQL query consists of a pattern describes a JSON object (dictionary), a lis
 .. code-block:: python
 
  >>> model1.query(
- ... '''{ 
+ ... '''{
  ...     "displayname" : displayname,
  ...     "type" : type
  ...     }
  ... ''')
  [
    {
-     "type": "user", 
+     "type": "user",
      "displayname": "abbey aardvaark"
-   }, 
+   },
    {
-     "type": "user", 
+     "type": "user",
      "displayname": "billy billygoat"
    }
  ]
@@ -236,19 +236,19 @@ more complex expression. It uses the MERGEALL option to return a single dictiona
 
  {
     id : upper(displayname)
-    MERGEALL 
+    MERGEALL
   }
 
 
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='7' cols='60'>
  model1.query(
    '''{
     id : upper(displayname)
-    MERGEALL 
+    MERGEALL
   }''')
 
   </textarea></div>
@@ -259,11 +259,11 @@ more complex expression. It uses the MERGEALL option to return a single dictiona
  >>> model1.query(
  ... '''{
  ...   id : upper(displayname)
- ...   MERGEALL 
+ ...   MERGEALL
  ... }''')
  [
    {
-     "user:1": "ABBEY AARDVAARK", 
+     "user:1": "ABBEY AARDVAARK",
      "user:2": "BILLY BILLYGOAT"
    }
  ]
@@ -272,10 +272,10 @@ more complex expression. It uses the MERGEALL option to return a single dictiona
 
 Abbreviated properties: :token:`objectitem`
 -------------------------------------------
-When a single property name appears instead of a name-value pair, it is 
-treated as a name-value pair where the name is the name of the property and 
-the value is a reference to the property. So the following example is 
-equivalent to the first query: 
+When a single property name appears instead of a name-value pair, it is
+treated as a name-value pair where the name is the name of the property and
+the value is a reference to the property. So the following example is
+equivalent to the first query:
 
 
 .. code-block:: jsonql
@@ -286,7 +286,7 @@ equivalent to the first query:
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{ displayname, type }''')
@@ -300,11 +300,11 @@ equivalent to the first query:
  ... '''{ displayname, type }''')
  [
    {
-     "type": "user", 
+     "type": "user",
      "displayname": "abbey aardvaark"
-   }, 
+   },
    {
-     "type": "user", 
+     "type": "user",
      "displayname": "billy billygoat"
    }
  ]
@@ -324,7 +324,7 @@ You can also construct results as arrays (lists) instead of objects. This query 
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''[displayname, type]''')
@@ -338,11 +338,11 @@ You can also construct results as arrays (lists) instead of objects. This query 
  ... '''[displayname, type]''')
  [
    [
-     "abbey aardvaark", 
+     "abbey aardvaark",
      "user"
-   ], 
+   ],
    [
-     "billy billygoat", 
+     "billy billygoat",
      "user"
    ]
  ]
@@ -363,7 +363,7 @@ You can select simple values (strings or numbers) by wrapping an :token:`express
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''(displayname)''')
@@ -376,7 +376,7 @@ You can select simple values (strings or numbers) by wrapping an :token:`express
  >>> model1.query(
  ... '''(displayname)''')
  [
-   "abbey aardvaark", 
+   "abbey aardvaark",
    "billy billygoat"
  ]
 
@@ -400,17 +400,17 @@ Such a property can written as `<id>`.
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='18' cols='60'>
  from vesper import app
  model2 = app.createStore(
  '''[
     {
-      "a property with spaces": "this property name has spaces", 
+      "a property with spaces": "this property name has spaces",
       "namemap": {
         "id": "key"
-      }, 
-      "key": "1", 
+      },
+      "key": "1",
       "id": "a property named id"
     }
   ]''')
@@ -428,11 +428,11 @@ Such a property can written as `<id>`.
  >>> model2 = app.createStore(
  ... '''[
  ...   {
- ...     "a property with spaces": "this property name has spaces", 
+ ...     "a property with spaces": "this property name has spaces",
  ...     "namemap": {
  ...       "id": "key"
- ...     }, 
- ...     "key": "1", 
+ ...     },
+ ...     "key": "1",
  ...     "id": "a property named id"
  ...   }
  ... ]''')
@@ -441,8 +441,8 @@ Such a property can written as `<id>`.
  ... '''{ 'key' : id, <id>, <a property with spaces>}''')
  [
    {
-     "id": "a property named id", 
-     "key": "@1", 
+     "id": "a property named id",
+     "key": "@1",
      "a property with spaces": "this property name has spaces"
    }
  ]
@@ -462,7 +462,7 @@ The "*" will expand to all properties defined for the object. For example, this 
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{*}''')
@@ -476,44 +476,44 @@ The "*" will expand to all properties defined for the object. For example, this 
  ... '''{*}''')
  [
    {
-     "parent": "@post1", 
-     "type": "comment", 
-     "id": "comment1", 
-     "contents": "a comment", 
+     "parent": "@post1",
+     "type": "comment",
+     "id": "comment1",
+     "contents": "a comment",
      "author": "@user:2"
-   }, 
+   },
    {
-     "type": "user", 
-     "displayname": "abbey aardvaark", 
+     "type": "user",
+     "displayname": "abbey aardvaark",
      "email": [
-       "abbey@aardvaark.com", 
+       "abbey@aardvaark.com",
        "abbey_aardvaak@gmail.com"
-     ], 
+     ],
      "id": "user:1"
-   }, 
+   },
    {
-     "type": "post", 
-     "id": "post1", 
-     "contents": "a post", 
+     "type": "post",
+     "id": "post1",
+     "contents": "a post",
      "author": "@user:1"
-   }, 
+   },
    {
-     "parent": "@comment1", 
-     "type": "comment", 
-     "id": "comment2", 
-     "contents": "a reply", 
+     "parent": "@comment1",
+     "type": "comment",
+     "id": "comment2",
+     "contents": "a reply",
      "author": "@user:1"
-   }, 
+   },
    {
-     "parent": "@comment4", 
-     "type": "comment", 
-     "id": "comment3", 
-     "contents": "different parent", 
+     "parent": "@comment4",
+     "type": "comment",
+     "id": "comment3",
+     "contents": "different parent",
      "author": "@user:1"
-   }, 
+   },
    {
-     "type": "user", 
-     "displayname": "billy billygoat", 
+     "type": "user",
+     "displayname": "billy billygoat",
      "id": "user:2"
    }
  ]
@@ -533,36 +533,36 @@ You can use wrap the property value with brackets to force the value of a proper
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='37' cols='60'>
  from vesper import app
  model3 = app.createStore(
  '''[
     {
       "a_list": [
-        "a", 
+        "a",
         "b"
-      ], 
+      ],
       "id": "1"
-    }, 
+    },
     {
-      "a_list": "c", 
+      "a_list": "c",
       "id": "1"
-    }, 
+    },
     {
       "mixed": [
-        "a", 
+        "a",
         "b"
-      ], 
-      "a_list": null, 
+      ],
+      "a_list": null,
       "id": "1"
-    }, 
+    },
     {
-      "mixed": "c", 
+      "mixed": "c",
       "id": "2"
-    }, 
+    },
     {
-      "mixed": null, 
+      "mixed": null,
       "id": "3"
     }
   ]''')
@@ -581,29 +581,29 @@ You can use wrap the property value with brackets to force the value of a proper
  ... '''[
  ...   {
  ...     "a_list": [
- ...       "a", 
+ ...       "a",
  ...       "b"
- ...     ], 
+ ...     ],
  ...     "id": "1"
- ...   }, 
+ ...   },
  ...   {
- ...     "a_list": "c", 
+ ...     "a_list": "c",
  ...     "id": "1"
- ...   }, 
+ ...   },
  ...   {
  ...     "mixed": [
- ...       "a", 
+ ...       "a",
  ...       "b"
- ...     ], 
- ...     "a_list": null, 
+ ...     ],
+ ...     "a_list": null,
  ...     "id": "1"
- ...   }, 
+ ...   },
  ...   {
- ...     "mixed": "c", 
+ ...     "mixed": "c",
  ...     "id": "2"
- ...   }, 
+ ...   },
  ...   {
- ...     "mixed": null, 
+ ...     "mixed": null,
  ...     "id": "3"
  ...   }
  ... ]''')
@@ -613,17 +613,17 @@ You can use wrap the property value with brackets to force the value of a proper
  [
    {
      "mixed": [
-       "a", 
+       "a",
        "b"
-     ], 
+     ],
      "id": "1"
-   }, 
+   },
    {
-     "mixed": null, 
+     "mixed": null,
      "id": "3"
-   }, 
+   },
    {
-     "mixed": "c", 
+     "mixed": "c",
      "id": "2"
    }
  ]
@@ -641,7 +641,7 @@ You can use wrap the property value with brackets to force the value of a proper
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model3.query(
    '''{ id, [mixed] }''')
@@ -656,19 +656,19 @@ You can use wrap the property value with brackets to force the value of a proper
  [
    {
      "mixed": [
-       "a", 
+       "a",
        "b"
-     ], 
+     ],
      "id": "1"
-   }, 
+   },
    {
-     "mixed": [], 
+     "mixed": [],
      "id": "3"
-   }, 
+   },
    {
      "mixed": [
        "c"
-     ], 
+     ],
      "id": "2"
    }
  ]
@@ -690,7 +690,7 @@ For example, the next example just returns one object because only one has a bot
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{displayname, email}''')
@@ -704,9 +704,9 @@ For example, the next example just returns one object because only one has a bot
  ... '''{displayname, email}''')
  [
    {
-     "displayname": "abbey aardvaark", 
+     "displayname": "abbey aardvaark",
      "email": [
-       "abbey@aardvaark.com", 
+       "abbey@aardvaark.com",
        "abbey_aardvaak@gmail.com"
      ]
    }
@@ -725,7 +725,7 @@ If property references are modified "maybe" before them then objects without tha
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{displayname, maybe email}''')
@@ -739,14 +739,14 @@ If property references are modified "maybe" before them then objects without tha
  ... '''{displayname, maybe email}''')
  [
    {
-     "displayname": "abbey aardvaark", 
+     "displayname": "abbey aardvaark",
      "email": [
-       "abbey@aardvaark.com", 
+       "abbey@aardvaark.com",
        "abbey_aardvaak@gmail.com"
      ]
-   }, 
+   },
    {
-     "displayname": "billy billygoat", 
+     "displayname": "billy billygoat",
      "email": null
    }
  ]
@@ -764,7 +764,7 @@ This query still specifies that "auth" property appears in every object in the r
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{displayname, omitnull maybe email}''')
@@ -778,12 +778,12 @@ This query still specifies that "auth" property appears in every object in the r
  ... '''{displayname, omitnull maybe email}''')
  [
    {
-     "displayname": "abbey aardvaark", 
+     "displayname": "abbey aardvaark",
      "email": [
-       "abbey@aardvaark.com", 
+       "abbey@aardvaark.com",
        "abbey_aardvaak@gmail.com"
      ]
-   }, 
+   },
    {
      "displayname": "billy billygoat"
    }
@@ -791,7 +791,7 @@ This query still specifies that "auth" property appears in every object in the r
 
 
 
-The above examples illustrate using MAYBE and OMITNULL on appreviated properties. 
+The above examples illustrate using MAYBE and OMITNULL on appreviated properties.
 Specifically `maybe property` is an abbreviation for  `'property' : maybe property`
 and `omitnull property` is an abbreviation for `'property' : omitnull property`.
 
@@ -808,7 +808,7 @@ but it will never be included in the result because of the "omitnull".
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{displayname, "nullproperty" : omitnull null}''')
@@ -823,7 +823,7 @@ but it will never be included in the result because of the "omitnull".
  [
    {
      "displayname": "abbey aardvaark"
-   }, 
+   },
    {
      "displayname": "billy billygoat"
    }
@@ -842,7 +842,7 @@ The "forcelist" syntax can be combined with `MAYBE` or `OMITNULL`. For example:
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model1.query(
    '''{displayname, [maybe email]}''')
@@ -856,14 +856,14 @@ The "forcelist" syntax can be combined with `MAYBE` or `OMITNULL`. For example:
  ... '''{displayname, [maybe email]}''')
  [
    {
-     "displayname": "abbey aardvaark", 
+     "displayname": "abbey aardvaark",
      "email": [
-       "abbey@aardvaark.com", 
+       "abbey@aardvaark.com",
        "abbey_aardvaa@gmail.com"
      ]
-   }, 
+   },
    {
-     "displayname": "billy billygoat", 
+     "displayname": "billy billygoat",
      "email": []
    }
  ]
@@ -889,13 +889,13 @@ Data Types
 
 A jsonQL implementation supports at least the data types defined by JSON and may support additional data types if the underlying datastore supports them.
 
-The JSON data types are: (unicode) strings, (floating point) numbers, booleans (true and false) and null. Limits such max string length or numeric range and precision and semantics such as numeric overflow behavior are not specified by jsonQL, they will be dependent on the underlying datastore and implementation language. Most database support richer basic basic data types, for example integer, floating point and decimal, the implementation is responsible for appropriate promotion. 
+The JSON data types are: (unicode) strings, (floating point) numbers, booleans (true and false) and null. Limits such max string length or numeric range and precision and semantics such as numeric overflow behavior are not specified by jsonQL, they will be dependent on the underlying datastore and implementation language. Most database support richer basic basic data types, for example integer, floating point and decimal, the implementation is responsible for appropriate promotion.
 
-The values of JSON data types can be expressed in a query as literals that match the JSON syntax. Datastore-specific data type values can be expressed using datastore-specific query functions which construct or convert its arguments, for example, date functions. 
+The values of JSON data types can be expressed in a query as literals that match the JSON syntax. Datastore-specific data type values can be expressed using datastore-specific query functions which construct or convert its arguments, for example, date functions.
 
-They will be serialized as pjson. If the data type is compatible with JSON type it may converted (for example, from exact precision decimal type to JSON's floating point number) depending on the fidelity needed. In addition, if a :ref:`NAMEMAP` is specified in the query customize the serialization. 
+They will be serialized as pjson. If the data type is compatible with JSON type it may converted (for example, from exact precision decimal type to JSON's floating point number) depending on the fidelity needed. In addition, if a :ref:`NAMEMAP` is specified in the query customize the serialization.
 
-Implicit type conversion, by default, is conversion is lenient [example] but the underlying datastore might be string. 
+Implicit type conversion, by default, is conversion is lenient [example] but the underlying datastore might be string.
 
 .. question: should there by a strict mode so implementation matches underlying store?
 
@@ -904,14 +904,14 @@ Implicit type conversion, by default, is conversion is lenient [example] but the
 null handling
 -------------
 
-Unlike sql, null value are treated as distinct values, i.e. "null = null" evaluates to true and "null != null" evaluates to false. Operators and functions generally follow SQL: if one of the operands or arguments is null the result is null. 
+Unlike sql, null value are treated as distinct values, i.e. "null = null" evaluates to true and "null != null" evaluates to false. Operators and functions generally follow SQL: if one of the operands or arguments is null the result is null.
 
-footnote: Follow SQL for functions and operators: systems that don't follow these null semantics, generally don't support functions (most NO-SQL) or don't support nulls at all (SPARQL). 
+footnote: Follow SQL for functions and operators: systems that don't follow these null semantics, generally don't support functions (most NO-SQL) or don't support nulls at all (SPARQL).
 Also, unlike SQL null equality, these semantics is generally intuitive.
 
-Aggregate functions, for example, `count()` ignores null values.  
+Aggregate functions, for example, `count()` ignores null values.
 
-null < 0 so null go first with order by. 
+null < 0 so null go first with order by.
 
 
 .. code-block:: jsonql
@@ -922,25 +922,25 @@ null < 0 so null go first with order by.
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='26' cols='60'>
  from vesper import app
  model4 = app.createStore(
  '''[
     {
-      "id": "1", 
+      "id": "1",
       "value": null
-    }, 
+    },
     {
-      "id": "2", 
+      "id": "2",
       "value": ""
-    }, 
+    },
     {
-      "id": "3", 
+      "id": "3",
       "value": true
-    }, 
+    },
     {
-      "notvalue": "a", 
+      "notvalue": "a",
       "id": "4"
     }
   ]''')
@@ -958,19 +958,19 @@ null < 0 so null go first with order by.
  >>> model4 = app.createStore(
  ... '''[
  ...   {
- ...     "id": "1", 
+ ...     "id": "1",
  ...     "value": null
- ...   }, 
+ ...   },
  ...   {
- ...     "id": "2", 
+ ...     "id": "2",
  ...     "value": ""
- ...   }, 
+ ...   },
  ...   {
- ...     "id": "3", 
+ ...     "id": "3",
  ...     "value": true
- ...   }, 
+ ...   },
  ...   {
- ...     "notvalue": "a", 
+ ...     "notvalue": "a",
  ...     "id": "4"
  ...   }
  ... ]''')
@@ -979,13 +979,13 @@ null < 0 so null go first with order by.
  ... '''[null=null, null!=null, null=0, null='', 1+null, trim(null), null > 0, null < 0]''')
  [
    [
-     true, 
-     false, 
-     false, 
-     false, 
-     null, 
-     null, 
-     false, 
+     true,
+     false,
+     false,
+     false,
+     null,
+     null,
+     false,
      true
    ]
  ]
@@ -999,7 +999,7 @@ matches value in the list not the list itself. The data-store may support data t
 
 order may not be preserved.
 
-Objects without (public) unique identifiers can be treated as value types; 
+Objects without (public) unique identifiers can be treated as value types;
 they may not be queried. Note the implementation may store these as object and even provide (for example, forUpdate).
 
 
@@ -1008,7 +1008,7 @@ Multiple values and lists
 -------------------------
 * list construction -- multiple values are represented as lists
 
-Note that the actually semantics of inserting pjson depends on the data store it is being inserted into. For example, 
+Note that the actually semantics of inserting pjson depends on the data store it is being inserted into. For example,
 does inserted a property that already exists on an object might add a new value or replace the current one.
 
 
@@ -1020,7 +1020,7 @@ does inserted a property that already exists on an object might add a new value 
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='4' cols='60'>
  model3.query(
    '''{ id, a_list }''')
@@ -1035,11 +1035,11 @@ does inserted a property that already exists on an object might add a new value 
  [
    {
      "a_list": [
-       "a", 
-       "b", 
-       "c", 
+       "a",
+       "b",
+       "c",
        null
-     ], 
+     ],
      "id": "1"
    }
  ]
@@ -1049,7 +1049,7 @@ does inserted a property that already exists on an object might add a new value 
 object references and anonymous objects
 ---------------------------------------
 
-If an object is anonymous it will be expanded, otherwise an object reference object will be output. This behavior can be overridden using the `DEPTH` directive, which will force object references to be expanded, even if objects are duplicated. 
+If an object is anonymous it will be expanded, otherwise an object reference object will be output. This behavior can be overridden using the `DEPTH` directive, which will force object references to be expanded, even if objects are duplicated.
 
 When a top-level (not embeddd) object is added to a data store without an id it is assigned an autogenerated id (cf. pjson docs). Embedded objects without ids are private and can not be referenced. [what about references amongst themselves?] Filters will not match embedded objects unless referenced through a property. [this implies no need to generate a join -- but what if the property can have a reference to both public and private -- need to double filtering?]
 
@@ -1057,19 +1057,19 @@ When a top-level (not embeddd) object is added to a data store without an id it 
 Filtering (the WHERE clause)
 ==============================
 
-The `where` clause select which objects should appear in the result set. 
+The `where` clause select which objects should appear in the result set.
 
-In addition, if the construct clause references a property whose 
+In addition, if the construct clause references a property whose
 values are filtered, only those filters will be included in the result.
 
 
-In other words, results are grouped by the object id. 
+In other words, results are grouped by the object id.
 
 value = 1 and value = 2
 value in (1, 2)
 
 * property references in construct
-* matching lists 
+* matching lists
 * matching datatypes
 
 
@@ -1084,9 +1084,9 @@ Object References and Joins
 labels
 ------
 
-You can create a reference to an object creating object labels, which look this this syntax: `?identifier`. 
+You can create a reference to an object creating object labels, which look this this syntax: `?identifier`.
 
-By declaring the variable 
+By declaring the variable
 
 Once an objected labels, you can create joins by referencing that label in an expression.
 
@@ -1095,7 +1095,7 @@ This is example, value of the contains property will be any object that
 
 .. code-block:: jsonql
 
- { ?post 
+ { ?post
       *,
       'comments' : { * where parent = ?post}
       where type = 'post'
@@ -1105,10 +1105,10 @@ This is example, value of the contains property will be any object that
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='8' cols='60'>
  model1.query(
-   '''{ ?post 
+   '''{ ?post
       *,
       'comments' : { * where parent = ?post}
       where type = 'post'
@@ -1121,7 +1121,7 @@ This is example, value of the contains property will be any object that
 
  >>> model1.query(
  ... '''
- ...     { ?post 
+ ...     { ?post
  ...     *,
  ...     'comments' : { * where parent = ?post}
  ...     where type = 'post'
@@ -1134,10 +1134,10 @@ This is example, value of the contains property will be any object that
 filter sets
 --------------
 
-When a filter expression is surrounded by braces (`{` and `}`) the filter is applied 
+When a filter expression is surrounded by braces (`{` and `}`) the filter is applied
 separately from the rest of the expression, and is evaluated as an object reference
-to the object that met that criteria. These object references have the same semantics 
-as label references. The object references can optionally be labeled and are typically 
+to the object that met that criteria. These object references have the same semantics
+as label references. The object references can optionally be labeled and are typically
 used to create joins.
 
 Note that a filter expression like `{id = ?foo}` is logically equivalent to labeling the group `?foo`.
@@ -1145,19 +1145,19 @@ Note that a filter expression like `{id = ?foo}` is logically equivalent to labe
 
 .. code-block:: jsonql
 
- { * 
-  where type = 'comment' and parent = { type = 'post'} 
+ { *
+  where type = 'comment' and parent = { type = 'post'}
   }
 
 
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='6' cols='60'>
  model1.query(
-   '''{ * 
-  where type = 'comment' and parent = { type = 'post'} 
+   '''{ *
+  where type = 'comment' and parent = { type = 'post'}
   }''')
 
   </textarea></div>
@@ -1167,8 +1167,8 @@ Note that a filter expression like `{id = ?foo}` is logically equivalent to labe
 
  >>> model1.query(
  ... '''
- ... { * 
- ... where type = 'comment' and parent = { type = 'post'} 
+ ... { *
+ ... where type = 'comment' and parent = { type = 'post'}
  ... }
  ... ''')
  null
@@ -1185,9 +1185,9 @@ joins
 `maybe` expressions (outer joins)
 ---------------------------------
 
-The "MAYBE" operator indicates that the expression it modifies is an optional part of the filter set. 
+The "MAYBE" operator indicates that the expression it modifies is an optional part of the filter set.
 MAYBE can modify property references and join conditions; it is an error to modify any other expression.
-When "maybe" modifies a property reference it indicates that the existence of a property not required. When "maybe" modifies a join condition (an expression that joins two filter sets together) if the condition does not match any objects, any references to the missing objects' id or properties will replaced with nulls (this is know as an "outer join"). 
+When "maybe" modifies a property reference it indicates that the existence of a property not required. When "maybe" modifies a join condition (an expression that joins two filter sets together) if the condition does not match any objects, any references to the missing objects' id or properties will replaced with nulls (this is know as an "outer join").
 
 
 For example, object don't
@@ -1208,7 +1208,7 @@ For example, object don't
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='6' cols='60'>
  model1.query(
    '''{
@@ -1240,7 +1240,7 @@ the follow() function (recursive joins)
 
 .. code-block:: jsonql
 
- { ?post 
+ { ?post
       *,
       'comments' : {?comment * where ?comment in rfollow(?post, parent, true)}
       where type = 'post'
@@ -1250,10 +1250,10 @@ the follow() function (recursive joins)
 .. raw:: html
 
   <div class='example-plaintext' style='display:none'>
-  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>  
+  <div><span class='close-example-plaintext'>X</span>Copy this code into your Python shell.</div>
   <textarea rows='8' cols='60'>
  model1.query(
-   '''{ ?post 
+   '''{ ?post
       *,
       'comments' : {?comment * where ?comment in rfollow(?post, parent, true)}
       where type = 'post'
@@ -1266,7 +1266,7 @@ the follow() function (recursive joins)
 
  >>> model1.query(
  ... '''
- ...     { ?post 
+ ...     { ?post
  ...     *,
  ...     'comments' : {?comment * where ?comment in rfollow(?post, parent, true)}
  ...     where type = 'post'
@@ -1274,25 +1274,25 @@ the follow() function (recursive joins)
  ... ''')
  [
    {
-     "id": "post1", 
-     "type": "post", 
-     "contents": "a post", 
+     "id": "post1",
+     "type": "post",
+     "contents": "a post",
      "comments": [
        {
-         "parent": "@post1", 
-         "type": "comment", 
-         "id": "comment1", 
-         "contents": "a comment", 
+         "parent": "@post1",
+         "type": "comment",
+         "id": "comment1",
+         "contents": "a comment",
          "author": "@user:2"
-       }, 
+       },
        {
-         "parent": "@comment1", 
-         "type": "comment", 
-         "id": "comment2", 
-         "contents": "a reply", 
+         "parent": "@comment1",
+         "type": "comment",
+         "id": "comment2",
+         "contents": "a reply",
          "author": "@user:1"
        }
-     ], 
+     ],
      "author": "@user:1"
    }
  ]
@@ -1309,7 +1309,7 @@ If an expression contains a property reference whose value a list and the expres
 Operator Precedence
 -------------------
 
-Follows SQL, from highest to lowest. 
+Follows SQL, from highest to lowest.
 
 ( )
 .
@@ -1317,7 +1317,7 @@ unary + / unary - (right)
 * / %
 + -
 < <= > >= = !=
-in 
+in
 not
 maybe
 and
@@ -1332,7 +1332,7 @@ Built-in functions
 ------------------
 
 
-Sorting the results: ORDER BY 
+Sorting the results: ORDER BY
 =============================
 
 
@@ -1345,7 +1345,7 @@ If a "group by" clause is not specified, the aggregate function will be apply
 Built-in aggregate functions
 ----------------------------
 
-count, min, max, sum, avg follow standard SQL semantics with regard to null handling, 
+count, min, max, sum, avg follow standard SQL semantics with regard to null handling,
 *total* follow the semantics sqllite's *total*, described here: http://www.sqlite.org/lang_aggfunc.html
 
 
@@ -1377,9 +1377,9 @@ Bind variables
 NAMEMAP
 ========
 
-The value of a NAMEMAP declaration matches pjson's namemap and is used both when parsing the query and when serializing the resultset. 
+The value of a NAMEMAP declaration matches pjson's namemap and is used both when parsing the query and when serializing the resultset.
 
-The namemap applies to the construct pattern it appears in and in any nested constructs. 
+The namemap applies to the construct pattern it appears in and in any nested constructs.
 If a nested construct has a NAMEMAP described, the effective namemap is the merger of this namemap with the effective parent namemap, as specified for pjson.
 
 
@@ -1387,14 +1387,14 @@ If a nested construct has a NAMEMAP described, the effective namemap is the merg
 
     <style>
     .example-plaintext { position:absolute; z-index: 2; background-color: lightgray;}
-    .close-example-plaintext { float:right; 
-      padding-right: 3px;     
+    .close-example-plaintext { float:right;
+      padding-right: 3px;
       font-size: .83em;
       line-height: 0.7em;
       vertical-align: baseline;
     }
     .close-example-plaintext:hover { color: #CA7900; cursor: pointer; }
-    .toolbar { background-color: lightgray; float:right; 
+    .toolbar { background-color: lightgray; float:right;
         border:1px solid;
         padding: 1px;
         text-decoration:underline;
@@ -1408,11 +1408,11 @@ If a nested construct has a NAMEMAP described, the effective namemap is the merg
         $(this).parents('.highlight-python').prev('.example-plaintext:last')
           .slideDown('fast').find('textarea').focus();
       });
-      $('.close-example-plaintext').click(function() { 
-            $(this).parents('.example-plaintext').slideUp('fast').find('textarea').blur(); 
+      $('.close-example-plaintext').click(function() {
+            $(this).parents('.example-plaintext').slideUp('fast').find('textarea').blur();
       });
     });
-    </script>   
+    </script>
 
 ..  colophon: this doc was generated by "python tests/jsonqlDocTest.py --printdoc > doc/source/spec.rst"
 
