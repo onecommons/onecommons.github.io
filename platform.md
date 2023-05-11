@@ -35,10 +35,10 @@ Features include:
 Ensembles are git repositories that model your cloud infrastructure and encapsulate your development and deployment environments and tools.
 
 <div class="list-head" >
-&#10103; Integrate open cloud services. 
+&#10103; Integrate open cloud services.
 </div>
 
-Integrate open cloud services such as open source databases or CMS by including 3rd-party ensembles. 
+Integrate open cloud services such as open source databases or CMS by including 3rd-party ensembles.
 
 <div class="list-head" >
 &#10104; Deploy and manage your ensembles.
@@ -64,4 +64,4 @@ Model your cloud infrastructure in YAML and then associate the code and tools us
 
 ## Learn more
 
-Check out [unfurl.run](https://unfurl.run) or [sign up](join) for our private beta of our cloud platform.
+Check out [unfurl.run](https://unfurl.run) or [sign up](join) for our cloud platform.

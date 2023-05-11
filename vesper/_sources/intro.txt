@@ -30,11 +30,11 @@ Architecture
 :mod:`vesper.pjson`
   translates json to internal tuple representation
 :mod:`vesper.query`
-  executes JSONql queries against model 
+  executes JSONql queries against model
 :mod:`vesper.data.DataStore`
   high-level query and CRUD interface
 :mod:`vesper.data.base`
-  base data access APIs 
+  base data access APIs
 vesper.data.store.*
   a collection of backend datastore drivers that implement :mod:`vesper.app`
   provides configuration, generic request, and transaction services

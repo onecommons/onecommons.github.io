@@ -5,7 +5,7 @@ At the heart of OneCommons is a decentralized datastore that enables data and us
 DataCommons is the persistency layer for OneCommons -- all applications and services running on the platform are required to store persistent data and state in this layer. Shared and isolated persistency services will enable applications and services to:
 
 * meet obligations to protect private and personal data
-* meet obligations to make accessible public data, received or generated 
+* meet obligations to make accessible public data, received or generated
 * be easily relocatable across multiple cloud providers
 * to be forked and remixed
 
@@ -45,12 +45,12 @@ One day soon this might not sound far-fetched!
 Social bookmarking websites have come and gone over the years as no one has figured how to build one that please the VCs -- they become trendy, users put in a lot of effort, and then they disappear.
 
 But with OneCommons a couple of developers dust off an old open-source de.licio.us clone, freshen it up, and run it on the platform for free.
- 
-As it grows in popularity, a young math whiz in a far-off country, intrigued with her access to the dataset and compute power, releases a fork with an awesome "You might also like" machine learning engine that she developed. Another popular fork is created by a designer who re-skinned the site. 
- 
+
+As it grows in popularity, a young math whiz in a far-off country, intrigued with her access to the dataset and compute power, releases a fork with an awesome "You might also like" machine learning engine that she developed. Another popular fork is created by a designer who re-skinned the site.
+
 Now there are several forks of the original site but they all are sharing the same data set so they all benefit from its growth -- and the "share" button that sites are starting to adopt work with them all. The original version wanes in popularity but its developers are happy because their code is still being used and so they are still receiving CommonCents.
 
-Meanwhile, as the dataset grows it becomes more useful. One developer uses it to power an URL thumbnail API service, which is rapidly adopted by other apps on the platform. Another developer uses the data to build a service for improving the relevance of search results. 
+Meanwhile, as the dataset grows it becomes more useful. One developer uses it to power an URL thumbnail API service, which is rapidly adopted by other apps on the platform. Another developer uses the data to build a service for improving the relevance of search results.
 
 A few users have an outsize impact as they obsessively organize and expand their bookmarks, enjoying seeing how their contributions are adopted throughout the platform. They are excited to watch their CommonCents accumulate -- it may not be worth much but it's fun and motivating to watch. But with the OneCommons platform growing so fast, who knows?
 

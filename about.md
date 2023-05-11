@@ -2,7 +2,7 @@
 layout: hero
 ---
 
-## About Us. 
+## About Us.
 
 __OneCommons__ is an early-stage startup dedicated to building a [free and open cloud](open-cloud-services).
 

@@ -7,14 +7,14 @@ OneCommons will be funded by end-users paying subscription fees to access premiu
 Based on the end-user's usage, their subscription fee is divided among participating organizations as follows:
 
 * [Site and Service Operators](ecosystem#site-and-service-operators): for the websites that were visited and for the services those sites utilized.
-* [Cloud Providers](ecosystem#cloud-providers): for the servers, bandwidth, etc that were used. 
+* [Cloud Providers](ecosystem#cloud-providers): for the servers, bandwidth, etc that were used.
 * [Developer projects](ecosystem#developers): for the code that was run by these sites and services.
 * [Users](ecosystem#users): for consumed data and content that were authored by users.
 * [Platform roles](ecosystem#platform-roles): for the overhead of running the platform.
 
 ### Allocation of subscription fees
 
-The platform tracks the usage of services, code, and data throughout 
+The platform tracks the usage of services, code, and data throughout
 but determining how to assign value to that usage is a fundamentally hard problem. Instead, we can rely on market forces through a simple set of rules:
 
 * The user's subscription fee is divided among the operators of the sites and service that they directly and indirectly utilized.
@@ -45,7 +45,7 @@ Despite the fact that subscription fees are fixed platform-wide, individual enti
 
 * Cloud providers are free to set the prices for the services they provide to the platform.
 
-* Developer projects can control pricing by negotiating allocation rights directly with service operators. 
+* Developer projects can control pricing by negotiating allocation rights directly with service operators.
 
 * Individual contributors exert control by choosing projects with favorable allocation policies.
 
@@ -63,4 +63,4 @@ CommonCents tokens provide many benefits:
 * Tokens can used as external securities to enable outside investment for individual projects and the platform as a whole.
 * Subscription fees provide a backstop with liquidity and price stability guarantees.
 
-[Learn more about how CommonCents tokens work](./commoncents) 
+[Learn more about how CommonCents tokens work](./commoncents)

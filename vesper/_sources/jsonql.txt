@@ -8,7 +8,7 @@ blah blah
 
 What is jsonql?
 ----------------
-jsonql is a blah blah 
+jsonql is a blah blah
 
 Comparing Approaches to Data Persistance
 ----------------------------------------

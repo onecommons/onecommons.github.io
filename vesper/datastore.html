@@ -4,7 +4,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
+
     <title>vesper.data.DataStore &mdash; Vesper</title>
     <link rel="stylesheet" href="_static/sphinxdoc.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
@@ -21,7 +21,7 @@
     <script type="text/javascript" src="_static/doctools.js"></script>
     <link rel="top" title="Vesper" href="index.html" />
     <link rel="next" title="vesper.app" href="vesper.app.html" />
-    <link rel="prev" title="pJSON (persistent json)" href="pjson.html" /> 
+    <link rel="prev" title="pJSON (persistent json)" href="pjson.html" />
   </head>
   <body>
     <div class="related">
@@ -39,7 +39,7 @@
         <li class="right" >
           <a href="pjson.html" title="pJSON (persistent json)"
              accesskey="P">previous</a> |</li>
-        <li><a href="index.html">Vesper</a> &raquo;</li> 
+        <li><a href="index.html">Vesper</a> &raquo;</li>
       </ul>
     </div>
       <div class="sphinxsidebar">
@@ -75,7 +75,7 @@
       <div class="documentwrapper">
         <div class="bodywrapper">
           <div class="body">
-            
+
   <div class="section" id="vesper-data-datastore">
 <span id="module-vesper.data.DataStore"></span><h1>vesper.data.DataStore<a class="headerlink" href="#vesper-data-datastore" title="Permalink to this headline">¶</a></h1>
 <p>This module defined the high-level public interface to a data store.</p>
@@ -86,7 +86,7 @@
 <dl class="method">
 <dt id="vesper.data.DataStore.BasicStore.create">
 <tt class="descname">create</tt><big>(</big><em>adds</em><big>)</big><a class="headerlink" href="#vesper.data.DataStore.BasicStore.create" title="Permalink to this definition">¶</a></dt>
-<dd><p>Adds data to the store. If the id of any resource is already present 
+<dd><p>Adds data to the store. If the id of any resource is already present
 in the datastore an exception is raised.</p>
 <p><cite>adds</cite>: A list of either statements or pjson conforming dicts</p>
 </dd></dl>
@@ -102,7 +102,7 @@ in the datastore an exception is raised.</p>
 <dd><p>Removes data from the store.</p>
 <p><cite>removes</cite>: A list of a statements or list containing pjson-conforming dicts and strings.</p>
 <p>If the item is a string it will be treated as an object reference and
-the entire resource will be removed. 
+the entire resource will be removed.
 If the object is a dict, the specified property/value pairs will be removed from the store,
 unless the value is null. In that case, the property and all associated values
 will be deleted.</p>
@@ -123,7 +123,7 @@ Also, if the data contains json object and an object has no properties
 <dt id="vesper.data.DataStore.BasicStore.update">
 <tt class="descname">update</tt><big>(</big><em>updates</em><big>)</big><a class="headerlink" href="#vesper.data.DataStore.BasicStore.update" title="Permalink to this definition">¶</a></dt>
 <dd><p>Update the store by either adding or replacing the property value pairs
-given in the update, depending on whether or not the pair currently 
+given in the update, depending on whether or not the pair currently
 appears in the store.</p>
 <p>See also <cite>replace</cite>.</p>
 <p><cite>updates</cite>: A list of either statements or pjson conforming dicts</p>
@@ -137,7 +137,7 @@ appears in the store.</p>
 be processed with the same semantics as the <cite>update</cite> method.</p>
 <p><cite>replace</cite>: A list of either statements or pjson conforming dicts that will
 be processed with the same semantics as the <cite>replace</cite> method.</p>
-<p><cite>removedResources</cite>: A list of ids of resources that will be removed 
+<p><cite>removedResources</cite>: A list of ids of resources that will be removed
 from the store.</p>
 </dd></dl>
 
@@ -207,7 +207,7 @@ This must be be listed before those participants</p>
         <li class="right" >
           <a href="pjson.html" title="pJSON (persistent json)"
              >previous</a> |</li>
-        <li><a href="index.html">Vesper</a> &raquo;</li> 
+        <li><a href="index.html">Vesper</a> &raquo;</li>
       </ul>
     </div>
     <div class="footer">

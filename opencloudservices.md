@@ -26,8 +26,8 @@ Open Cloud Services are to cloud services what open source is to code -- cloud s
 Cloud services are more than just code -- they consume and generate data and they are hosted on cloud infrastructure. If we extend the principles of openness to data, users gain control over their data. If we apply those principles to hosting, service operators gain independence from cloud providers and, if fully realized, services would be location-independent and decentralized.
 
 Just as open source software builds on each other to the point that today it basically runs the Internet, our servers and most of our phones, Open Cloud Services grow stronger as they connect and depend on each other. And most will be revenue generating services -- so with the right protocols and licenses we can create a sustainable and competitive business model for [funding](cloudfunding) open source software.
- 
-If we build an open cloud then not only can we create an alternative to the big tech monopolies but we can provide a foundation for a more sustainable, equitable, and meaningful economy. A bold claim for sure, but "the cloud" is everywhere: as the [IoT (Internet of things)](https://en.wikipedia.org/wiki/Internet_of_things), behind machines learning and AI, as [XaaS ("Everything as a Service")](https://ieeexplore.ieee.org/document/7214098). Broadly speaking, "the cloud" is about the virtualization and automation of services and know-how -- and as it develops hand-in-hand with technologies such as robotics, 3D printing, and lights out manufacturing, the cloud will encroach more and more on the "real-world" economy. 
+
+If we build an open cloud then not only can we create an alternative to the big tech monopolies but we can provide a foundation for a more sustainable, equitable, and meaningful economy. A bold claim for sure, but "the cloud" is everywhere: as the [IoT (Internet of things)](https://en.wikipedia.org/wiki/Internet_of_things), behind machines learning and AI, as [XaaS ("Everything as a Service")](https://ieeexplore.ieee.org/document/7214098). Broadly speaking, "the cloud" is about the virtualization and automation of services and know-how -- and as it develops hand-in-hand with technologies such as robotics, 3D printing, and lights out manufacturing, the cloud will encroach more and more on the "real-world" economy.
 
 We know the risks such a future holds: concentration of wealth and power, unemployment, loss of freedom and privacy -- but a cloud that rewards openness, collaboration, and individual autonomy can counteract these tendencies and realize the original promise of the Internet.
 
@@ -84,7 +84,7 @@ The Internet as we know it exists today because network providers have agreed to
 
 The ability of cloud infrastructure and SaaS services to easily interconnect through APIs built on standard protocols is already one of the key reasons cloud technology has come to dominate but with open cloud services these abilities are turbocharged. Open Cloud Services can integrate much more deeply and with greater agility. Its open source code provides transparency; open data means their data can be shared and integrated; open hosting enables them to be remixed and relocated.
 
-The guarantees provided by open cloud services already enable an implicit sharing of code and data but the adoption of standard peering arrangements or protocols between open cloud services that automated establishing connections and data sharing will accelerate the emergence of an open cloud.  As these networks of services form, with the connections and operational data themselves open, these aggregations will function as open cloud services themselves, enabling higher-level (and likely more end-user focused) services to build on top of them. 
+The guarantees provided by open cloud services already enable an implicit sharing of code and data but the adoption of standard peering arrangements or protocols between open cloud services that automated establishing connections and data sharing will accelerate the emergence of an open cloud.  As these networks of services form, with the connections and operational data themselves open, these aggregations will function as open cloud services themselves, enabling higher-level (and likely more end-user focused) services to build on top of them.
 
 For example, a service that aggregates and processes data might rely on variety of other services for database servers, data processing and machine learning. Another service wants to leverage both the data and the data processing infrastructure for some other purpose. With proprietary services, the business that developed this infrastructure has to make the business decision that they want to make this available then invest in building a commercial offering. Anyone using that platform is now dependent on the whims of that company. A network of Open Cloud services eliminate these frictions and business risks. Any participating service is free to discover, connect to, adapt and build on any other service.
 
@@ -148,10 +148,10 @@ Giving anyone the freedom to clone a service and run it on their own infrastruct
 ##### Challenges
 
 Regardless of its level, an open cloud services will need funding to thrive. Nearly all business models, even non-profit ones, tends to incentive proprietary advantages of one form or another. To balance that we will need a [cloud funding](cloudfunding) mechanism that rewards openness so there are incentives to building an open cloud service and keeping it open as it grows in size and value.
- 
+
 ##### Rewards
 
-As the cloud extends to all reaches of the material world, the impact of creating mechanisms returns on value creation freely flow throughout would be profound: 
+As the cloud extends to all reaches of the material world, the impact of creating mechanisms returns on value creation freely flow throughout would be profound:
 
 * Making open cloud and data commons economically viable will open up tremendous possibilities by dramatically reducing the cost of building and running websites and online services that utilize this open cloud.
 
@@ -164,9 +164,9 @@ As the cloud extends to all reaches of the material world, the impact of creatin
 
 These technical challenges are big but not insurmountable, the main challenge is the classic chicken or egg problem: how can we drive development and adoption before there's a critical mass of open cloud services available and cloud funding revenue flowing through this open cloud?
 
-So it is important to build technology that is immediately useful each step of the way. Here is the step-by-step strategy we are envisioning for making this a reality: 
+So it is important to build technology that is immediately useful each step of the way. Here is the step-by-step strategy we are envisioning for making this a reality:
 
-<div class="list-head">&#10102; Introduce the idea and a conceptual framework. 
+<div class="list-head">&#10102; Introduce the idea and a conceptual framework.
 </div>
 
 What you are reading right now...
@@ -174,21 +174,21 @@ What you are reading right now...
 <div class="list-head">&#10103; Develop the core functionality for enabling reusable and interoperable open cloud services.
 </div>
 
-"Ensembles" are git repositories that package open cloud services and [Unfurl](https://unfurl.run) is our tool for managing and deploying them. 
-Ensembles are designed to be the building blocks of an open and decentralized cloud infrastructure: reproducible, relocatable and shareable. 
+"Ensembles" are git repositories that package open cloud services and [Unfurl](https://unfurl.run) is our tool for managing and deploying them.
+Ensembles are designed to be the building blocks of an open and decentralized cloud infrastructure: reproducible, relocatable and shareable.
 
 Ensembles provide:
 
   * Immutable history stored in git -- enabling an open source development workflow for running live services, including "day two" management.
   * Visibility and transparency by providing a consistent interface for discovery.
-  * Decentralization via a notion of a persistent identity that is defined not by a network location controlled by some entity but rather by a reproducible state. 
+  * Decentralization via a notion of a persistent identity that is defined not by a network location controlled by some entity but rather by a reproducible state.
 
-<div class="list-head">&#10104; Build a platform for developing, managing and funding open cloud services. 
+<div class="list-head">&#10104; Build a platform for developing, managing and funding open cloud services.
 </div>
 
 We're building a [platform](platform) for developing and deploying ensembles. This will enable us to prototype the functionality needed for an open cloud, such as collaboration, location-independent reproducible deployments, and [cloudfunding](cloudfunding).
 
-<div class="list-head">&#10105; Drive adoption: This platform is an Open Cloud Service of course: clone us, fork us, use our data. 
+<div class="list-head">&#10105; Drive adoption: This platform is an Open Cloud Service of course: clone us, fork us, use our data.
 </div>
 
 Pursue an architecture of easily integrable libraries and micro-services so that different components of the platform can be immediately useful for use-cases such as:
@@ -215,7 +215,7 @@ Intrigued? Here's some things you can do to make the Open Cloud a reality:
 
 * [Build ensembles](https://unfurl.run) There are already thousands of Open Cloud Services out there, especially at Level 1. Let's package them up and make them discoverable.
 
-* [Join Us!](jobs) We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team. 
+* [Join Us!](jobs) We're an early stage startup in San Francisco dedicated to making this a reality. Work with us on project basis (all open source of course!) or join our founding team.
 
 {::nomarkdown}
 </section>
