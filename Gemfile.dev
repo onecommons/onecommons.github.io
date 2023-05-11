@@ -1,0 +1,11 @@
+source "https://rubygems.org"
+gem 'jekyll', github: 'jekyll/jekyll'
+gem "liquid-c"
+gem "jekyll-theme-tactile"
+group :jekyll_plugins do
+  gem "jekyll-seo-tag"
+  gem "jekyll-sitemap"
+  gem "jekyll-paginate"
+  gem  "jekyll-feed"
+end
+gem 'webrick', '~> 1.7'

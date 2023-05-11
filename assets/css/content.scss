@@ -1,17 +1,15 @@
 ---
 ---
+
 @import "shared";
 @import "rouge-github";
-// from Scriptor theme https://github.com/JustGoodThemes/Scriptor-Jekyll-Theme
-// Font.
 $font: (
   primary: ("Lato","Helvetica Neue",Helvetica,sans-serif),
   secondary: ("Noto Serif",Georgia,serif)
 );
 // Palette.
-{% assign accent = site.accent_color | default: '#2d72d9' %}
 $palette: (
-  accent:    {{ accent }},
+  accent:    #2d72d9,
   primary:   #6b747a,
   secondary: #2c343c,
   meta:      #9ba6ad,
@@ -19,7 +17,7 @@ $palette: (
   bg:        #fbfbfb
 );
 @import "functions";
-@import "content"; /* for posts */
+@import "posts"; /* for posts */
 
 .list-head {
   @extend .body-medium;
