@@ -13,6 +13,10 @@
   }
 }
 
+$blue-oc: #0099FF;
+$blue-dark: #07215B;
+$primary-light-hover: hsl(181, 86%, 71%) !important;
+@import 'main';
 @import "unfurlhero";
 
 .unfurl-hero {
