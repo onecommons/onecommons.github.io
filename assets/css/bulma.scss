@@ -647,10 +647,12 @@ strong {
     width: 40%;
     background-position: left 50% top 40%;
 
+    margin-left: 150px;
     @include desktop {
       width: 500px;
       left: 35%;
       background-position: left 50% top 40%;
+      margin-left: 0px;
     }
   }
 
@@ -725,4 +727,31 @@ strong {
 
 .margin-l {
   margin-left: 40px;
+}
+
+.whyneed {
+	.columns, .column {
+		@include tablet {
+			margin-left: 3rem;
+		}
+	}
+}
+
+.why-title {
+  font-size: 48px;
+  font-weight: 700;
+}
+.why-slide {
+  font-size: 18px;
+  line-height: 25px;
+}
+
+.why-slide::before {
+  content: '';
+  width:50px;
+  height:50px;
+  background-image: url(/images/compute.svg);
+  position: absolute;
+  margin-left: -66px;
+  margin-top: -2px;
 }
