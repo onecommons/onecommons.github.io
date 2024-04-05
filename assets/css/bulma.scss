@@ -201,6 +201,11 @@ $primary-light-hover: hsl(181, 86%, 71%) !important;
   width: 1px;
 }
 
+.social {
+  filter: invert(1) hue-rotate(180deg);
+  height: 20px;
+}
+
 .black-text {
   color: $black;
 }

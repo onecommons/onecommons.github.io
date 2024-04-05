@@ -1,19 +1,29 @@
 {
   "links": [
+		{
+			"title": "Discord",
+			"icon": "/images/social/discord.svg",
+			"url": "/discord"
+		},
+		{
+			"title": "Github",
+			"icon": "/images/social/github.svg",
+			"url": "https://github.com/onecommons"
+		},
     {
-      "title": "Twitter",
-      "icon": "fa-twitter",
-      "url": "https://twitter.com/onecommons"
-    },
+			"title": "Mastodon",
+			"icon": "/images/social/mastodon.svg",
+			"url": "https://fosstodon.org/@OneCommons"
+		},
     {
-      "title": "GitHub",
-      "icon": "fa-github",
-      "url": "https://github.com/onecommons"
-    },
-    {
-      "title": "LinkedIn",
-      "icon": "fa-linkedin",
-      "url": "https://www.linkedin.com/company/onecommons/"
-    }
+			"title": "Twitter",
+			"icon": "/images/social/twitter.svg",
+			"url": "https://twitter.com/onecommons"
+		},
+		{
+			"title": "LinkedIn",
+			"icon": "/images/social/linkedin.svg",
+			"url": "https://www.linkedin.com/company/onecommons/"
+		}
   ]
 }
