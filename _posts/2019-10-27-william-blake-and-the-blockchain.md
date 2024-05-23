@@ -3,7 +3,7 @@ layout: post
 title: "William Blake and the blockchain"
 description: "William Blake and the blockchain"
 date: 2019-10-27
-feature_image: images/blake-newton.jpg
+image: images/blake-newton.jpg
 tags: []
 ---
 

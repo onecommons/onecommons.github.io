@@ -3,7 +3,7 @@ layout: post
 author: "Adam Souzis"
 title: "Let's build a better Internet with a Free and Open cloud"
 description: "The free and open cloud"
-feature_image: images/opencloud_platform.svg
+image: images/opencloud_platform.svg
 date: 2023-04-15
 tags: []
 crosspost: https://www.unfurl.cloud

@@ -4,7 +4,7 @@ title: "Sewing, Open Source and the Cloud"
 description: "Why Open Source Needs Open Cloud Services"
 date: 2020-12-29
 tags: []
-feature_image: images/sewing.png
+image: images/sewing.png
 crosspost: https://www.unfurl.cloud
 ---
 

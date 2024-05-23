@@ -4,7 +4,7 @@ author: "Adam Souzis"
 title: "Introducing Unfurl Cloud"
 description: "Introducing Unfurl Cloud"
 date: 2022-10-26
-feature_image: images/introducing-unfurl-cloud-hero.png
+image: images/introducing-unfurl-cloud-hero.png
 tags: []
 crosspost: https://www.unfurl.cloud
 ---
